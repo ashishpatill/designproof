@@ -99,17 +99,19 @@ export async function resolveUserPlan(
   userId: string,
 ): Promise<EntitlementRow> {
   await ensureEntitlementTables(executor);
-  await executor.query(
-    `INSERT INTO user_entitlements (user_id, plan, source)
-     VALUES ($1, 'free', 'default')
-     ON CONFLICT (user_id) DO NOTHING`,
-    [userId],
-  );
-  const rows = await executor.query(
-    "SELECT user_id, plan, source, updated_at FROM user_entitlements WHERE user_id = $1 LIMIT 1",
-    [userId],
-  );
-  const row = rows[0] as EntitlementDbRow | undefined;
+  const selectPlan =
+    "SELECT user_id, plan, source, updated_at FROM user_entitlements WHERE user_id = $1 LIMIT 1";
+  let [row] = await executor.query(selectPlan, [userId]) as EntitlementDbRow[];
+  if (!row) {
+    await executor.query(
+      `INSERT INTO user_entitlements (user_id, plan, source)
+       VALUES ($1, 'free', 'default')
+       ON CONFLICT (user_id) DO NOTHING`,
+      [userId],
+    );
+    // Read the winner if another request created or upgraded the entitlement.
+    [row] = await executor.query(selectPlan, [userId]) as EntitlementDbRow[];
+  }
   if (!row) {
     // Table exists but the read raced (or older Neon role lacks the write) — Free default.
     return { userId, plan: "free", source: "default", updatedAt: new Date().toISOString() };
