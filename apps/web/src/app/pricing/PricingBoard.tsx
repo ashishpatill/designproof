@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AccountDialog } from "@/components/account/AccountDialog";
 import { useState, useTransition } from "react";
 import {
   HONESTY_LINE,
@@ -31,19 +32,31 @@ export function PricingBoard() {
   const [, startTransition] = useTransition();
   const [busyId, setBusyId] = useState<string | null>(null);
 
+  const [pendingCheckout, setPendingCheckout] = useState(false);
+
   function beginCheckout(id: string, productId?: string) {
     if (!productId) return;
     setStatus(null);
     setBusyId(id);
     startTransition(async () => {
       const result = await startCheckout(productId);
-      if (!result.ok) setStatus(result.message);
+      if (!result.ok) {
+        if (result.needsSignIn) setPendingCheckout(true);
+        else setStatus(result.message);
+      }
       setBusyId(null);
     });
   }
 
   return (
     <div data-testid="pricing-board">
+      {pendingCheckout && <AccountDialog
+        onClose={() => setPendingCheckout(false)}
+        onSignedIn={() => {
+          setPendingCheckout(false);
+          setStatus("Signed in. Select your plan to continue to checkout.");
+        }}
+      />}
       <div className="pr-cadence" role="group" aria-label="Billing cadence">
         <button
           type="button"

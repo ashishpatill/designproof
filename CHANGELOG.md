@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added DesignProof sign-in, registration, and email recovery screens, a pricing sign-in dialog, and account plan details backed by Neon. Production requires the DesignProof Neon Auth environment to be configured.
+
 ## 2026-10-30 — Dependency security bumps
 
 - `@cursor/sdk` 1.0.23 → 1.2.0 (drops `@connectrpc/connect-node`, which pinned `undici` 5.29.0; GHSA-2m5v-pch6-74hx).

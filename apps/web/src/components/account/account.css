@@ -1,0 +1,43 @@
+.dp-account-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: var(--surface-paper);
+}
+.dp-account-dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  width: min(30rem, calc(100% - 2rem));
+}
+.dp-account-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.dp-account-card {
+  box-sizing: border-box;
+  width: min(100%, 30rem);
+  background: var(--surface-paper);
+  color: var(--ink-on-paper);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid currentColor;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+}
+.dp-account-card h1 {
+  font: 400 clamp(2.4rem, 8vw, 3.5rem)/1 var(--font-instrument), Georgia, serif;
+  margin: 1.25rem 0 .75rem;
+}
+.dp-account-brand { font: .8rem var(--font-ibm-plex), monospace; text-transform: uppercase; }
+.dp-account-card form, .dp-account-card label { display: grid; gap: .5rem; }
+.dp-account-card form { gap: 1rem; margin-block: 1.5rem; }
+.dp-account-card input, .dp-account-submit {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: .75rem;
+  font: inherit;
+  border: 1px solid currentColor;
+}
+.dp-account-submit { color: var(--surface-paper); background: var(--ink-on-paper); cursor: pointer; }
+.dp-account-actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
+.dp-account-actions button { font: inherit; text-decoration: underline; cursor: pointer; }
+.dp-account-close { float: right; margin: .65rem; }

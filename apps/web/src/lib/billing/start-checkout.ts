@@ -11,7 +11,7 @@
 
 export type CheckoutResult =
   | { ok: true }
-  | { ok: false; message: string };
+  | { ok: false; message: string; needsSignIn?: boolean };
 
 export async function startCheckout(productId: string): Promise<CheckoutResult> {
   if (!productId) {
@@ -23,6 +23,8 @@ export async function startCheckout(productId: string): Promise<CheckoutResult> 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ productId }),
     });
+
+    if (res.status === 401) return { ok: false, message: "Sign in to continue.", needsSignIn: true };
 
     if (res.status === 501 || res.status === 404) {
       const body = (await res.json().catch(() => null)) as { error?: string } | null;

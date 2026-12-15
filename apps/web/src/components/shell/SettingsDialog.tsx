@@ -7,10 +7,41 @@ import {
   formatCaptureHealth,
   type CaptureHealthPayload,
 } from "@/lib/capture-honesty";
-import { SettingsPlanSection } from "@/components/billing";
+import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
+import { SettingsPlanSection, type PlanChipState } from "@/components/billing";
 
 export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const titleId = useId();
+  const [account, setAccount] = useState<{ signedIn: boolean; plan: PlanChipState["plan"] } | null>(null);
+  const [accountError, setAccountError] = useState("");
+
+  useEffect(() => {
+    if (!open) return;
+    const controller = new AbortController();
+    setAccount(null);
+    setAccountError("");
+    void fetch("/api/account", { signal: controller.signal, cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (controller.signal.aborted) return;
+        if (response.ok || response.status === 401 || data.signedIn === true) setAccount(data);
+        else setAccountError("Account information is unavailable.");
+      })
+      .catch(() => { if (!controller.signal.aborted) setAccountError("Account information is unavailable."); });
+    return () => controller.abort();
+  }, [open]);
+
+  async function signOut() {
+    setAccountError("");
+    try {
+      const result = await authClient.signOut();
+      if (result.error) throw new Error();
+      window.location.reload();
+    } catch {
+      setAccountError("Could not sign out. Try again.");
+    }
+  }
   const [config, setConfig] = useState<ByokConfig>({});
   const [saved, setSaved] = useState(false);
   const [testState, setTestState] = useState<"idle" | "testing" | "ok" | "error">("idle");
@@ -116,7 +147,11 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
           </button>
         </div>
 
-        <SettingsPlanSection planState={null} />
+        <SettingsPlanSection planState={account?.plan ? { plan: account.plan } : null} />
+        {account?.signedIn && !account.plan && <p role="status">Your plan is temporarily unavailable.</p>}
+        {account?.signedIn === true && <button type="button" onClick={signOut}>Sign out</button>}
+        {account?.signedIn === false && <Link href="/auth/sign-in">Sign in or create an account</Link>}
+        {accountError && <p role="alert">{accountError}</p>}
 
         <div className="mt-6 mb-2">
           <h3 className="font-display text-lg text-text">Keys &amp; integrations</h3>
