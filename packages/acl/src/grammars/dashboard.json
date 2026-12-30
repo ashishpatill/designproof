@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dashboard",
+  "title": "Operations dashboard",
+  "version": "1.0.0",
+  "status": "supported",
+  "density": "compact",
+  "motionBudgetMs": 150,
+  "budgets": { "root": "medium", "route": "medium", "page": "medium", "section": "medium", "component": "low", "state": "low" },
+  "rules": [
+    { "id": "GRAMMAR-DASH-001", "title": "Tabular numerals for metrics", "severity": "P1", "check": "numeric cells use font-variant-numeric: tabular-nums" },
+    { "id": "GRAMMAR-DASH-002", "title": "No decorative gradients", "severity": "P1", "check": "surfaces use flat contract tokens, not gradient fills" },
+    { "id": "GRAMMAR-DASH-003", "title": "State coverage on every data region", "severity": "P0", "check": "loading, empty, error and long-content states exist" },
+    { "id": "GRAMMAR-DASH-004", "title": "Restrained motion", "severity": "P2", "check": "transitions stay within the grammar motion budget" }
+  ],
+  "voice": {
+    "tone": "Terse operational labels; numbers first, adjectives last.",
+    "banned": ["unlock", "supercharge", "seamless", "revolutionize"],
+    "examples": ["3 alerts open", "Last sync 14:02 UTC", "No failed runs in the last 24h"]
+  },
+  "platforms": ["web", "react-native"],
+  "extensionPoints": ["screen:overview", "screen:detail", "widget:metric-tile", "task:filter-bar"]
+}

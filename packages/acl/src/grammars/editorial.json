@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "editorial",
+  "title": "Editorial / long-form",
+  "version": "1.0.0",
+  "status": "supported",
+  "density": "comfortable",
+  "motionBudgetMs": 200,
+  "budgets": { "root": "high", "route": "medium", "page": "medium", "section": "medium", "component": "low", "state": "low" },
+  "rules": [
+    { "id": "GRAMMAR-ED-001", "title": "Measured prose column", "severity": "P1", "check": "body copy line length stays between 45 and 75 characters" },
+    { "id": "GRAMMAR-ED-002", "title": "No card soup", "severity": "P1", "check": "long-form content is not broken into repeated cards" },
+    { "id": "GRAMMAR-ED-003", "title": "Reading order landmarks", "severity": "P0", "check": "headings and ARIA landmarks follow the reading order" }
+  ],
+  "voice": {
+    "tone": "Measured, specific prose; one idea per paragraph.",
+    "banned": ["game-changer", "revolutionize", "elevate your"],
+    "examples": ["The ledger opens at the seam.", "Two numbers explain the month."]
+  },
+  "platforms": ["web"],
+  "extensionPoints": ["chapter:opening", "chapter:body", "task:article-page"]
+}

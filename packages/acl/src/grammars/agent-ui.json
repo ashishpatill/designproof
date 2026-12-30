@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-ui",
+  "title": "Agent / conversational UI",
+  "version": "1.0.0",
+  "status": "supported",
+  "density": "comfortable",
+  "motionBudgetMs": 180,
+  "budgets": { "root": "medium", "route": "medium", "page": "medium", "section": "medium", "component": "low", "state": "low" },
+  "rules": [
+    { "id": "DP-AGENT-001", "title": "Streaming layout stability", "severity": "P0", "check": "content outside the active bubble/composer shifts <= 1px while streaming" },
+    { "id": "DP-AGENT-004", "title": "Destructive approval gate", "severity": "P0", "check": "scope and diff preview shown; Approve and Reject are separated; bare Enter never approves" },
+    { "id": "DP-AGENT-005", "title": "Tool trace is structured", "severity": "P1", "check": "tool calls render as a structured trace, not a single spinner" },
+    { "id": "DP-AGENT-006", "title": "Citations are traceable", "severity": "P1", "check": "cited sources link to their origin" },
+    { "id": "DP-AGENT-008", "title": "Composer keyboard contract", "severity": "P1", "check": "chips removable by keyboard, Enter sends and Shift+Enter inserts a newline" }
+  ],
+  "voice": {
+    "tone": "States what the agent is doing now and what it will do next; never fakes progress.",
+    "banned": ["thinking...", "magic", "just", "simply", "seamless"],
+    "examples": ["Reading 3 files", "Waiting for your approval to write 2 files", "Stopped after 12s"]
+  },
+  "platforms": ["web", "react-native"],
+  "extensionPoints": ["surface:transcript", "surface:composer", "surface:approval", "task:agent-console"]
+}

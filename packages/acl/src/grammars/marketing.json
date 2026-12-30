@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "marketing",
+  "title": "Marketing site",
+  "version": "1.0.0",
+  "status": "supported",
+  "density": "spacious",
+  "motionBudgetMs": 300,
+  "budgets": { "root": "high", "route": "high", "page": "high", "section": "medium", "component": "low", "state": "low" },
+  "rules": [
+    { "id": "GRAMMAR-MKT-001", "title": "Concept thesis from the subject", "severity": "P1", "check": "hero metaphor is derived from the product subject, not a generic SaaS template" },
+    { "id": "GRAMMAR-MKT-002", "title": "Reduced-motion replacement", "severity": "P0", "check": "every motion entrance has a reduced-motion alternative" },
+    { "id": "GRAMMAR-MKT-003", "title": "No fabricated proof", "severity": "P0", "check": "metrics and logos carry a source or are marked as examples" },
+    { "id": "GRAMMAR-MKT-004", "title": "Type scale contrast", "severity": "P1", "check": "display scale is at least 1.25x body with contract tokens" }
+  ],
+  "voice": {
+    "tone": "Concrete and specific; name the mechanism, not the vibe.",
+    "banned": ["unlock", "unleash", "seamless", "cutting-edge", "next-gen"],
+    "examples": ["Every invoice reconciled before Monday.", "One table, every supplier."]
+  },
+  "platforms": ["web", "react-native", "flutter"],
+  "extensionPoints": ["section:hero", "section:proof", "section:pricing", "task:landing-page"]
+}

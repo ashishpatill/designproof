@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mobile-native",
+  "title": "Mobile native app",
+  "version": "1.0.0",
+  "status": "supported",
+  "density": "comfortable",
+  "motionBudgetMs": 200,
+  "budgets": { "root": "high", "route": "medium", "page": "medium", "section": "medium", "component": "low", "state": "low" },
+  "rules": [
+    { "id": "GRAMMAR-MOB-001", "title": "Platform HIG fidelity", "severity": "P1", "check": "navigation, safe areas and back behaviour follow the platform HIG / Material 3" },
+    { "id": "GRAMMAR-MOB-002", "title": "Touch target size", "severity": "P0", "check": "interactive targets are at least 44pt iOS / 48dp Android" },
+    { "id": "GRAMMAR-MOB-003", "title": "Shared contract tokens", "severity": "P0", "check": "native theme is generated from the compiled contract, never re-typed by hand" }
+  ],
+  "voice": {
+    "tone": "Short, action-first labels that fit native navigation bars.",
+    "banned": ["unlock", "supercharge", "seamless"],
+    "examples": ["Today", "Add entry", "Saved 2 min ago"]
+  },
+  "platforms": ["react-native", "flutter", "swiftui", "jetpack-compose"],
+  "extensionPoints": ["screen:root", "sheet:approval", "task:native-screen"]
+}
