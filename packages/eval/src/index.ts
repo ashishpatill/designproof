@@ -41,3 +41,10 @@ export type {
   RunEvalOptions,
   TamperCaseReport,
 } from "./suite";
+export { runPhase2Eval, toPhase2Baseline, loadPhase2Baseline } from "./phase2";
+export type {
+  Phase2ControlReport,
+  Phase2EvalOptions,
+  Phase2EvalReport,
+  Phase2RuleAdmission,
+} from "./phase2";

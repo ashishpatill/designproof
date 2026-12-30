@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "phase": "2",
+  "suiteId": "designproof-eval-phase2-v1",
+  "generatedAt": "2026-12-27T20:34:12.010Z",
+  "passed": true,
+  "admission": {
+    "total": 15,
+    "passed": 15
+  },
+  "stateMatrix": {
+    "brokenStatus": "FAIL",
+    "cleanStatus": "PASS",
+    "cleanFindings": 0,
+    "brokenRuleInstances": {
+      "DP-STATE-002": 64,
+      "DP-STATE-003": 20,
+      "DP-STATE-004": 8,
+      "DP-STATE-005": 12,
+      "DP-STATE-006": 10
+    }
+  },
+  "agentUi": {
+    "brokenStatus": "FAIL",
+    "cleanStatus": "PASS",
+    "cleanFindings": 0,
+    "brokenRuleInstances": {
+      "DP-AGENT-001": 2,
+      "DP-AGENT-002": 2,
+      "DP-AGENT-003": 2,
+      "DP-AGENT-004": 5,
+      "DP-AGENT-005": 4,
+      "DP-AGENT-006": 3,
+      "DP-AGENT-007": 4,
+      "DP-AGENT-008": 4
+    }
+  },
+  "parity": {
+    "exactStatus": "PASS",
+    "colorStatus": "FAIL",
+    "spacingStatus": "FAIL",
+    "exactFindings": 0,
+    "ruleInstances": {
+      "DP-PARITY-001": 2,
+      "DP-PARITY-002": 2
+    }
+  },
+  "controls": [
+    {
+      "id": "state-broken",
+      "kind": "state",
+      "status": "FAIL",
+      "findings": 5,
+      "ruleInstances": {
+        "DP-STATE-002": 64,
+        "DP-STATE-003": 20,
+        "DP-STATE-004": 8,
+        "DP-STATE-005": 12,
+        "DP-STATE-006": 10
+      }
+    },
+    {
+      "id": "state-clean",
+      "kind": "state",
+      "status": "PASS",
+      "findings": 0,
+      "ruleInstances": {
+        "DP-STATE-002": 0,
+        "DP-STATE-003": 0,
+        "DP-STATE-004": 0,
+        "DP-STATE-005": 0,
+        "DP-STATE-006": 0
+      }
+    },
+    {
+      "id": "agent-broken",
+      "kind": "agent",
+      "status": "FAIL",
+      "findings": 8,
+      "ruleInstances": {
+        "DP-AGENT-001": 2,
+        "DP-AGENT-002": 2,
+        "DP-AGENT-003": 2,
+        "DP-AGENT-004": 5,
+        "DP-AGENT-005": 4,
+        "DP-AGENT-006": 3,
+        "DP-AGENT-007": 4,
+        "DP-AGENT-008": 4
+      }
+    },
+    {
+      "id": "agent-clean",
+      "kind": "agent",
+      "status": "PASS",
+      "findings": 0,
+      "ruleInstances": {
+        "DP-AGENT-001": 0,
+        "DP-AGENT-002": 0,
+        "DP-AGENT-003": 0,
+        "DP-AGENT-004": 0,
+        "DP-AGENT-005": 0,
+        "DP-AGENT-006": 0,
+        "DP-AGENT-007": 0,
+        "DP-AGENT-008": 0
+      }
+    },
+    {
+      "id": "parity-exact",
+      "kind": "parity",
+      "status": "PASS",
+      "findings": 0,
+      "ruleInstances": {
+        "DP-PARITY-001": 0,
+        "DP-PARITY-002": 0
+      }
+    },
+    {
+      "id": "parity-color",
+      "kind": "parity",
+      "status": "FAIL",
+      "findings": 1,
+      "ruleInstances": {
+        "DP-PARITY-001": 2,
+        "DP-PARITY-002": 0
+      }
+    },
+    {
+      "id": "parity-spacing",
+      "kind": "parity",
+      "status": "FAIL",
+      "findings": 1,
+      "ruleInstances": {
+        "DP-PARITY-001": 0,
+        "DP-PARITY-002": 2
+      }
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "DP-STATE-002",
+      "subsystem": "state",
+      "positivesDetected": 64,
+      "decoyChecks": [
+        {
+          "decoy": "state-clean/desktop-1280#controls-styled",
+          "app": "state-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-STATE-003",
+      "subsystem": "state",
+      "positivesDetected": 20,
+      "decoyChecks": [
+        {
+          "decoy": "state-clean/desktop-1280#async-states",
+          "app": "state-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-STATE-004",
+      "subsystem": "state",
+      "positivesDetected": 8,
+      "decoyChecks": [
+        {
+          "decoy": "state-clean/desktop-1280#validation-state",
+          "app": "state-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-STATE-005",
+      "subsystem": "state",
+      "positivesDetected": 12,
+      "decoyChecks": [
+        {
+          "decoy": "state-clean/desktop-1280#long-content-wraps",
+          "app": "state-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-STATE-006",
+      "subsystem": "state",
+      "positivesDetected": 10,
+      "decoyChecks": [
+        {
+          "decoy": "state-clean/reflow-320#responsive-layout",
+          "app": "state-clean",
+          "ok": true
+        },
+        {
+          "decoy": "state-clean/dark#dark-scheme",
+          "app": "state-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-001",
+      "subsystem": "agent",
+      "positivesDetected": 2,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#stable-layout",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-002",
+      "subsystem": "agent",
+      "positivesDetected": 2,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#scroll-escape",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-003",
+      "subsystem": "agent",
+      "positivesDetected": 2,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#interruptible-stop",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-004",
+      "subsystem": "agent",
+      "positivesDetected": 5,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#approval-gate",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-005",
+      "subsystem": "agent",
+      "positivesDetected": 4,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#tool-traces",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-006",
+      "subsystem": "agent",
+      "positivesDetected": 3,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#citations",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-007",
+      "subsystem": "agent",
+      "positivesDetected": 4,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#inline-diff",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-AGENT-008",
+      "subsystem": "agent",
+      "positivesDetected": 4,
+      "decoyChecks": [
+        {
+          "decoy": "agent-clean#composer",
+          "app": "agent-clean",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-PARITY-001",
+      "subsystem": "parity",
+      "positivesDetected": 2,
+      "decoyChecks": [
+        {
+          "decoy": "parity-exact#identical-colors",
+          "app": "parity-exact",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "ruleId": "DP-PARITY-002",
+      "subsystem": "parity",
+      "positivesDetected": 2,
+      "decoyChecks": [
+        {
+          "decoy": "parity-exact#identical-geometry",
+          "app": "parity-exact",
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

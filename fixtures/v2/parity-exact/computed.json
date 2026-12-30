@@ -1,0 +1,26 @@
+{
+  "header": {
+    "backgroundColor": "#1e293b",
+    "color": "#ffffff",
+    "paddingTop": "12px",
+    "paddingLeft": "16px"
+  },
+  "card-a": {
+    "backgroundColor": "#2f6fed",
+    "color": "#ffffff",
+    "paddingTop": "16px",
+    "paddingLeft": "16px"
+  },
+  "card-b": {
+    "backgroundColor": "#1f8a4c",
+    "color": "#ffffff",
+    "paddingTop": "16px",
+    "paddingLeft": "16px"
+  },
+  "footer": {
+    "backgroundColor": "#e2e8f0",
+    "color": "#1e293b",
+    "paddingTop": "8px",
+    "paddingLeft": "16px"
+  }
+}

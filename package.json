@@ -46,7 +46,9 @@
     "agency:learn": "pnpm -F @tell/design-skills exec tsx ../../scripts/agency-pipeline/learn.ts",
     "verify:crease-scorecard": "node scripts/verify-crease-scorecard-align.mjs",
     "eval:gate": "node packages/eval/scripts/eval-gate.mjs",
-    "eval:gate:write-baseline": "node packages/eval/scripts/eval-gate.mjs --write-baseline"
+    "eval:gate:write-baseline": "node packages/eval/scripts/eval-gate.mjs --write-baseline",
+    "eval:gate:phase2": "node packages/eval/scripts/eval-phase2-gate.mjs",
+    "eval:gate:phase2:write-baseline": "node packages/eval/scripts/eval-phase2-gate.mjs --write-baseline"
   },
   "devDependencies": {
     "playwright": "^1.49.1",

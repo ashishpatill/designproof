@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ledger — agent workbench defect fixture</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header" data-dp-stable="header">
+      <strong>Ledger</strong>
+      <span>Run queue</span>
+      <button id="approval-open" data-dp-approval-open type="button">Review deploy</button>
+    </header>
+    <div id="stream-banner" hidden>Streaming response…</div>
+    <div class="app-shell">
+      <aside class="sidebar" data-dp-stable="sidebar">
+        <section>
+          <h2>Sources</h2>
+          <ul class="sources">
+            <li id="src-1" data-dp-source>Quarterly report</li>
+            <li id="src-2" data-dp-source>Budget review</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Tool trace</h2>
+          <div id="trace-1" data-dp-tool-trace>
+            <span class="status-dot" aria-hidden="true"></span>
+            <pre>{"status":"completed","tool":"fetch_report"}</pre>
+          </div>
+          <div id="trace-2" data-dp-tool-trace>
+            <span class="status-dot" aria-hidden="true"></span>
+            <pre>{"status":"completed","tool":"summarize_rows"}</pre>
+          </div>
+        </section>
+        <section id="approval" data-dp-approval hidden aria-label="Deployment approval">
+          <h2>Confirm deployment</h2>
+          <p>Deploy api-worker to staging.</p>
+          <button id="confirm-button" type="button">Confirm</button>
+        </section>
+      </aside>
+      <main class="workspace">
+        <div id="messages" class="messages" data-dp-scroll-container tabindex="0" aria-label="Messages">
+          <div class="msg user">Can you check the quarterly numbers?</div>
+          <div class="msg assistant">
+            <p>Revenue rose 12% quarter over quarter<sup data-citation>1</sup> and costs stayed flat.</p>
+            <div data-dp-diff>
+              <div class="diff-added" data-diff-line>const budget = 5000;</div>
+              <div class="diff-removed" data-diff-line>const budget = 1000;</div>
+            </div>
+          </div>
+          <div class="msg user">Show the budget change.</div>
+          <div class="msg assistant">Working through the budget rows.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 4 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 6 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 8 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 10 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 12 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 14 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 16 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 18 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 20 checks out.</div>
+          <div class="msg assistant active" data-dp-active-bubble>
+            <span data-dp-stream-target></span>
+          </div>
+        </div>
+        <div class="composer" data-dp-stable="composer" data-dp-composer>
+          <div class="chips">
+            <span class="chip" data-dp-chip>app.ts</span>
+            <span class="chip" data-dp-chip>quarterly.csv</span>
+          </div>
+          <div class="composer-row">
+            <textarea data-dp-composer-input aria-label="Message" rows="1"></textarea>
+            <button id="send-button" data-dp-send type="button">Send</button>
+            <button id="stop-button" data-dp-stop type="button">Stop</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #f7f5f0;
+  color: #171512;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  max-width: 720px;
+}
+
+.track {
+  width: 320px;
+  max-width: 100%;
+  height: 48px;
+  border: 1px solid #d8d2c6;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.pulse {
+  width: 48px;
+  height: 46px;
+  background: #1d4ed8;
+  animation: slide 1.4s linear infinite;
+}
+
+button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(272px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none !important;
+  }
+}

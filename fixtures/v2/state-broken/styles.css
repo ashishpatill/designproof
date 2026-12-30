@@ -1,0 +1,109 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.site-header {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+}
+
+main {
+  display: block;
+  padding: 12px;
+}
+
+.wide-banner {
+  width: 520px;
+  height: 40px;
+  background: #fee2e2;
+}
+
+.wide-panel {
+  width: 720px;
+  height: 40px;
+  background: #dbeafe;
+}
+
+.panel {
+  padding: 12px;
+  border: 1px solid #d8d2c6;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button,
+a[href] {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border: 1px solid #1d4ed8;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:focus,
+a:focus {
+  outline: none;
+}
+
+/* No :hover, :focus-visible, :active or :disabled visual deltas for controls. */
+
+#long-card {
+  width: 220px;
+  height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+}
+
+#long-note {
+  width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  max-width: 320px;
+}
+
+input {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #64748b;
+}
+
+[data-state="validation"] {
+  color: #8a1c1c;
+}
+
+[data-state="loading"],
+[data-state="empty"],
+[data-state="error"] {
+  padding: 6px;
+  border: 1px solid #cbd5e1;
+}

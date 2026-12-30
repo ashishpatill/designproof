@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>State defect fixture — broken matrix</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a id="brand" href="/">Ledger</a>
+      <a id="nav-reports" href="/reports">Reports</a>
+    </header>
+    <main>
+      <div class="wide-banner">Wide fixed banner</div>
+      <div class="wide-panel">Wide fixed panel</div>
+      <section class="panel">
+        <h1>Run queue</h1>
+        <p>Every run is checked before it ships.</p>
+        <div class="actions">
+          <button id="primary-action" type="button">Approve run</button>
+          <button id="secondary-action" type="button">Open details</button>
+          <button id="disabled-action" type="button" disabled>Archived</button>
+        </div>
+        <button id="load-items" data-dp-load type="button">Load items</button>
+        <div id="async-out" aria-live="polite">Nothing loaded</div>
+      </section>
+
+      <section class="panel">
+        <div id="long-card" data-long-target>Short summary</div>
+        <p id="long-note" data-long-target>Short note</p>
+      </section>
+
+      <section class="panel">
+        <form data-dp-form novalidate>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" />
+          <div id="email-error" data-state="validation" role="alert" hidden>Enter a valid email address.</div>
+          <button id="form-submit" type="submit">Send request</button>
+        </form>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

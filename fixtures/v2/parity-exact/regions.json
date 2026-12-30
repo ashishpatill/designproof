@@ -1,0 +1,62 @@
+{
+  "goal": [
+    {
+      "id": "header",
+      "x": 16,
+      "y": 12,
+      "width": 208,
+      "height": 28
+    },
+    {
+      "id": "card-a",
+      "x": 16,
+      "y": 56,
+      "width": 96,
+      "height": 64
+    },
+    {
+      "id": "card-b",
+      "x": 128,
+      "y": 56,
+      "width": 96,
+      "height": 64
+    },
+    {
+      "id": "footer",
+      "x": 16,
+      "y": 136,
+      "width": 208,
+      "height": 28
+    }
+  ],
+  "live": [
+    {
+      "id": "header",
+      "x": 16,
+      "y": 12,
+      "width": 208,
+      "height": 28
+    },
+    {
+      "id": "card-a",
+      "x": 16,
+      "y": 56,
+      "width": 96,
+      "height": 64
+    },
+    {
+      "id": "card-b",
+      "x": 128,
+      "y": 56,
+      "width": 96,
+      "height": 64
+    },
+    {
+      "id": "footer",
+      "x": 16,
+      "y": 136,
+      "width": 208,
+      "height": 28
+    }
+  ]
+}

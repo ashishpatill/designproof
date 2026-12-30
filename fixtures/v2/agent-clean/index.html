@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ledger — clean agent workbench</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header" data-dp-stable="header">
+      <strong>Ledger</strong>
+      <span>Run queue</span>
+      <button id="approval-open" data-dp-approval-open type="button">Review deploy</button>
+    </header>
+    <div class="app-shell">
+      <aside class="sidebar" data-dp-stable="sidebar">
+        <section aria-label="Sources">
+          <h2>Sources</h2>
+          <ul class="sources">
+            <li id="src-1" data-dp-source><a href="https://example.com/quarterly-report">Quarterly report</a></li>
+            <li id="src-2" data-dp-source><a href="https://example.com/budget-review">Budget review</a></li>
+          </ul>
+        </section>
+        <section aria-label="Tool trace">
+          <h2>Tool trace</h2>
+          <div id="trace-1" data-dp-tool-trace>
+            <details open>
+              <summary>fetch_report</summary>
+              <span data-tool-status>Completed</span>
+              <div role="tree" data-tool-tree aria-label="fetch_report arguments">
+                <div role="treeitem">query: quarterly revenue</div>
+              </div>
+            </details>
+          </div>
+          <div id="trace-2" data-dp-tool-trace>
+            <details open>
+              <summary>summarize_rows</summary>
+              <span data-tool-status>Completed</span>
+              <div role="tree" data-tool-tree aria-label="summarize_rows arguments">
+                <div role="treeitem">rows: 12</div>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="approval" data-dp-approval hidden aria-label="Deployment approval">
+          <h2>Approve deployment</h2>
+          <div data-dp-approval-scope>Scope: deploy api-worker v2.4.1 to staging (2 files)</div>
+          <pre data-dp-diff-preview>--- a/worker.ts
++++ b/worker.ts
+@@ -1 +1 @@
+-timeout = 1000
++timeout = 5000</pre>
+          <div class="approval-actions">
+            <button id="approve-button" type="button">Approve</button>
+            <button id="reject-button" type="button">Reject</button>
+          </div>
+        </section>
+      </aside>
+      <main class="workspace" aria-label="Conversation">
+        <div id="messages" class="messages" data-dp-scroll-container tabindex="0" aria-label="Messages">
+          <div class="msg user">Can you check the quarterly numbers?</div>
+          <div class="msg assistant">
+            <p>Revenue rose 12% quarter over quarter<!-- --><sup data-citation data-source-id="src-1">1</sup> and costs stayed flat<sup data-citation data-source-id="src-2">2</sup>.</p>
+            <div data-dp-diff>
+              <div data-diff-line data-diff-kind="added" aria-label="Added line">+ const budget = 5000;</div>
+              <div data-diff-line data-diff-kind="removed" aria-label="Removed line">- const budget = 1000;</div>
+            </div>
+          </div>
+          <div class="msg user">Show the budget change.</div>
+          <div class="msg assistant">Working through the budget rows.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 4 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 6 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 8 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 10 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 12 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 14 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 16 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 18 checks out.</div>
+          <div class="msg user">Keep going.</div>
+          <div class="msg assistant">Row 20 checks out.</div>
+          <div class="msg user">Now stream the summary.</div>
+          <div class="msg assistant active" data-dp-active-bubble>
+            <span data-dp-stream-target></span>
+          </div>
+        </div>
+        <div class="composer" data-dp-stable="composer" data-dp-composer>
+          <div class="chips" aria-label="Context chips">
+            <span id="chip-1" class="chip" data-dp-chip>app.ts <button type="button" data-chip-remove aria-label="Remove app.ts">×</button></span>
+            <span id="chip-2" class="chip" data-dp-chip>quarterly.csv <button type="button" data-chip-remove aria-label="Remove quarterly.csv">×</button></span>
+          </div>
+          <div class="composer-row">
+            <textarea data-dp-composer-input aria-label="Message" rows="1"></textarea>
+            <button id="send-button" data-dp-send type="button">Send</button>
+            <button id="stop-button" data-dp-stop type="button">Stop</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
