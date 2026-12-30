@@ -51,6 +51,8 @@
     "eval:gate:phase2:write-baseline": "node packages/eval/scripts/eval-phase2-gate.mjs --write-baseline",
     "eval:gate:phase3": "node packages/eval/scripts/eval-phase3-gate.mjs",
     "eval:gate:phase3:write-baseline": "node packages/eval/scripts/eval-phase3-gate.mjs --write-baseline",
+    "eval:gate:phase4": "node packages/eval/scripts/eval-phase4-gate.mjs",
+    "eval:gate:phase4:write-baseline": "node packages/eval/scripts/eval-phase4-gate.mjs --write-baseline",
     "kit:sample": "node packages/eval/scripts/generate-kit-sample.mjs"
   },
   "devDependencies": {

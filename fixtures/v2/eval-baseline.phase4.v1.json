@@ -1,0 +1,296 @@
+{
+  "suiteId": "designproof-eval-phase4-v1",
+  "passed": true,
+  "dataset": {
+    "datasetId": "trainbench-v1",
+    "version": "1.0.0",
+    "episodes": 15,
+    "train": 3,
+    "validation": 1,
+    "holdout": 3,
+    "silver": 2,
+    "gold": 2,
+    "dropsDuplicate": 1,
+    "dropsConsent": 0,
+    "dropsLicense": 0,
+    "dropsReceipt": 6,
+    "dropsRedaction": 0,
+    "dropsLeakage": 0,
+    "dropsTombstoned": 1,
+    "distinctProjects": 7,
+    "distinctKinds": 5,
+    "checksPassed": 9,
+    "checksTotal": 9,
+    "releaseAllowed": true,
+    "dataCardSha256": "da6da7c8184197fc7bba3a72d57ea3f8aceaf28c029bed7fb87ca960b54270c1",
+    "fixtureBacked": true,
+    "holdoutProjects": 3,
+    "holdoutOverlapWithTrain": 0,
+    "builtVerified": true
+  },
+  "rewardModel": {
+    "featureCount": 17,
+    "trainPairs": 4,
+    "testPairs": 3,
+    "trainAccuracy": 1,
+    "holdoutAccuracy": 1,
+    "recomputedHoldoutAccuracy": 1,
+    "randomBaselineAccuracy": 0.515625,
+    "margin": 8.283901,
+    "deterministicRetrainMatches": true,
+    "trainedOnHoldout": false
+  },
+  "rlvr": {
+    "rows": 8,
+    "clean": true,
+    "trainingRows": 8,
+    "recomputedReceiptHashMatches": 8,
+    "recomputedRewardMatches": 8,
+    "plantedForgedClaimRejected": true,
+    "plantedForgedReceiptRejected": true,
+    "plantedContradictionRejected": true,
+    "incidentCount": 0
+  },
+  "ablation": {
+    "learner": "linear-softmax-policy-head-v1",
+    "cases": 10,
+    "baseProofPassRate": 0,
+    "genericProofPassRate": 0,
+    "designproofProofPassRate": 1,
+    "designproofVsBaseProofDelta": 1,
+    "designproofVsGenericProofDelta": 1,
+    "designproofVsBasePreferenceDelta": 0.5,
+    "trainingRowsDesignproof": 11,
+    "trainingRowsGeneric": 11,
+    "trainingHoldoutOverlap": 0,
+    "claimAllowed": true,
+    "llmAdapterTrained": false,
+    "externalGpuStepRequired": true,
+    "plantedLeakageRejected": true
+  },
+  "skills": {
+    "entries": 3,
+    "promoted": 2,
+    "held": 1,
+    "rawBodiesStored": 0,
+    "rolledBackVersions": 2,
+    "approvedTrials": 3,
+    "sandboxNoExecNetwork": true
+  },
+  "training": {
+    "scriptsPresent": 6,
+    "configsPresent": 4,
+    "externalSteps": 8
+  },
+  "b2": {
+    "credentialsAbsentHandled": true,
+    "secretsNotDisplayed": true
+  },
+  "checks": [
+    {
+      "id": "dataset_manifest_verified",
+      "passed": true,
+      "detail": "split hashes, row counts, data card hash and lineage match"
+    },
+    {
+      "id": "dataset_release_gates",
+      "passed": true,
+      "detail": "9/9 gates passed"
+    },
+    {
+      "id": "dataset_consent_and_redaction",
+      "passed": true,
+      "detail": "all included episodes consented + clean redaction reports"
+    },
+    {
+      "id": "dataset_drops_recorded",
+      "passed": true,
+      "detail": "{\"duplicate\":1,\"consent\":0,\"license\":0,\"receipt\":6,\"redaction\":0,\"leakage\":0,\"tombstoned\":1}"
+    },
+    {
+      "id": "dataset_holdout_disjoint",
+      "passed": true,
+      "detail": "holdout rows=3; projects=3; overlap=0"
+    },
+    {
+      "id": "dataset_tombstone_excluded",
+      "passed": true,
+      "detail": "tombstoned fixture episode absent from lineage"
+    },
+    {
+      "id": "dataset_tombstone_gate",
+      "passed": true,
+      "detail": "tombstones_applied gate passed"
+    },
+    {
+      "id": "dataset_license_ledger",
+      "passed": true,
+      "detail": "1 license entries all allow training"
+    },
+    {
+      "id": "dataset_diversity",
+      "passed": true,
+      "detail": "7 projects, 5 kinds, topKindShare=0.286, topProjectShare=0.143"
+    },
+    {
+      "id": "dataset_fixture_honesty",
+      "passed": true,
+      "detail": "data card labels synthetic fixture provenance and limitations"
+    },
+    {
+      "id": "reward_model_beats_random",
+      "passed": true,
+      "detail": "holdout=1 random=0.515625"
+    },
+    {
+      "id": "reward_model_accuracy_recomputed",
+      "passed": true,
+      "detail": "recomputed=1"
+    },
+    {
+      "id": "reward_model_random_baseline_recomputed",
+      "passed": true,
+      "detail": "recomputed=0.515625"
+    },
+    {
+      "id": "reward_model_deterministic_retrain",
+      "passed": true,
+      "detail": "retraining with the same fixture rows reproduces weights and metrics"
+    },
+    {
+      "id": "reward_model_margin_positive",
+      "passed": true,
+      "detail": "margin=8.283901"
+    },
+    {
+      "id": "reward_model_holdout_not_trained",
+      "passed": true,
+      "detail": "test pairs are holdout projects; none of their episodes appear in training pairs"
+    },
+    {
+      "id": "rlvr_audit_clean",
+      "passed": true,
+      "detail": "rows=8 incidents=0"
+    },
+    {
+      "id": "rlvr_receipt_hashes_recomputed",
+      "passed": true,
+      "detail": "8/8 row hashes match independent recomputation"
+    },
+    {
+      "id": "rlvr_rewards_recomputed",
+      "passed": true,
+      "detail": "8/8 verified rewards match the formula"
+    },
+    {
+      "id": "rlvr_no_holdout_leak",
+      "passed": true,
+      "detail": "holdout episodes in training rows=0"
+    },
+    {
+      "id": "rlvr_planted_attacks_rejected",
+      "passed": true,
+      "detail": "forgedClaim=true forgedReceipt=true contradiction=true"
+    },
+    {
+      "id": "reward_hack_incidents_zero",
+      "passed": true,
+      "detail": "incidents=0"
+    },
+    {
+      "id": "ablation_claim_gated",
+      "passed": true,
+      "detail": "7/7 gates passed"
+    },
+    {
+      "id": "ablation_regenerated_equals_fixture",
+      "passed": true,
+      "detail": "regenerated report equals committed fixture report"
+    },
+    {
+      "id": "ablation_designproof_beats_base_and_generic",
+      "passed": true,
+      "detail": "proof 0/0/1; pref 0.5/0.5/1"
+    },
+    {
+      "id": "ablation_matched_rows",
+      "passed": true,
+      "detail": "designproof=11 generic=11"
+    },
+    {
+      "id": "ablation_holdout_disjoint",
+      "passed": true,
+      "detail": "training=6 holdout=6 overlap=0"
+    },
+    {
+      "id": "ablation_cost_not_worse",
+      "passed": true,
+      "detail": "cost base=3 dp=1"
+    },
+    {
+      "id": "ablation_planted_leakage_rejected",
+      "passed": true,
+      "detail": "forcing a holdout episode into training trips heldout_projects_disjoint and blocks claimAllowed"
+    },
+    {
+      "id": "ablation_honesty_markers",
+      "passed": true,
+      "detail": "no LLM adapter claim; simulated preference; GPU step explicit"
+    },
+    {
+      "id": "skills_entries_vetted",
+      "passed": true,
+      "detail": "entries=3 promoted=2"
+    },
+    {
+      "id": "skills_no_raw_body_stored",
+      "passed": true,
+      "detail": "no third-party body stored; promoted skills are DesignProof-native re-expressions"
+    },
+    {
+      "id": "skills_trials_and_approval",
+      "passed": true,
+      "detail": "approved=3; held=1"
+    },
+    {
+      "id": "skills_rollback_metadata",
+      "passed": true,
+      "detail": "rolledBackVersions=2; rollbackTo metadata present"
+    },
+    {
+      "id": "skills_sandbox_policy",
+      "passed": true,
+      "detail": "network=false exec=false rawScriptExecution=false on every ingested skill scan"
+    },
+    {
+      "id": "skills_rejection_paths_tested",
+      "passed": true,
+      "detail": "unit + CLI tests cover rejected_license, rejected_security and rejected_copy paths"
+    },
+    {
+      "id": "training_scripts_present",
+      "passed": true,
+      "detail": "scripts=6/6 configs=4/4"
+    },
+    {
+      "id": "training_external_gpu_marked",
+      "passed": true,
+      "detail": "status=scripts-validated-locally-no-gpu-execution; externalSteps=8"
+    },
+    {
+      "id": "b2_missing_credentials_reported",
+      "passed": true,
+      "detail": "missing=B2_APPLICATION_KEY_ID,B2_APPLICATION_KEY,B2_ENDPOINT (or B2_REGION)"
+    },
+    {
+      "id": "b2_config_no_secret_leak",
+      "passed": true,
+      "detail": "describeB2Settings omits key material"
+    },
+    {
+      "id": "b2_adapter_implementations",
+      "passed": true,
+      "detail": "MemoryObjectStore, LocalObjectStore and S3ObjectStore (SigV4 + object lock + SSE) are unit-tested locally"
+    }
+  ]
+}

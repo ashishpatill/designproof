@@ -65,3 +65,12 @@ export type {
   Phase3Baseline,
   PilotArmReport,
 } from "./phase3";
+export {
+  PHASE4_SUITE_ID,
+  runPhase4Eval,
+  toPhase4Baseline,
+} from "./phase4";
+export type {
+  Phase4EvalCheck,
+  Phase4EvalReport,
+} from "./phase4";
