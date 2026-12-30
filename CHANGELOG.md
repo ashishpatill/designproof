@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — Competitive research: design-agent processing and iteration
+
+- Added [`docs/research/2026-12-30-competitive-design-iteration-landscape.md`](./docs/research/2026-12-30-competitive-design-iteration-landscape.md): OpenDesign repo + website deep dive (architecture, DESIGN.md design systems, 16-rule token-aware lint, Design Jury 5-panelist LLM critic with 8.0 threshold, critique rollout ratchet, memory raw-events spec, self-evolution and observability planning specs, admitted artifact-snapshot gap) alongside how Claude Design, v0, Lovable, Bolt, Stitch, Figma Make, Replit Agent 4, impeccable and sampled OSS repos ground, critique, iterate, remember and verify designs; 2026 benchmark landscape (FigmaEval, AUV-Bench, UXBench, Design Theater, ComponentBench); gap analysis against DesignProof 2.0.
+- Registered the doc in [`docs/manifest.json`](./docs/manifest.json) (status `research`) and linked it from [`docs/README.md`](./docs/README.md). Research/documentation only: no code, tests, fixtures or dependencies changed.
+
 ## 2026-12-30 — Agent-first documentation system
 
 - Added canonical [`docs/AGENT-DOCS-STANDARD.md`](./docs/AGENT-DOCS-STANDARD.md) for this repo and generated Project Design Kit projects: required doc set, writing rules, manifest schema and local gate. Cites current conventions with access date 2026-12-30: [AGENTS.md](https://agents.md/), [llms.txt v2.1](https://llmstxt.org/), [Claude Code memory](https://code.claude.com/docs/en/memory), [Agent Skills](https://agentskills.io/specification) and [MCP](https://modelcontextprotocol.io/docs/draft/learn/server-concepts).

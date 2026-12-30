@@ -578,6 +578,19 @@
       "lastVerified": "2026-12-30"
     },
     {
+      "path": "docs/research/2026-12-30-competitive-design-iteration-landscape.md",
+      "title": "Competitive research: design-agent processing and iteration",
+      "purpose": "Point-in-time survey of OpenDesign (repo + site) and adjacent design products/benchmarks: how they ground, critique, iterate, remember and verify designs; gap analysis against DesignProof 2.0.",
+      "audience": [
+        "maintainer",
+        "product",
+        "coding-agent"
+      ],
+      "status": "research",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
       "path": "docs/skills/README.md",
       "title": "DesignProof-owned skill stubs",
       "purpose": "Skill stub versus runtime twin policy and registry.",
