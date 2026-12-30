@@ -271,11 +271,32 @@ Free tier may spin down after idle — first request after sleep is slow (~30–
 | `NEON_AUTH_BASE_URL` | — | Neon Auth base URL (Console → Auth) for hosted sign-in; with `NEON_AUTH_COOKIE_SECRET` (32+ chars) enables `/api/auth/*` and the `/studio` gate |
 | `NEON_AUTH_COOKIE_SECRET` | — | Cookie signing secret for Neon Auth sessions (32+ chars). Console also needs email/password + verification/reset email delivery and delete-user enabled — see [auth live smoke](features/auth-and-account.md#live-neon-auth-smoke-checklist) |
 | `DODO_ENVIRONMENT` | `test` | Billing mode. Production must set `live`; anything else is test mode (test keys, test products, test.dodopayments.com) |
-| `DODO_DESIGNPROOF_LIVE_API_KEY` | — | Dodo LIVE API key for `/api/billing/checkout` in production |
-| `DODO_DESIGNPROOF_TEST_API_KEY` | — | Dodo TEST API key for test-mode checkout runs |
-| `DODO_DESIGNPROOF_LIVE_WEBHOOK_SECRET` | — | Dodo LIVE webhook signing secret (`whsec_…`) for `/api/billing/dodo/webhook` |
+| `BILLING_PROVIDER` | `dodo` | Billing provider adapter (`lib/billing/provider.ts`). Unknown value → honest 503; only `dodo` ships today |
+| `DODO_DESIGNPROOF_LIVE_API_KEY` | — | Dodo LIVE API key for `/api/billing/checkout` and `/api/billing/portal` in production |
+| `DODO_DESIGNPROOF_TEST_API_KEY` | — | Dodo TEST API key for test-mode checkout/portal runs |
+| `DODO_DESIGNPROOF_LIVE_WEBHOOK_SECRET` | — | Dodo LIVE webhook signing secret (`whsec_…`) for `/api/billing/dodo/webhook` (alias `/api/webhooks/dodo`) |
 | `DODO_DESIGNPROOF_TEST_WEBHOOK_SECRET` | — | Dodo TEST webhook signing secret for test-mode webhook runs |
-| `NEXT_PUBLIC_DODO_ENVIRONMENT` | `live` | Storefront product-ID mode on the pricing page; set `test` only for test-mode storefront runs |
+| `NEXT_PUBLIC_DODO_ENVIRONMENT` | `live` | Storefront product-ID mode on the pricing page; set `test` only for test-mode storefront runs (must match `DODO_ENVIRONMENT`) |
+| `HOSTED_{FREE,MAKER,STUDIO}_DAILY_LIMIT` / `_IP_DAILY_LIMIT` / `_CONCURRENCY` | code defaults | Server-side hosted generation caps per plan (`lib/hosted-access.ts`). Maker/Studio defaults are large placeholders pending the GTM plan of record |
+
+### Billing (Dodo Payments) deployment checklist
+
+1. Set `DATABASE_URL` (Neon) — entitlements, usage, in-flight leases, `billing_events`
+   and `billing_checkout_intents` are created idempotently on first use.
+2. Set the mode: `DODO_ENVIRONMENT=live` in production and `NEXT_PUBLIC_DODO_ENVIRONMENT=live`;
+   use the test pair only on a preview/test deployment. A missing `DODO_ENVIRONMENT`
+   defaults to `test` and never charges real cards.
+3. Add the mode's API key and webhook signing secret
+   (`DODO_DESIGNPROOF_LIVE_API_KEY` / `DODO_DESIGNPROOF_LIVE_WEBHOOK_SECRET` in production).
+4. In the Dodo dashboard (same mode), register `https://<host>/api/billing/dodo/webhook`
+   for subscription lifecycle events (active/activated, renewed, resumed, updated/plan
+   change, cancelled, expired, failed, paused, on_hold, halted, past_due). Events must carry
+   `metadata.user_id` — the checkout route attaches the signed-in Neon Auth user id.
+5. Optionally set `HOSTED_MAKER_*` / `HOSTED_STUDIO_*` caps before advertising paid numeric
+   limits; pricing/settings stay qualitative until then.
+6. Run the full [live Dodo verification checklist](features/billing-and-paywall.md#live-dodo-verification-checklist)
+   in test mode, then repeat the purchase/cancel/portal steps in live mode. Live provider
+   calls are **not** verified by local tests.
 
 ### Share links on Vercel (Neon preferred)
 

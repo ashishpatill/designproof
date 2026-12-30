@@ -133,6 +133,10 @@ executed or claimed). Phases 0–5 of DesignProof 2.0 are **committed on `master
 - [`features/auth-and-account.md`](./features/auth-and-account.md) — Neon Managed
   Auth flow, account API, security checklist, auth UX/accessibility and live smoke
   checklist.
+- [`features/billing-and-paywall.md`](./features/billing-and-paywall.md) — Dodo
+  Payments adapter boundary, checkout/portal/webhook hardening, subscription
+  entitlement state machine, free caps/paywall wiring, pricing/settings UX and live
+  Dodo verification checklist.
 
 ### Specs, guides and programmes
 
