@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-30 — Whole-app UI/UX revamp (multi-iteration)
+
+- **Landing (`/`) rebuilt on one editorial grid:** hero shows a real sample proof report artifact; the Proof Loop and 13-detector ledger share the same two-column rail as before/after, install and plans. Copy is reconciled to the registry (13 detectors, 2 gate-enforcing) and brand spelling standardized to **DesignProof**. Before/after mockups are balanced (equal desktop frames/caption baseline) and use fictional, clearly-labelled bakery example. Install steps now use the real Codex marketplace commands and a truthful Cursor repository flow with copy buttons; pricing cards use consistent notes, full-width CTAs and readable surfaces; FAQ capped to a readable measure.
+- **Token/contrast:** `--ink-accent` darkened to `#9c4523` (5.49:1 on paper) so coral labels on paper pass AA; mobile nav, composer pills, design-control chips, copy controls and footer links meet 44px targets.
+- **Mobile bottom tab bar fix:** the rail no longer expands into a sticky desktop sidebar on hover/focus below 700px; tap targets stay in place and navigation works on first tap. Tab bar height/padding and content return.
+- **Studio (`/studio`) rebuilt:** new `studio.css` + page layout with editorial header, three-column run overview (theme/direction, 8-stage run with current-stage summary and approve/reject action bar, refinement proof), brief/taste controls with custom checkboxes, sticky preview canvas with loading/empty states, and a run-details panel with skill chips and closed run-hints disclosure. Signed-out state resolves auth before generation, disables stage gates, and presents a single "Sign in to generate" CTA. Route metadata added (`Studio — DesignProof`); placeholder H1 replaced. Hidden legacy testids and e2e hooks preserved.
+- **Verify (`/verify`, `/verify/[id]`):** rebuilt on design tokens with `verify.css`, server-rendered records with status/date chips, live badge previews, copy controls and 44px targets.
+- **Shared report (`/report/[id]`):** new `report.css` with dedicated loading, unavailable and loaded layouts; no deployment configuration names or Markdown backticks in errors; route metadata added.
+- **Showcase:** removed a dark-on-dark pinned label override, raised kicker/footer legibility; lazy previews verified loaded (avoid full-page screenshot false negatives).
+- **Settings dialog:** fixed header/footer with scrollable body, properly aligned 44px close button and redesigned account/plan/BYOK sections; AccountPanel preserved.
+- **Verify/create/studio metadata + copy:** `/create` and `/studio` get route titles via layouts; create composer copy tightened; `/create` footer clears the fixed bottom bar.
+- **E2E helper compatibility:** `scripts/e2e-studio-playwright.ts` `assertText` reads `textContent` so hidden run-hint disclosures stay testable; all required data-testids retained.
+- **Honesty:** visual QA was local with Playwright + screenshots on `next dev`; live Neon/Dodo flows were not exercised (no credentials in this environment). Full verification gates recorded in the task handoff.
+
 ## 2026-12-30 — Billing, subscriptions, paywall & free-vs-paid experience
 
 - **Provider boundary:** new `apps/web/src/lib/billing/provider.ts` (`BillingProvider`: checkout, customer portal, webhook verify/parse) with the Dodo Payments adapter in `lib/billing/dodo-provider.ts` (raw `fetch`, mode-scoped keys/secrets, `BILLING_PROVIDER` selector defaulting to `dodo`, unknown value → honest 503). No new SDK; no other layer imports Dodo.

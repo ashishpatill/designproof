@@ -121,7 +121,7 @@ figure inks instead of page-chrome roles, so a paper artifact never has to borro
 colors tuned for the dark page:
 - `--ink-on-paper` = `#181614` (primary ink on a printed artifact)
 - `--ink-on-paper-muted` = `#3d3731` (captions, labels, meta; ≥ 4.5:1 on `--surface-paper`)
-- `--ink-accent` = `#b4552d` (finding marks on paper; darkened terracotta, ≥ 4.5:1 on paper)
+- `--ink-accent` = `#9c4523` (finding marks on paper; darkened terracotta, 5.49:1 on `--surface-paper`)
 - `--ink-ok` = `#2f6b5c` (verdict wash on paper)
 - `--ink-rule` = `#d8cdbb` (hairline rules inside an artifact)
 
@@ -454,6 +454,39 @@ shadow-everywhere. Split resize and canvas focus mode are first-class; mobile st
 Critic / Canvas switcher. Gate: `pnpm eye:shell`.
 
 BYOK keys live in browser `localStorage` only; deterministic core needs no keys.
+
+Below 700px the rail becomes a fixed bottom tab bar with visible labels. Hover and focus
+must never expand it into the desktop sticky rail there (otherwise the first tap misses
+and the bar jumps to the top of the page). Interactive tab and action targets are 44px
+minimum.
+
+---
+
+## 10.6 Editorial product surfaces (landing, verify, studio, shared report)
+
+The public and product pages share one editorial grid rather than separate design systems:
+
+- **Landing (`/`)**: warm ink ground, paper proof artifact in the hero, one two-column rail
+  (section head left, lede right; paired before/after and install cards on the same 1.5rem
+  gutter). Every claim maps to the concrete registry: **13 detectors, 2 gate-enforcing**
+  (`TitleOnFoldTell`, `MobileFirstScreenTell`). Install commands and links must be real and
+  copyable; no fictional CLI strings.
+- **Verify (`/verify`, `/verify/[id]`)**: read-only server components on the same tokens with
+  their own `vf` stylesheet; status chips use short labels while full trust sentences stay in
+  the page lede. Copy affordances live in a leaf client `CopyButton`.
+- **Studio (`/studio`)**: run overview (theme/direction, 8-stage run with the current stage's
+  approve/reject bar, refinement proof) above a brief/taste panel and a sticky preview canvas.
+  Signed-out visitors see an explicit Sign in entry, disabled stage gates and a single
+  "Sign in to generate" primary action instead of a failing request. Run details sit below
+  the workspace; run hints stay behind a closed disclosure.
+- **Shared report (`/report/[id]`)**: server-independent read-only report with dedicated
+  loading, unavailable and loaded states; no deployment env names in user-facing errors.
+- **Settings dialog**: fixed header/footer with a scrollable body, 44px close button, account
+  panel first, BYOK keys below with a visible-Scroll affordance and an explicit "stored in
+  this browser" note.
+- **Mobile**: 44px targets for nav tabs, composer pills, design-control chips, viewport
+  buttons, copy controls and settings fields; bottom nav does not expand on touch/hover.
+  Reduced-motion users get no spinner animation and no transition dependence.
 
 ---
 
