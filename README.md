@@ -1,13 +1,16 @@
 <div align="center">
 
-# Tell Proof
+# DesignProof
 
-### The independent design layer for Cursor and agent harnesses.
+*Formerly Tell Proof — internal packages and MCP tools still use the `tell` / `@tell/*` names today.*
 
-**Agents write code. Tell proves the UI - then helps you ship design that looks intentional, not AI-default.**
+### The independent design layer for coding agents.
 
-[Specimens](#specimens) · [Why Tell](#why-tell) · [Demo](#demo) · [Features](#features) · [Quick Start](#quick-start) · [Cursor MCP](#cursor-mcp) · [Platform Compatibility](#platform-compatibility) · [Architecture](#architecture) · [Deploy](#deploy)
+**Agents write code. DesignProof proves the UI — then helps you ship design that looks intentional, not AI-default.**
 
+[Specimens](#specimens) · [Why Tell](#why-tell) · [Demo](#demo) · [Features](#features) · [DesignProof 2.0 Roadmap](#designproof-20-roadmap-phases-05-landed-locally-hosted-parts-user-provided) · [DesignBench](#designbench--trusted-verification-phase-5-locally-validated) · [Quick Start](#quick-start) · [Cursor MCP](#cursor-mcp) · [Platform Compatibility](#platform-compatibility) · [Architecture](#architecture) · [Deploy](#deploy) · [Docs](#documentation)
+
+[![DesignProof verified (local fixture)](./docs/assets/badges/designproof-verified.svg)](./docs/features/trusted-proof-network.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](./LICENSE)
 [![Built for Cursor](https://img.shields.io/badge/built%20for-Cursor-black.svg)](https://cursor.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](https://www.typescriptlang.org/)
@@ -76,7 +79,7 @@ That is not a failure of effort. It is a structural gap:
 **Tell is the missing design runtime for agent-built software.** It sits beside Cursor as an independent critic and craft engine:
 
 1. **Observe** - Playwright captures the rendered page users actually see.
-2. **Name** - Fourteen deterministic detectors call out genericness and drift with evidence.
+2. **Name** - 21 detector types (13 genericness tells + 8 consistency-drift) call out genericness and drift with evidence.
 3. **Direct** - Voice/text art-direction becomes concrete action items and a reconciled after-state.
 4. **Repair** - Source-ranked diffs land as reviewable patches - never silent auto-apply.
 5. **Prove** - Disposable checkouts recapture before/after so the harness can trust the fix.
@@ -86,7 +89,7 @@ The authoring agent proposes. Tell measures, critiques, redesigns, and verifies.
 
 ### Why this is a higher bar than "generate a pretty page"
 
-> **Design process and quality:** see the [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3). It proposes concept-first, staged and reviewed generation instead of today's one-pass `tell_design_from_features`, plus its own review for motion between art direction and refinement (not a separate stage), performance budgets, explicit colour themes and a swap test. It also makes keep / rework / drop calls on the templates, so the specimens below are work in progress, not finished. Proposed, waiting on Ashish's decision in [BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the); nothing below is built yet.
+> **Design process and quality:** see the [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3). It proposes concept-first, staged and reviewed generation instead of today's one-pass `tell_design_from_features`, plus its own review for motion between art direction and refinement (not a separate stage), performance budgets, explicit colour themes and a swap test. It also makes keep / rework / drop calls on the templates, so the specimens below are work in progress, not finished. **BIM-203 was decided in DesignProof 2.0 Phase 0:** the staged flow uses a single `tell_stage` dispatcher with per-stage receipts (the 8-stage order in `packages/design-skills/src/staged.ts` is unchanged; the 19-tool split was rejected), shipped CLI-first and **not registered in MCP** — the catalog stays 11.
 
 | Prompt-only / generic kit | Tell |
 |---|---|
@@ -116,7 +119,7 @@ The authoring agent proposes. Tell measures, critiques, redesigns, and verifies.
 | Beat | On screen |
 |---|---|
 | Setup | Paste `http://127.0.0.1:3001` - shipped in a weekend with AI, looks familiar |
-| Capture + diagnose | Live capture, then 14 findings (`SystemFontTell`, drift, generic) |
+| Capture + diagnose | Live capture, then deterministic findings (`SystemFontTell`, drift, generic); committed demo report has 14 findings |
 | Taste | Click a named tell; evidence on the rendered page, not a vibe check |
 | Before / after | Drag the seam - captured purple vs reconciled editorial, contrast floor held |
 | Voice + Cursor | "Warmer, more editorial, less shadow" → draft fix → Send to Cursor |
@@ -133,9 +136,9 @@ Paste a live URL (or GitHub repo, or the offline fixture). Tell records screensh
 
 ### 2. Detect
 
-![Detect: named findings, 14 total, 8 generic and 6 drift](./docs/media/step-detect.webp)
+![Detect: deterministic findings from rendered evidence](./docs/media/step-detect.webp)
 
-Fourteen deterministic detectors name issues like `SystemFontTell`, radius monotony, shadow overuse, token misuse, and spacing chaos - with evidence on the rendered page.
+DesignProof runs 21 detector types across genericness tells and consistency drift (13 tells + 8 drift), naming issues like `SystemFontTell`, radius monotony, shadow overuse, token misuse, spacing chaos and mobile first-screen failures with evidence on the rendered page. The screenshot/report above is the committed generic fixture's subset (14 findings).
 
 ### 3. Art-Direct
 
@@ -172,7 +175,7 @@ pnpm capture:readme-steps
 | Capability | What ships today |
 |---|---|
 | **Rendered capture** | Playwright opens the route and records screenshot evidence, DOM summary, computed styles, CSS variables, contrast samples, and interactive-state probes. |
-| **14 deterministic detectors** | 8 genericness tells and 6 consistency-drift detectors catch system fonts, gradient crutches, shadow overuse, radius monotony, gray mush, token bypasses, spacing chaos, state gaps, focus inconsistency, and more. |
+| **21 detector types (13 genericness tells + 8 consistency drift)** | Registry covers system fonts, gradient crutches, shadow overuse, radius monotony, gray mush, token bypasses, spacing chaos, state gaps, focus inconsistency, frame gutter, blank stretch, plus proof-gate bans on title-below-fold and mobile-first-screen failures. A given capture triggers a subset (the committed generic fixture report has 14 findings). |
 | **Taste engine** | Findings become plain-English verdicts: `generic`, `drift`, `intentional`, or `uncertain`, with confidence and rationale. Gemini can enrich judgment; deterministic fallback keeps the flow usable without keys. |
 | **Voice and text art-direction** | Say or type directions like "warmer, more editorial, less shadow". Tell maps intent to a preset and concrete action items before model refinement. |
 | **Before/after reveal** | The captured page is compared against a deterministic reconciliation that preserves content while improving hierarchy, contrast, depth, radius, and focus treatment. |
@@ -212,6 +215,75 @@ flowchart LR
 **Human-reviewed by design:** Tell can prepare a patch and prove it in isolation, but the final change still lands through the developer's normal review workflow.
 
 ---
+
+## DesignProof 2.0 Roadmap (phases 0–5 landed locally; hosted parts user-provided)
+
+DesignProof 2.0 is the **plan of record (2026-12-27)** for turning DesignProof from a voluntary MCP design critic into an independent **design assurance and learning layer**. Vision, users, guardrails and status legend: [`docs/VISION.md`](./docs/VISION.md). Full plans and phase records: [`docs/plans/README.md`](./docs/plans/README.md):
+
+- [Strategy & Delivery Plan](./docs/plans/2026-12-27-designproof-2.0-strategy-and-delivery-plan.md)
+- [Addendum: Adaptive Creative Loop, Self-Improvement & Design Data Foundry](./docs/plans/2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md)
+
+**Thesis: Contract → Prove → Remember**, plus the Adaptive Creative Loop and Design Data Foundry. Six flagship bets:
+
+1. **Design Proof Receipt + Open Verifier** — canonical, commit-bound receipts separating `VERIFIED_PROOF`, `PROVISIONAL_ESTIMATE` and `TASTE_JUDGMENT`; trusted proof re-executed and signed in CI (local receipts are self-attested).
+2. **Design Genome + Design Memory** — provenance-locked `DESIGN.md`/DTCG 2025.10 contracts, brand DNA, decision/exception ledgers and anti-rut direction dealing.
+3. **Stateful Runtime + Agent-UI Assurance** — multi-route state/environment matrices, cross-route variant budgets, headed DPR-2 motion QA, streaming/agent-UI rules.
+4. **Accessibility Evidence Vault** — rendered WCAG 2.2 AA checks plus audit-ready evidence packs for EAA / ADA Title II workflows (never "legal certification").
+5. **Open DesignBench + Verified Program** — planted-defect, clean, unconventional, decoy and tamper fixtures with precision/recall/tie-breaker gates; component certification.
+6. **Adaptive Creative Loop + Design Data Foundry** — RLM-R requirement loop (≤3 option questions per turn), hidden design tournament (5–7 → 2–3 finalists), taste elicitation and memory, bounded RLM-D (depth default 1, max 2), Requirement-to-Pixel traceability, and an L0–L4 self-improvement loop whose training episodes are opt-in, redacted and stored in **Backblaze B2**, never in this repo.
+
+**Phase status (all locally validated in the working tree on 2026-12-27, uncommitted; fixture-scale evidence):**
+
+| Phase | What landed | Gate |
+|---|---|---|
+| 0 | `@tell/schema` v2 types, receipt/eval skeletons, BIM-203 decision (`tell_stage` dispatcher, catalog stays 11) | library-only |
+| 1 | Proof core: `contract`, `scan` (12 rules), `probe` (3 viewports), `budget`, `receipt` (23 rules), `designproof` CLI + hooks/CI templates, `eval` v1 | `pnpm eval:gate` |
+| 2 | Stateful assurance: state/environment matrix, Agent-UI rules, headed-only motion QA, Accessibility Evidence Vault, parity beta, 15-rule registry | `pnpm eval:gate:phase2` |
+| 3 | ACL v1, Design Memory/Genome, Project Design Kit, 5 grammar packs, native theme bindings, `tell_stage` CLI, component certification | `pnpm eval:gate:phase3` |
+| 4 | Design Data Foundry (consent/redaction/sync/B2 adapter), Skill Intelligence, reward/planner/repair/RLVR datasets, deterministic ablation, GPU scripts | `pnpm eval:gate:phase4` (41/41) |
+| 5 | DesignBench open suite + leaderboard + sealed holdout, Ed25519/OIDC/DSSE trusted replay, badges/verify page/PR comment, team/SDK scaffolding | `pnpm eval:gate:phase5` (65/65) |
+
+Shipped today remains the 11-tool MCP server and engine below; `tell_proof_verify` gained only an optional `receipt: true` flag (catalog stays 11). Local receipts remain self-attested unless a trusted replay signature is verified externally. **Requires user-provided infrastructure and not executed here:** public domain + hosted leaderboard/submission intake, hosted verify record store, paid team/catalogue services (IdP/DB/billing), live CI pipelines (templates only), Sigstore/OIDC network verification, live Backblaze B2 upload + catalog, GPU/LLM adapter training and human preference audits, human studies, native simulator runs; no external adoption is claimed. Feature details: [`docs/features/`](./docs/features/).
+
+### DesignBench & trusted verification (Phase 5, locally validated)
+
+DesignBench is the open, deterministic benchmark for AI-built UI quality: planted-defect, clean, unconventional and decoy fixtures with per-tree SHA-256 immutability, presence-level scoring (precision, recall, control FPR = 0, tamper TDR, repeat-run determinism), sealed receipts and a reproducible leaderboard. Reports are `self-attested-local` until a detached Ed25519/OIDC trusted-replay statement verifies against a pinned public key; the same data drives SVG badges, PR comments and the local `/verify/[id]` page. See [`docs/features/designbench.md`](./docs/features/designbench.md), [`docs/designbench-participating.md`](./docs/designbench-participating.md), [`docs/features/trusted-proof-network.md`](./docs/features/trusted-proof-network.md).
+
+```bash
+pnpm install && pnpm -r build
+pnpm eval:gate:phase5                       # 65/65 checks incl. one live engine run
+node packages/cli/dist/cli.js bench verify-suite --suite fixtures/v2/bench/suite.open.v1.json --repo .
+node packages/cli/dist/cli.js bench score --suite fixtures/v2/bench/suite.open.v1.json \
+  --submission fixtures/v2/bench/submission.designproof.reference.json
+pnpm -F @tell/web dev   # local /verify/[id] page + /api/verify/[id] + /api/badge/[status]
+```
+
+Fixture-scale numbers only (one real built-in agent + one clearly labelled synthetic baseline); no external submissions, public leaderboard or public domain are claimed. A public verify URL, live CI replay and Sigstore-style keyless verification require user-provided infrastructure — the repo ships local runnable artifacts, CI templates (`ci/`) and exact commands.
+
+### Local proof core (`designproof` CLI)
+
+```bash
+pnpm -r build
+designproof init                 # DESIGN.md + design.tokens.json + hook/pre-commit/CI templates
+designproof compile              # hash-locked contract.lock.json + bundle.<grammar>.json
+designproof scan [paths...]      # 12 static rules
+designproof probe --url <url>    # 3-viewport runtime probe (production build; rejects dev servers)
+designproof budget --url <url>   # route crawl, state-stripped variant budgets
+designproof verify --root . --url <url> --receipt   # seals .designproof/verify/receipt.json
+designproof verify-receipt .designproof/verify/receipt.json --artifact-root .
+```
+
+Exit codes: **0** PASS/PROVISIONAL, **1** tool/integrity error, **2** FAIL (plus **3** motion `SKIPPED_UNVERIFIED`). Unrun gates stay `SKIPPED_UNVERIFIED` → `PROVISIONAL`, never `PASS`. Phase 2–5 add CLI verbs (`state|agent-ui|motion|a11y|parity`, `stage|kit|memory|episode`, `data`/`skill`, `bench`/`trust`/`team`/`pack`); full registry: [`docs/TOOLS-AND-SKILLS.md`](./docs/TOOLS-AND-SKILLS.md).
+
+## Documentation
+
+- [`docs/VISION.md`](./docs/VISION.md) — vision, users, thesis, six flagship bets, guardrails, goals and honest status
+- [`docs/GOVERNANCE.md`](./docs/GOVERNANCE.md) — workflow, authority order, standing rules and DoD
+- [`docs/AGENT-GUIDE.md`](./docs/AGENT-GUIDE.md) — package map, subagent roles and skills routing
+- [`docs/FEATURE-MAP.md`](./docs/FEATURE-MAP.md) · [`docs/TOOLS-AND-SKILLS.md`](./docs/TOOLS-AND-SKILLS.md) — feature status and exact tool/CLI registry
+- [`docs/01_DESIGN_SYSTEM.md`](./docs/01_DESIGN_SYSTEM.md) — DesignProof's Print-Atelier UI design contract
+- [`docs/plans/README.md`](./docs/plans/README.md) — DesignProof 2.0 Plan of Record and phase records
+- [`docs/README.md`](./docs/README.md) — documentation entry point, reading paths and full index
 
 ## Quick Start
 
@@ -277,7 +349,7 @@ tell mcp print-config               # all agent snippets + deeplink
 
 Catalog must stay at **eleven** tools. `tell_apply` returns patch text only.
 
-> **Planned, not built: staged design tools.** Today `tell_design_from_features` builds a whole site design in one call. The [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) proposes replacing it with one MCP (Model Context Protocol) tool for each of the eight reviewed design stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, and refinement), plus a review tool. Motion has its own review, after art direction and before refinement, through that same review tool. A stage can't run until the one before it is approved, and rejecting a stage reruns only that stage. Under the plan the catalog would go from 11 to 19 tools, and a colour `theme` setting would replace colour picked from the product name. None of this exists yet. It's waiting for Ashish's decision in Linear issue [BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the). Until then the eleven tools listed here are the real catalog.
+> **Planned, not built: staged design tools.** Today `tell_design_from_features` builds a whole site design in one call. The [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) proposes replacing it with one MCP (Model Context Protocol) tool for each of the eight reviewed design stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, and refinement), plus a review tool. Motion has its own review, after art direction and before refinement, through that same review tool. A stage can't run until the one before it is approved, and rejecting a stage reruns only that stage. **BIM-203 decided in Phase 0:** use one `tell_stage` dispatcher with per-stage receipts instead of a 19-tool split; the 8-stage order in `packages/design-skills/src/staged.ts` is unchanged, and a stage cannot run until the previous one is approved. `tell_stage` is CLI-only today (`designproof stage`) and is **not registered in MCP** — the eleven tools listed here are the real catalog.
 
 ---
 
@@ -339,19 +411,24 @@ Tell does **not** spawn third-party coding agents as subprocesses. Compatibility
 
 ## Architecture
 
-Tell is a pnpm monorepo with one shared engine behind both the web app and MCP server.
+DesignProof is a pnpm monorepo (package scope `@tell/*` today) with one shared engine behind the web app, MCP server and CLI. Shipped core packages sit alongside the 2.0 Phase 0–5 packages (locally validated): `contract`, `scan`, `probe`, `budget`, `receipt`, `eval`, `memory`, `acl`, `kit`, `foundry`, `trust`, `bench`, `team`, `sdk` — all inside the same monorepo, not a separate `@designproof/*` namespace. Full package map: [`docs/AGENT-GUIDE.md`](./docs/AGENT-GUIDE.md#2-monorepo-package-map).
 
 ```text
-tell/
+designproof/
 ├── apps/web/              # Next.js product UI and API routes
 ├── packages/schema/       # Zod contracts shared across every boundary
 ├── packages/core/         # Capture, fingerprint, detectors, diagnosis
 ├── packages/taste/        # Verdicts, direction presets, voice/text parsing
 ├── packages/redesign/     # Reconciliation, source patches, proof measures
 ├── packages/design-skills/# Feature → route → tokens → sections → preview HTML
-├── packages/mcp/          # Cursor MCP stdio server
-├── fixtures/              # Generic input app and committed report artifacts
-└── docs/                  # Product, deployment, and design notes
+├── packages/mcp/          # Cursor MCP stdio server (11 tell_* tools)
+├── packages/{contract,scan,probe,budget,receipt,eval}/   # 2.0 Phase 1 proof core
+├── packages/{memory,acl,kit,foundry,trust,bench,team,sdk}/ # 2.0 Phase 3–5
+├── fixtures/              # Generic input app, committed report artifacts, v2 fixtures
+├── training/              # External GPU training recipes (no GPU run here)
+├── ci/                    # Trusted-replay CI templates (not executed here)
+├── examples/rule-packs/   # Example data-only third-party rule pack
+└── docs/                  # Vision, governance, plans, features, specs
 ```
 
 Key API routes:

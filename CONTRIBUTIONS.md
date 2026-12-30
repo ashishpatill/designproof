@@ -11,11 +11,13 @@ Everything under these paths is **original Tell work**:
 - `packages/taste/` — taste engine, deterministic/Gemini direction parsing, direction presets
 - `packages/redesign/` — contrast-grounded reconciliation and redesign diff generation
 - `packages/mcp/` — Cursor MCP server
-- `apps/web/` — Tell product UI (editorial/print-atelier design system) + live capture/setup/voice API routes
+- `packages/cli/` — `tell` CLI and MCP installer
+- `packages/design-skills/` — craft engine, templates, staged design primitives, training sink
+- `apps/web/` — DesignProof product UI (editorial/print-atelier design system) + live capture/setup/voice API routes
 - `apps/web/src/lib/repo-runner.ts`, `discover-routes.ts`, `run-diagnose.ts`, `use-voice.ts`, `cursor-redesign.ts` — local repo runner, Cursor-SDK patch enhancement, and live pipeline helpers
 - `packages/redesign/src/reconcile.ts` — deterministic token reconciliation for live seam, including contrast-floor reporting
 - `.cursor/` — rules, hooks, MCP config
-- `AGENTS.md`, `CLAUDE.md`, `USER_STORY.md`, `README.md`, `BUILD.md`
+- `README.md`, `docs/GOVERNANCE.md`, `docs/AGENT-GUIDE.md`, `docs/01_DESIGN_SYSTEM.md` (plus local gitignored agent files `AGENTS.md`, `CLAUDE.md`, `INSTRUCTIONS.md`, `DESIGN.md`, `RULES.md`)
 - `fixtures/reports/tell-report.json` — **generated report artifact** from our engine (not hand-authored fiction)
 - Tests, scripts, and documentation in `docs/` adapted for Tell
 

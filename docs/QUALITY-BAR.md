@@ -1,6 +1,8 @@
-# DesignProof quality bar (2026-10-01, revised 2026-10-16 for the redesign plan)
+# DesignProof quality bar (2026-10-01, revised 2026-12-27 for the DesignProof 2.0 Plan of Record)
 
-> **Redesign plan (proposed, pending decision):** DesignProof is moving to a concept-first, step-by-step design process: eight reviewed stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, refinement), colour from a theme setting, an automatic swap test, and Awwwards-weighted review with Open Design as the bar. Plan: [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) · Decision: [BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the). Template keep, merge or drop calls are **proposals** until Ashish decides in BIM-203; nothing has been dropped.
+> **Plan of Record:** DesignProof 2.0 ([`plans/README.md`](./plans/README.md)) governs new roadmap work. Historical sections below (October 2026 template locks and the proposed BIM-203 8-stage split) are kept for context. The ACL + staged receipts model in the [2.0 addendum](./plans/2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md) governs new creative-loop design. Section at the bottom of this file lists the additional 2.0 quality gates.
+
+> **Redesign plan (BIM-203 decided in Phase 0):** DesignProof is moving to a concept-first, step-by-step design process: eight reviewed stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, refinement), colour from a theme setting, an automatic swap test, and Awwwards-weighted review with Open Design as the bar. Plan: [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3). **Decision ([BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the)):** one `tell_stage` dispatcher with per-stage receipts replaces the proposed 19-tool split; it is CLI-first and **not registered in MCP** (catalog stays 11); the 8-stage order in `packages/design-skills/src/staged.ts` is unchanged. Template keep, merge or drop calls remain **proposals**; nothing has been dropped.
 >
 > Motion gets its own review between art direction and refinement; it is not a separate stage.
 
@@ -64,3 +66,57 @@ The 2026-10-01 lock ("golden = Crease, Baseline runner-up, Keel out") is **super
 - Keel is out of the golden track (`/showcase/keel` 404 / not in tree).
 - Design + Web Designer own site IA / README visual bar against Crease; Frontend owns PR 1 (Crease + honesty) then PR 2 (DesignProof rename); MCP owns plugin try-path docs (local `tell_*` only).
 
+
+---
+
+ (binding — Plan of Record, 2026-12-27; Phases 0–5 landed locally with fixture-scale evidence)
+
+These gates extend the product site and Studio bar above. They apply to the 2.0 verification engine and the Adaptive Creative Loop. Phases 0–5 landed in the working tree on 2026-12-27; measured evidence, honest limits and remaining external steps live in the [phase records](./plans/README.md#phase-0-record-2026-12-27) — those records are the single canonical delivery log and are not duplicated here.
+
+
+1. **Epistemic honesty over one number.** Proof pass/fail is never blended with taste into a single "design score." Every receipt separates `VERIFIED_PROOF`, `PROVISIONAL_ESTIMATE` and `TASTE_JUDGMENT`; `not_run` required gates yield `PROVISIONAL`/HOLD. Model critique is advisory and contestable.
+2. **Real, replayable proof.** Local receipts are labelled self-attested. Trusted receipts come from clean-checkout re-execution in CI, signed with CI/OIDC keys, marked stale when commit or contract changes, and bound to artifact SHA-256 hashes. Hook loop state lives outside the repo.
+3. **Contract provenance and no silent bypass.** Tokens/components in `DESIGN.md` must trace to source files and DTCG graphs. Contract or exception diffs require human review; undeclared inline ignores fail. Imported Google `design.md` / DTCG files pass validation.
+4. **Rule calibration before enforcement.** Every gating rule ships with at least 2 planted positive defects and 1 decoy, an explicit tie-breaker, precision ≥98% (target 99%) and **0 false positives** on clean and unconventional (brutalist/editorial-contract) controls.
+5. **States, motion and Agent-UI are part of quality.** A design isn't done as a happy-path screenshot: loading, empty, error, disabled, validation, keyboard focus, 200% zoom/reflow, reduced motion and — on agentic UIs — stream stability, scroll-escape, real Stop and approval safety are verified.
+6. **Accessibility evidence is a gate.** Contrast on painted/composited pixels, accessible names, touch targets and focus visibility are measured; evidence packs carry artifact hashes, registry version and a human-review checklist. Never claim "guaranteed compliance."
+7. **Adaptive distinctiveness, not novelty for its own sake.**
+   - Brand/hero surfaces get high distinctiveness budget; forms/settings get low visual novelty and high craft detail; keep accessible primitives where users rely on them.
+   - Each finalist states its thesis, what it rejects and 3 visible tests; swap test must change the concept when the brand changes.
+   - We never claim "impossible to replicate." We measure silhouette/corpus novelty and show anti-rut provenance.
+8. **ACL budgets and user attention.** Requirement loop asks at most 3 high-information option questions per turn; hidden planning tournament narrows 5–7 theses to 2–3 finalists; RLM recursion depth defaults to 1 (max 2) with cost/time caps; user-visible iteration is reserved for the taste checkpoint and final proof.
+9. **Requirement-to-Pixel traceability.** Every requirement in `requirements.graph.json` maps to component/state and rendered evidence in the final receipt; unverified product facts are flagged as assumptions, never invented.
+10. **Self-improvement and data flywheel hygiene.** Verifier rules never weaken to get green; skill/graph changes pass Skill Trials and human approval with rollback. Training episodes leave the machine only with explicit consent and PII/secret redaction, going to Backblaze B2 (object store + catalog), never into git. Any "our data beats Common Crawl" claim must be backed by a held-out ablation and published data card.
+
+
+
+## DesignProof 2.0 quality gates (binding)
+
+These gates extend the product site and Studio bar above. They apply to the 2.0 verification engine and the Adaptive Creative Loop. Phases 0–5 landed locally on 2026-12-27 with fixture-scale evidence; canonical measured results, limits and remaining external steps live in the [phase records](./plans/README.md#phase-0-record-2026-12-27) and are not duplicated here.
+
+1. **Epistemic honesty over one number.** Proof pass/fail is never blended with taste into a single "design score." Every receipt separates `VERIFIED_PROOF`, `PROVISIONAL_ESTIMATE` and `TASTE_JUDGMENT`; `not_run` required gates yield `PROVISIONAL`/HOLD. Model critique is advisory and contestable.
+2. **Real, replayable proof.** Local receipts are labelled self-attested. Trusted receipts come from clean-checkout re-execution in CI, signed with CI/OIDC keys, marked stale when commit or contract changes, and bound to artifact SHA-256 hashes. Hook loop state lives outside the repo.
+3. **Contract provenance and no silent bypass.** Tokens/components in `DESIGN.md` must trace to source files and DTCG graphs. Contract or exception diffs require human review; undeclared inline ignores fail. Imported Google `design.md` / DTCG files pass validation.
+4. **Rule calibration before enforcement.** Every gating rule ships with at least 2 planted positive defects and 1 decoy, an explicit tie-breaker, precision ≥98% (target 99%) and **0 false positives** on clean and unconventional (brutalist/editorial-contract) controls.
+5. **States, motion and Agent-UI are part of quality.** A design isn't done as a happy-path screenshot: loading, empty, error, disabled, validation, keyboard focus, 200% zoom/reflow, reduced motion and — on agentic UIs — stream stability, scroll-escape, real Stop and approval safety are verified.
+6. **Accessibility evidence is a gate.** Contrast on painted/composited pixels, accessible names, touch targets and focus visibility are measured; evidence packs carry artifact hashes, registry version and a human-review checklist. Never claim "guaranteed compliance."
+7. **Adaptive distinctiveness, not novelty for its own sake.**
+   - Brand/hero surfaces get high distinctiveness budget; forms/settings get low visual novelty and high craft detail; keep accessible primitives where users rely on them.
+   - Each finalist states its thesis, what it rejects and 3 visible tests; swap test must change the concept when the brand changes.
+   - We never claim "impossible to replicate." We measure silhouette/corpus novelty and show anti-rut provenance.
+8. **ACL budgets and user attention.** Requirement loop asks at most 3 high-information option questions per turn; hidden planning tournament narrows 5–7 theses to 2–3 finalists; RLM recursion depth defaults to 1 (max 2) with cost/time caps; user-visible iteration is reserved for the taste checkpoint and final proof.
+9. **Requirement-to-Pixel traceability.** Every requirement in `requirements.graph.json` maps to component/state and rendered evidence in the final receipt; unverified product facts are flagged as assumptions, never invented.
+10. **Self-improvement and data flywheel hygiene.** Verifier rules never weaken to get green; skill/graph changes pass Skill Trials and human approval with rollback. Training episodes leave the machine only with explicit consent and PII/secret redaction, going to Backblaze B2 (object store + catalog), never into git. Any "our data beats Common Crawl" claim must be backed by a held-out ablation and published data card.
+
+## Delivery verification (canonical evidence lives with the plans)
+
+Phase-by-phase results, exit-gate measurements, fixture counts and honest limits are recorded once, in [`plans/README.md`](./plans/README.md):
+
+- Phase 0 — schema/receipt/eval skeletons, BIM-203 decision ([record](./plans/README.md#phase-0-record-2026-12-27))
+- Phase 1 — proof core, eval v1 ([record](./plans/README.md#phase-1-record-2026-12-27--proof-core))
+- Phase 2 — stateful assurance, eval gate 15/15 rules ([record](./plans/README.md#phase-2-record-2026-12-27--stateful-assurance))
+- Phase 3 — ACL, memory, kit, native lanes ([record](./plans/README.md#phase-3-record-2026-12-27--adaptive-creative-loop-v1-design-memory--genome-project-design-kit-grammar-packs--native-lanes))
+- Phase 4 — Design Data Foundry, Skill Intelligence, ablation ([feature](./features/design-data-foundry.md), [record](./plans/README.md#phase-4-record-2026-12-27--design-data-foundry-skill-intelligence-first-trained-components--held-out-ablation))
+- Phase 5 — DesignBench, trusted replay, team/SDK scaffolding ([features](./features/designbench.md), [record](./plans/README.md#phase-5-record-2026-12-27--public-designbench-signed-attestations--verification-network-ecosystemsdk))
+
+All Phase 0–5 evidence is **local working-tree, fixture-scale and uncommitted**; hosted/external items remain user-provided. See [`VISION.md`](./VISION.md#8-current-state--what-is-shipped-vs-validated-vs-planned-vs-external).

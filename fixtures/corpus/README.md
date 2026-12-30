@@ -38,6 +38,6 @@ pnpm test              # corpus-manifest + taxonomy + matrix golden tests
 
 Do **not** overwrite hand-tuned `editorial-calm` / `fintech-dense` expectations without re-checking detector golden sets.
 
-Methodology prose: [`docs/05_GENERICNESS_METHODOLOGY.md`](../../docs/05_GENERICNESS_METHODOLOGY.md).  
-Proof overview: [`docs/06_TELL_PROOF.md`](../../docs/06_TELL_PROOF.md).  
-Consolidated plan: [`PLAN.md`](../../PLAN.md).
+Methodology prose: [`docs/features/capture-diagnose-prove.md`](../../docs/features/capture-diagnose-prove.md).  
+Proof overview: [`docs/VISION.md`](../../docs/VISION.md).  
+Consolidated plan: [`docs/plans/README.md`](../../docs/plans/README.md).

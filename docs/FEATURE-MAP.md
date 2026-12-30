@@ -1,17 +1,81 @@
 # Feature map
 
-Pick **one row**. Open that canonical doc + the listed skills. Do not browse the rest.
+Updated 2026-12-27. Status legend: **Shipped** (code in this checkout, tested) ·
+**Local working-tree validation** (Phase 0–5 landed locally with fixture-scale eval
+gates, uncommitted) · **WIP** · **Planned** (in the 2.0 Plan of Record, not built) ·
+**External** (requires user-provided infrastructure, not executed or claimed).
 
-Back: [`AGENTS.md`](../AGENTS.md) · Registry: [`TOOLS-AND-SKILLS.md`](./TOOLS-AND-SKILLS.md) · Status: [`PROJECT-STATUS.md`](./PROJECT-STATUS.md)
+Back: [`README.md`](./README.md) (index) · [`VISION.md`](./VISION.md) · [`GOVERNANCE.md`](./GOVERNANCE.md) · [`AGENT-GUIDE.md`](./AGENT-GUIDE.md) · Tools: [`TOOLS-AND-SKILLS.md`](./TOOLS-AND-SKILLS.md) · Plans: [`plans/README.md`](./plans/README.md).
 
-| Feature | Status | Canonical doc | Code areas | Skills / MCP / plugins | Notes |
-|---|---|---|---|---|---|
-| Capture → diagnose → prove | done | [features/capture-diagnose-prove.md](./features/capture-diagnose-prove.md) | `packages/schema`, `packages/core`, `packages/taste`, `packages/redesign`, `apps/web`, `fixtures/` | `tell-schema-contracts`, `tell-capture-fingerprint`, `tell-detector-authoring`, `tell-taste-verdicts`, `tell-redesign-diff`, `tell-report-ui`, `tell-proof-verify`, `tell-demo-fixture` · MCP `tell` | M1–M10 + Phases 1–6 closed. Live capture needs Playwright; offline fixture always works. |
-| MCP plugin (Cursor / Grok) | done | [features/mcp-plugin.md](./features/mcp-plugin.md) | `packages/mcp`, `packages/cli`, `packages/schema`, `.cursor/mcp.json` | `tell-mcp-tools` · MCP `tell` (only in-repo server) | Eleven `tell_*` tools. `tell_apply` is patch text only. Product surface is the plugin, not `/studio`. |
-| Design dogfood loop | wip | [features/design-dogfood-loop.md](./features/design-dogfood-loop.md) | `apps/web`, `packages/design-skills`, `/studio` | `tell-dogfood-audit`, `premium-content-custom-web`, `tell-recursive-improve`, `agency-quality-site`, `website-domain-research`, `responsive-performance` | Bar: stacked images, motion, artistic, unique. Continuous dogfood still open. |
-| Training-data / MCP sink | wip | [features/training-data-mcp-sink.md](./features/training-data-mcp-sink.md) | `packages/design-skills/src/training-data-sink.ts`, `packages/mcp/src/tool-handlers.ts` | `emit-training-episode`, `agency-run-learn`, `tell-mcp-tools` | Writer exists; raw → curated SFT/DPO not closed. No collector in this repo. |
-| Showcase / Tiller | wip | [features/showcase-tiller.md](./features/showcase-tiller.md) | `apps/web/src/app/showcase/`, `packages/design-skills` (templates `harness`, `keel`) | `tell-recursive-improve`, `tell-template-craft`, `tell-dogfood-audit` | In-repo `/showcase/harness` (Tiller) and `/showcase/keel` (Control plane). Public GitHub/showcase Tiller gap still open. |
-| Site craft / matchday | done (polish parked) | [features/design-dogfood-loop.md](./features/design-dogfood-loop.md) | `packages/design-skills`, `apps/web/src/app/{crease,baseline,showcase,studio}` | `premium-content-custom-web`, `website-domain-research`, `sport-matchday-web`, `sport-site-research`, `sport-vernacular-craft`, `responsive-performance` | Crease + Baseline shipped. Phase 9 dossier/consumer leftovers sit behind PROJECT-STATUS. |
-| Deploy | done | [DEPLOY.md](./DEPLOY.md) | `docs/DEPLOY.md`, `docs/DEPLOY-VULTR.md` | `tell-deploy` | UI on Vercel; Playwright capture on a separate host. Local-only GitHub setup. |
+## 1. Shipped product today
 
-Parked for attention: everything above is **secondary to DeepHarness honesty**. See PROJECT-STATUS.
+| Feature | Status | Canonical docs | Code areas | Notes |
+|---|---|---|---|---|
+| Capture → diagnose → prove | Shipped | [`features/capture-diagnose-prove.md`](./features/capture-diagnose-prove.md) | `packages/{schema,core,taste,redesign}`, `apps/web`, `fixtures/` | 21 detector types (13 genericness tells + 8 drift); committed fixture report has 14 findings; live capture needs Playwright, offline fixture always works. |
+| MCP plugin + CLI + skills | Shipped | [`features/mcp-plugin.md`](./features/mcp-plugin.md), [`TOOLS-AND-SKILLS.md`](./TOOLS-AND-SKILLS.md) | `packages/mcp`, `packages/cli`, `.cursor/mcp.json`, `.mcp.json` | 11 `tell_*` tools; `tell_apply` is patch text only; 19-host compatibility catalog. The plugin is the product surface, not `/studio`. |
+| Cursor / Codex plugins | Shipped | [`TOOLS-AND-SKILLS.md`](./TOOLS-AND-SKILLS.md#plugins) | `.cursor-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` | Same local stdio MCP server and 11 tools; ChatGPT web would need a hosted HTTPS MCP endpoint (not built). |
+| Design dogfood loop | WIP | [`QUALITY-BAR.md`](./QUALITY-BAR.md), [`01_DESIGN_SYSTEM.md`](./01_DESIGN_SYSTEM.md) | `apps/web`, `packages/design-skills`, `/studio` | Bar: stacked images, motion, artistic, unique; continuous dogfood still open. |
+| Training-data MCP sink (legacy) | WIP | [`features/training-data-mcp-sink.md`](./features/training-data-mcp-sink.md) | `packages/design-skills/src/training-data-sink.ts`, `packages/mcp/src/tool-handlers.ts` | Developer-only raw-episode writer to a local sibling repo; Phase 4 Foundry supersedes it with consent-first episodes (local). |
+| Showcase / specimens | WIP | `apps/web/src/app/showcase/`, `packages/design-skills/src/templates.ts` | `apps/web`, `packages/design-skills` | In-repo `/showcase/*` specimens (Crease, Baseline, Northstar, etc.); keep labels honest. |
+| Site craft / domain research / matchday | Shipped (polish parked) | `packages/design-skills`, `.cursor/rules/tell-domain-research.mdc` | `packages/design-skills`, `apps/web/src/app/*` | Crease and Baseline shipped; domain research and craft nodes auto-execute. |
+| Deploy | Shipped | [`DEPLOY.md`](./DEPLOY.md), [`DEPLOY-VULTR.md`](./DEPLOY-VULTR.md) | `apps/web/vercel.json`, `Dockerfile`, `render.yaml`, `railway.toml`, `scripts/vultr` | UI on Vercel; Playwright capture on a separate host; GitHub setup runner local-only (`TELL_DISABLE_REPO_SETUP=1`). |
+
+## 2. DesignProof 2.0 — Phase 0–5 (local working-tree validation)
+
+All phases landed locally on 2026-12-27 with fixture-scale exit gates; they are
+uncommitted. **MCP catalog stays 11** throughout. Measured numbers, honest limits and
+external steps live once in the [phase records](./plans/README.md) — not repeated
+here.
+
+| Phase | Scope | Key artifacts (code) | Gate | Canonical detail |
+|---|---|---|---|---|
+| 0 | Schema v2 + receipt/eval skeletons; BIM-203 decision (single `tell_stage` dispatcher, catalog 11) | `@tell/schema` v2 types, `@tell/receipt`, `@tell/eval` scaffolds | library-only | [record](./plans/README.md#phase-0-record-2026-12-27) |
+| 1 | Proof core: contract compiler, 12-rule scanner, 3-viewport probe, variant budgeter, 23-rule receipts, CLI/hooks/CI, eval v1 | `@tell/contract`, `@tell/scan`, `@tell/probe`, `@tell/budget`, `@tell/receipt`, `designproof` CLI, `@tell/eval` | `pnpm eval:gate` | [record](./plans/README.md#phase-1-record-2026-12-27--proof-core) |
+| 2 | Stateful assurance: state/environment matrix, 8 Agent-UI rules, headed-only motion QA, Accessibility Evidence Vault, parity beta, separate 15-rule registry | `@tell/probe` modules, `@tell/eval` Phase 2 | `pnpm eval:gate:phase2` | [record](./plans/README.md#phase-2-record-2026-12-27--stateful-assurance) |
+| 3 | ACL v1 (RLM-R, hidden tournament, taste posterior, bounded RLM-D, traceability, episodes), Design Memory/Genome, Project Design Kit, 5 grammar packs, native theme bindings, `tell_stage` CLI, component certification | `@tell/memory`, `@tell/acl`, `@tell/kit`, `@tell/eval` Phase 3 | `pnpm eval:gate:phase3` | [record](./plans/README.md#phase-3-record-2026-12-27--adaptive-creative-loop-v1-design-memory--genome-project-design-kit-grammar-packs--native-lanes) |
+| 4 | Design Data Foundry (consent/redaction/sync/B2 adapter, dataset tiers, data card), Skill Intelligence, reward/planner/repair/RLVR builders, deterministic ablation, external GPU scripts | `@tell/foundry`, `@tell/eval` Phase 4, `training/` | `pnpm eval:gate:phase4` (41/41) | [`features/design-data-foundry.md`](./features/design-data-foundry.md), [record](./plans/README.md#phase-4-record-2026-12-27--design-data-foundry-skill-intelligence-first-trained-components--held-out-ablation) |
+| 5 | DesignBench open suite/scoring/leaderboard/sealed holdout, Ed25519/OIDC/DSSE trusted replay, staleness/human review, badges/PR comment/local `/verify`, team/SDK scaffolding, CI templates | `@tell/trust`, `@tell/bench`, `@tell/team`, `@tell/sdk`, `@tell/eval` Phase 5, `ci/`, `examples/rule-packs/` | `pnpm eval:gate:phase5` (65/65) | [`features/designbench.md`](./features/designbench.md), [record](./plans/README.md#phase-5-record-2026-12-27--public-designbench-signed-attestations--verification-network-ecosystemsdk) |
+
+**External / not executed here (not claimed):** public domain + hosted leaderboard/
+submission intake, hosted verify record store, hosted team/catalogue services with
+IdP/DB/billing, live CI pipelines (templates only), Sigstore/OIDC network
+verification, live Backblaze B2 upload + Postgres/DuckDB catalog, GPU/LLM adapter
+training + human preference audit, human design studies, native simulator runs, MCP
+Apps host, `tell_stage` MCP registration.
+
+## 3. 2.0 capability index (all rows are Phase 1–5 landed locally unless marked)
+
+| Capability | Phase | Canonical docs / code | Status notes |
+|---|---|---|---|
+| Contract compiler (DESIGN.md + DTCG 2025.10 + provenance) | 1 | `@tell/contract` | Hash-locked bundles; `mobile-native` grammar stub. |
+| Static scanner (12 rules) | 1 | `@tell/scan` | TS compiler API + PostCSS; max 30 ms/file measured. |
+| Runtime probe (3 viewports) | 1 | `@tell/probe` | Unrun gates ⇒ `SKIPPED_UNVERIFIED` → `PROVISIONAL`; dev-server rejection. |
+| Cross-route variant budgeter | 1 | `@tell/budget` | Tile sheet + silhouette + nearest-canonical diffs. |
+| Rule registry + Design Proof Receipts v1 | 1 | `@tell/receipt`, `packages/receipt/registry/rules.v1.json` | 23 pinned rules; local receipts self-attested; trusted replay hook only. |
+| CLI + hooks + CI templates | 1 | `packages/cli`, `.designproof/hooks/*` templates | Exit codes 0/1/2 (+3 motion skipped); hook state outside repo; fail-closed Stop. |
+| Eval v1 harness | 1 | `@tell/eval` | Controls + tamper pack; fixture-scale metrics. |
+| State/environment matrix | 2 | `@tell/probe` `state-matrix.ts`, `DP-STATE-002..006` | 9 states × 11 environments × routes/roles; gaps ⇒ PROVISIONAL. |
+| Agent-UI grammar pack | 2 | `@tell/probe` `agent-ui.ts`, `DP-AGENT-001..008` | Clean/broken workbench fixtures. |
+| Honest motion QA | 2 | `@tell/probe` `motion-qa.ts` | Headed DPR-2 production only; headless/dev exit 3; lab INP proxy only. |
+| Accessibility Evidence Vault | 2 | `@tell/probe` `a11y-evidence.ts` | Runtime gates + supplementary axe-core; hashed JSON/HTML/PDF; manual checklist; not legal certification. |
+| Mockup/Figma parity beta | 2 | `@tell/probe` `parity.ts`, `DP-PARITY-001..002` | Deterministic 4-input CV/DOM heuristic; documented limits. |
+| Design Genome + Design Memory | 3 | `@tell/memory` | Append-only hash-chained ledger, brand DNA, anti-rut, house-tell check, consent-gated profile bridge. |
+| Adaptive Creative Loop v1 + Project Design Kit | 3 | `@tell/acl`, `@tell/kit` | RLM-R, hidden tournament, taste posterior (advisory), bounded RLM-D, traceability, immutable episodes, `verifyKit`; generated kits emit `CLAUDE.md`, `llms.txt`, `docs/README.md`, `docs/manifest.json` and verify the required agent-doc set; repo docs gate `pnpm docs:check`; full loop is library + CLI/eval (no `plan`/`build-loop` verb). |
+| Grammar packs, native lanes, content/license integrity | 3 | `@tell/acl` | 5 packs + `custom:`; React Native/Flutter/SwiftUI/Compose theme bindings; no native codegen or simulator runs on Linux. |
+| Staged authoring receipts | 3 | `@tell/acl` `dispatchStage`, CLI `designproof stage` | Single `tell_stage` dispatcher; CLI-only, not registered in MCP. |
+| Component certification | 3 | `@tell/acl` `certifyComponent`/`certifyCatalogue` | Local self-attested scorecards; catalogue UI/hook planned. |
+| Skill Intelligence + L0–L4 self-improvement | 3–4 | `@tell/foundry/skills`, CLI `designproof skill` | License/security/copy gates, Skill Trials, human approval + rollback; L3 model training external GPU; L4 meta-loop planned. |
+| Design Data Foundry (B2) | 4 | `@tell/foundry`, `training/` | Consent/redaction-gated sync, B2 S3 adapter (unit-tested, **no live upload**), tiers/splits/data card, reward/planner/repair/RLVR datasets, deterministic ablation; Postgres/DuckDB catalog planned. |
+| Public DesignBench + attestation network | 5 | `@tell/bench`, `@tell/trust`, local `/verify` routes | Open suite/scoring/leaderboard/State-of-UI, Ed25519/OIDC/DSSE protocol, staleness, badges/PR comment/verify page; public hosting **external**. |
+| Team/cloud scaffolding + rule-pack SDK | 5 | `@tell/team`, `@tell/sdk` | Sync protocol, RBAC/SSO config, metering, audit, flags, loopback API stub; data-only signed rule packs + loader; hosted service/registry **external**. |
+| Epistemic UI separation (Studio) | Planned | `apps/web`, `packages/taste` | Receipt tiers land in schema/protocol; Studio UI separation not built. |
+| MCP exposure of 2.0 capabilities | Planned | `packages/mcp` | Only `tell_proof_verify` optional `receipt: true` landed; catalog stays 11; `tell_stage` unregistered (BIM-203). |
+
+## Parked / sequencing notes
+
+- Never publish benchmark numbers, scores or dataset claims that have not been
+  measured; fixture-scale evidence is labelled as such.
+- Gate enforcement follows calibration (warn before block) so low-precision rules
+  never push users to disable the gate.
+- MCP catalog changes require schema + `registered-tools.ts` + drift tests + docs in
+  one pass.

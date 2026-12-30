@@ -1,6 +1,13 @@
 # One System: DSS/WSS + Design Proof + Our Own Component Library
 
-Status: plan, written 2026-11-09. This document lives in two places on purpose: `docs/` in BIMLabz/OpenHarness and `docs/` in ashishpatill/designproof. It merges the two Astryx comparison plans (one for Design Proof, one for DSS/WSS) into a single programme, and adds the SuperLearn adoption path.
+Status: plan, written 2026-11-09; extended by the DesignProof 2.0 Plan of Record on 2026-12-27 (see below). This document lives in two places on purpose: `docs/` in BIMLabz/OpenHarness and `docs/` in ashishpatill/designproof. It merges the two Astryx comparison plans (one for Design Proof, one for DSS/WSS) into a single programme, and adds the SuperLearn adoption path.
+
+> **Relationship to DesignProof 2.0 (2026-12-27):** This programme and the [DesignProof 2.0 Plan of Record](./plans/README.md) are complementary. The MCP seam, shared brand contract, WSS deterministic-lane rule (fix contract/component/generator rather than hand-patching generated code) and born-verified catalogue remain in force. DesignProof 2.0 upgrades what flows across that seam:
+> - **Brand contract:** aligned to the 2.0 Contract Compiler (`DESIGN.md` + DTCG 2025.10 + provenance + `designproof.contract.json` lock, hash-locked bundles).
+> - **Design verdict / scorecard:** a `Design Proof Receipt` (epistemic tiers, gate-level status, artifact hashes, staleness on commit/contract change). DSS/WSS translates receipt findings into its `Violation` shape and tracks which findings are `VERIFIED_PROOF` vs advisory taste.
+> - **Born-verified components:** component admission scorecards cite the receipt version, registry version and commit, re-verified in CI (DesignBench fixtures + scenario matrix).
+> - **Staged authoring (Phase 4 below):** mapped into the 2.0 Adaptive Creative Loop (requirement graph, hidden tournament, taste checkpoint, bounded RLM) with per-stage receipts; BIM-203's concrete catalog shape is decided in DesignProof 2.0 Phase 0.
+> - **Metric names:** wherever this plan says "design score," read it as deterministic proof-gate pass + advisory critique deltas, never a single blended score that can mask accessibility or layout failure.
 
 ## The idea in one paragraph
 

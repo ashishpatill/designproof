@@ -1,4 +1,13 @@
-# Tell — Design System
+# DesignProof (formerly Tell) — Design System
+
+> **Canonical contract:** This file and [`../design-tokens.json`](../design-tokens.json) (machine-checked fonts/colors read by `detectDesignSystemDrift`) are the tracked sources for DesignProof's own UI design system. Maintainer machines also carry a local gitignored root `DESIGN.md` summary pointing here. Future customer `DESIGN.md` files produced by the 2.0 Project Design Kit are per-customer contracts, separate from this one.
+
+### 0. Contract summary & 2.0 provenance notes (2026-12-27)
+
+- **Own-brand slop contract declaration:** DesignProof **intentionally** uses warm paper (`#181614`/`#221F1C`/`#2E2A26`), terracotta (`#D4714A`, hover `#E8926F`) and `Instrument Serif` (with `Source Sans 3` and `IBM Plex Mono`). Under the 2.0 second-order convergence detector (`DP-SLOP2-001` when implemented), this explicit declaration in DesignProof's design contract means our own UI is **intentional**, not uncontracted cliché convergence.
+- **Hard component rule:** raw hex belongs in `apps/web/src/app/globals.css` token definitions only; components use semantic utilities (`bg-surface`, `text-secondary`, `text-accent`), never `bg-[#...]` arbitrary hex classes.
+- **Proof gates for our own UI:** `pnpm dogfood:web`, `pnpm eye:shell` and `tell_proof_verify` (or `pnpm proof:compare`) on visual edits; `TitleOnFoldTell` and `MobileFirstScreenTell` remain proof-gate bans.
+- **Validation path to 2.0:** when `packages/contract` lands (Phase 1), `designproof compile` will validate provenance from `DESIGN.md` to `design-tokens.json` and CSS variables. Until then, update `globals.css`, `design-tokens.json` and this document together when tokens change.
 
 > The tool that names every AI-generated tell must not have a tell itself.
 > This system is written to pass its own audit: a distinctive editorial identity, every value is a

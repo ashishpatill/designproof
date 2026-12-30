@@ -1,6 +1,6 @@
 # MCP plugin (Cursor / Grok Build)
 
-Back: [`../FEATURE-MAP.md`](../FEATURE-MAP.md) · Entry: [`../../AGENTS.md`](../../AGENTS.md)
+Back: [`../FEATURE-MAP.md`](../FEATURE-MAP.md) · Entry: [`../AGENT-GUIDE.md`](../AGENT-GUIDE.md)
 
 ## Goal
 
@@ -30,14 +30,16 @@ pnpm -F @tell/mcp start   # stdio; Agent chat: tell_diagnose on http://localhost
 
 Catalog must stay at **eleven**. `tell_apply` never writes files.
 
-> **Planned, not built: staged design tools.** Today `tell_design_from_features` builds a whole site design in one call. The [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) proposes replacing it with one MCP (Model Context Protocol) tool for each of the eight reviewed design stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, and refinement), plus a review tool. Motion has its own review, after art direction and before refinement, through that same review tool. A stage can't run until the one before it is approved, and rejecting a stage reruns only that stage. Under the plan the catalog would go from 11 to 19 tools, and a colour `theme` setting would replace colour picked from the product name. None of this exists yet. It's waiting for Ashish's decision in Linear issue [BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the). Until then the eleven tools listed here are the real catalog.
+> **DesignProof 2.0 update (Phases 0–5 landed locally 2026-12-27):** the `designproof` CLI, hooks and CI templates are the default enforcement seam (agents skip optional tools ~56% of the time); MCP remains the interactive agent surface. Only one MCP change landed: `tell_proof_verify` accepts optional `receipt: true` to attach a self-attested receipt. No `tell_contract` / `tell_verify` / `tell_memory` tools were added. **BIM-203 was decided in Phase 0:** one `tell_stage` dispatcher with per-stage receipts, implemented CLI-only (`designproof stage`) and **not registered in MCP** — the catalog stays 11. Any future catalog change lands schema + `registered-tools.ts` + drift tests + docs in one pass. See [`plans/README.md`](../plans/README.md).
+
+> **Planned, not built: staged design tools.** Today `tell_design_from_features` builds a whole site design in one call. The [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) proposes replacing it with one MCP (Model Context Protocol) tool for each of the eight reviewed design stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, and refinement), plus a review tool. Motion has its own review, after art direction and before refinement, through that same review tool. A stage can't run until the one before it is approved, and rejecting a stage reruns only that stage. **BIM-203 decided in Phase 0:** use one `tell_stage` dispatcher with per-stage receipts instead of a 19-tool split; the 8-stage order is unchanged. `tell_stage` is CLI-only today and not registered in MCP — the eleven tools listed here are the real catalog.
 
 ## Skills to load first
 
 `tell-mcp-tools` · (install copy) `tell-demo-script`
 
-MCP: the `tell` server only. No in-repo Cursor plugin package.
+MCP: the `tell` server only; the Cursor/Codex plugin packages wrap this same stdio server (see [`TOOLS-AND-SKILLS.md`](../TOOLS-AND-SKILLS.md#plugins)).
 
 ## Related
 
-[`docs/11_AGENT_PLATFORM_INTEGRATION_PLAN.md`](../11_AGENT_PLATFORM_INTEGRATION_PLAN.md) · [`docs/12_AUTH_SECURITY_BOUNDARIES_PLAN.md`](../12_AUTH_SECURITY_BOUNDARIES_PLAN.md) · [`README.md`](../../README.md) (Cursor MCP + platform table)
+[`TOOLS-AND-SKILLS.md`](../TOOLS-AND-SKILLS.md) · [`GOVERNANCE.md`](../GOVERNANCE.md) (capture tokens & security boundaries) · [`README.md`](../../README.md) (Cursor MCP + platform table)
