@@ -591,6 +591,19 @@
       "lastVerified": "2026-12-30"
     },
     {
+      "path": "docs/research/2026-12-30-frontier-llm-trajectory-moat-and-user-work-data-flywheel.md",
+      "title": "Frontier LLM trajectory, moat & user-work data flywheel research",
+      "purpose": "Multi-iteration point-in-time research on the late-2026 frontier model trajectory, what it commoditises vs. makes scarce, a durability-tested moat analysis for DesignProof, and the design, governance, economics and risks of a consent-gated user-work preference flywheel.",
+      "audience": [
+        "maintainer",
+        "product",
+        "coding-agent"
+      ],
+      "status": "research",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
       "path": "docs/skills/README.md",
       "title": "DesignProof-owned skill stubs",
       "purpose": "Skill stub versus runtime twin policy and registry.",

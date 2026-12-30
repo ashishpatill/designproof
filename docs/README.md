@@ -140,6 +140,9 @@ executed or claimed). Phases 0–5 of DesignProof 2.0 are **committed on `master
 - [`research/2026-12-30-competitive-design-iteration-landscape.md`](./research/2026-12-30-competitive-design-iteration-landscape.md)
   — competitive research: OpenDesign deep dive and how the wider design-agent
   market grounds, critiques, iterates, remembers and verifies designs.
+- [`research/2026-12-30-frontier-llm-trajectory-moat-and-user-work-data-flywheel.md`](./research/2026-12-30-frontier-llm-trajectory-moat-and-user-work-data-flywheel.md)
+  — multi-iteration research: frontier LLM trajectory, moat analysis and the
+  consent-gated user-work data flywheel.
 
 ### Skill stubs (planning docs, not runtime skills)
 

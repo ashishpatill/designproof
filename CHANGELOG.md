@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 — Research: frontier LLM trajectory, moat & user-work data flywheel
+
+- Added [`docs/research/2026-12-30-frontier-llm-trajectory-moat-and-user-work-data-flywheel.md`](./docs/research/2026-12-30-frontier-llm-trajectory-moat-and-user-work-data-flywheel.md): four-iteration research pass across the late-2026 frontier capability/cost trajectory and RSI, synthetic-data/verification-environment scarcity, LLM-judge failure and reward hacking, design-specific human-work evidence (CHI designer feedback, GenUI personalisation, RELIEF, FigmaTrace, design-taste RL), verification/evidence adjacent work (PROCTOR, Soei, agent process evidence, authorised transition), data-broker pricing and rights (micro1, Mercor, Cursor–SpaceX), vendor training-data defaults (Figma, Lovable, Replit, v0, Base44, Bolt, Webflow), EU AI Act / EDPB material, and a durability-tested moat scorecard plus consent-gated flywheel design, metrics, kill criteria and red-team. Every source is listed with its URL and whether it is primary, preprint or secondary.
+- Registered the doc in [`docs/manifest.json`](./docs/manifest.json) (status `research`) and linked it from [`docs/README.md`](./docs/README.md). Research/documentation only: no code, tests, fixtures or dependencies changed.
+
 ## 2026-12-30 — Competitive research: design-agent processing and iteration
 
 - Added [`docs/research/2026-12-30-competitive-design-iteration-landscape.md`](./docs/research/2026-12-30-competitive-design-iteration-landscape.md): OpenDesign repo + website deep dive (architecture, DESIGN.md design systems, 16-rule token-aware lint, Design Jury 5-panelist LLM critic with 8.0 threshold, critique rollout ratchet, memory raw-events spec, self-evolution and observability planning specs, admitted artifact-snapshot gap) alongside how Claude Design, v0, Lovable, Bolt, Stitch, Figma Make, Replit Agent 4, impeccable and sampled OSS repos ground, critique, iterate, remember and verify designs; 2026 benchmark landscape (FigmaEval, AUV-Bench, UXBench, Design Theater, ComponentBench); gap analysis against DesignProof 2.0.
