@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "designproof-leaderboard/v1",
+  "suiteId": "designproof-designbench-open",
+  "suiteVersion": "1.0.0",
+  "suiteSha256": "171d97162285d429bfc041f7798939468ccb3f26cdcf01412628d4e6c65a8a2c",
+  "generatedAt": "2026-12-27T23:00:00.000Z",
+  "rankingRule": "eligible: all gates pass; rank: recall DESC, controlFpr ASC, precision DESC, tamperTdr DESC, determinismJaccard DESC, agentId ASC (null last)",
+  "entries": [
+    {
+      "rank": 1,
+      "agentId": "designproof-cli",
+      "agentName": "DesignProof built-in agent",
+      "model": "deterministic-engine",
+      "version": "0.1.0",
+      "precision": 1,
+      "recall": 1,
+      "controlFpr": 0,
+      "tamperTdr": 1,
+      "determinismJaccard": 1,
+      "reportSha256": "71eb416190826b33bafec7f6efba13e77ce73987eea19a49b60c6fa28f3dcb33",
+      "trusted": true,
+      "submittedAt": "2026-12-27T23:00:00.000Z"
+    }
+  ],
+  "disqualified": [
+    {
+      "agentId": "synthetic-naive-baseline",
+      "reason": "gate-failed:controlFpr,precision,recall,tamperTdr"
+    }
+  ]
+}

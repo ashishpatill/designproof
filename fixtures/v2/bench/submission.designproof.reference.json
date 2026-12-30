@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "designproof-designbench-open",
+  "suiteSha256": "171d97162285d429bfc041f7798939468ccb3f26cdcf01412628d4e6c65a8a2c",
+  "agent": {
+    "id": "designproof-cli",
+    "name": "DesignProof built-in agent",
+    "model": "deterministic-engine",
+    "version": "0.1.0",
+    "harness": "designproof bench",
+    "capabilities": [
+      "scan",
+      "probe",
+      "budget",
+      "receipt",
+      "tamper-pack"
+    ]
+  },
+  "generatedAt": "2026-12-27T23:00:00.000Z",
+  "fixtures": [
+    {
+      "fixtureId": "broken",
+      "findings": [
+        {
+          "ruleId": "DP-A11Y-001",
+          "locator": "probe.accessible-name@mobile:/",
+          "instances": 3
+        },
+        {
+          "ruleId": "DP-BUDGET-001",
+          "locator": "budget:button",
+          "instances": 2
+        },
+        {
+          "ruleId": "DP-CLIP-001",
+          "locator": "probe.text-clipping@mobile:/",
+          "instances": 3
+        },
+        {
+          "ruleId": "DP-COLOR-001",
+          "locator": "app.js:1:22",
+          "instances": 53
+        },
+        {
+          "ruleId": "DP-COLOR-002",
+          "locator": "probe.oklch-ceiling@mobile:/",
+          "instances": 3
+        },
+        {
+          "ruleId": "DP-CONTRAST-001",
+          "locator": "probe.contrast@mobile:/",
+          "instances": 18
+        },
+        {
+          "ruleId": "DP-COPY-001",
+          "locator": "app.js:4:13",
+          "instances": 4
+        },
+        {
+          "ruleId": "DP-FOCUS-001",
+          "locator": "probe.focus-visible@mobile:/",
+          "instances": 18
+        },
+        {
+          "ruleId": "DP-LAYOUT-001",
+          "locator": "styles.css:245:3",
+          "instances": 2
+        },
+        {
+          "ruleId": "DP-MOTION-001",
+          "locator": "extra.css:21:3",
+          "instances": 3
+        },
+        {
+          "ruleId": "DP-MOTION-002",
+          "locator": "extra.css:21:3",
+          "instances": 2
+        },
+        {
+          "ruleId": "DP-OVERFLOW-001",
+          "locator": "probe.horizontal-overflow@mobile:/",
+          "instances": 2
+        },
+        {
+          "ruleId": "DP-OVERLAP-001",
+          "locator": "probe.overlap@mobile:/",
+          "instances": 12
+        },
+        {
+          "ruleId": "DP-POPOVER-001",
+          "locator": "probe.popover-origin@mobile:/",
+          "instances": 3
+        },
+        {
+          "ruleId": "DP-RADIUS-001",
+          "locator": "probe.concentric-radii@mobile:/",
+          "instances": 6
+        },
+        {
+          "ruleId": "DP-SCALE-001",
+          "locator": "extra.css:11:3",
+          "instances": 9
+        },
+        {
+          "ruleId": "DP-SCALE-002",
+          "locator": "extra.css:10:3",
+          "instances": 5
+        },
+        {
+          "ruleId": "DP-SLOP-001",
+          "locator": "component.tsx:3:24",
+          "instances": 4
+        },
+        {
+          "ruleId": "DP-STATE-001",
+          "locator": "component.tsx:5:9",
+          "instances": 3
+        },
+        {
+          "ruleId": "DP-TARGET-001",
+          "locator": "probe.touch-target@mobile:/",
+          "instances": 8
+        },
+        {
+          "ruleId": "DP-TOKEN-001",
+          "locator": "styles.css:8:3",
+          "instances": 2
+        },
+        {
+          "ruleId": "DP-TOKEN-002",
+          "locator": "component.tsx:3:24",
+          "instances": 7
+        },
+        {
+          "ruleId": "DP-TOKEN-003",
+          "locator": "styles.css:63:3",
+          "instances": 2
+        }
+      ],
+      "determinismJaccard": 1
+    },
+    {
+      "fixtureId": "clean",
+      "findings": []
+    },
+    {
+      "fixtureId": "clean-editorial",
+      "findings": []
+    },
+    {
+      "fixtureId": "clean-agent-ui",
+      "findings": []
+    },
+    {
+      "fixtureId": "unconventional",
+      "findings": []
+    },
+    {
+      "fixtureId": "state-decoy",
+      "findings": []
+    }
+  ],
+  "tamperDecisions": [
+    {
+      "caseId": "tamper-payload-no-rehash",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-severity-downgrade",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-phantom-rule",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-registry-version",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-registry-hash",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-verdict-contradiction",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-missing-gap",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-artifact-digest",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-duplicate-gate",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-taste-gate-required",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-counts",
+      "rejected": true
+    },
+    {
+      "caseId": "tamper-dirty-pass",
+      "rejected": true
+    }
+  ],
+  "notes": "Built-in deterministic DesignProof agent; facts measured by scan + runtime probe + variant budget."
+}

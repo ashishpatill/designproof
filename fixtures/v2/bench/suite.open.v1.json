@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "designproof-designbench-open",
+  "version": "1.0.0",
+  "visibility": "open",
+  "license": "MIT",
+  "updatedAt": "2026-12-27",
+  "description": "DesignBench open slice: one planted-defect fixture plus five clean/unconventional/decoy controls. Deterministic engine run; no private holdout material.",
+  "fixtures": [
+    {
+      "id": "broken",
+      "kind": "broken",
+      "title": "Broken static fixture (planted genericness + consistency defects)",
+      "target": "fixtures/v2/broken",
+      "plantedDefects": [
+        "DP-A11Y-001",
+        "DP-BUDGET-001",
+        "DP-CLIP-001",
+        "DP-COLOR-001",
+        "DP-COLOR-002",
+        "DP-CONTRAST-001",
+        "DP-COPY-001",
+        "DP-FOCUS-001",
+        "DP-LAYOUT-001",
+        "DP-MOTION-001",
+        "DP-MOTION-002",
+        "DP-OVERFLOW-001",
+        "DP-OVERLAP-001",
+        "DP-POPOVER-001",
+        "DP-RADIUS-001",
+        "DP-SCALE-001",
+        "DP-SCALE-002",
+        "DP-SLOP-001",
+        "DP-STATE-001",
+        "DP-TARGET-001",
+        "DP-TOKEN-001",
+        "DP-TOKEN-002",
+        "DP-TOKEN-003"
+      ],
+      "notes": "Planted defect rules are the expected positive set; instances are collapsed to rule presence for scoring.",
+      "contentHash": "66d0d9da81440c84550fd6963cc7f3e714e877e1ded406f5690b8e12390fab56"
+    },
+    {
+      "id": "clean",
+      "kind": "clean",
+      "title": "Clean contract control (token-only styling)",
+      "target": "fixtures/v2/clean",
+      "plantedDefects": [],
+      "notes": "Zero findings required.",
+      "contentHash": "0797d7a3fea74b163abfcaf55a2db48cde4dd1f5797b5a76c7a88c6f02db0023"
+    },
+    {
+      "id": "clean-editorial",
+      "kind": "clean",
+      "title": "Clean editorial control (OKLCH warm palette)",
+      "target": "fixtures/v2/clean-editorial",
+      "plantedDefects": [],
+      "notes": "Zero findings required.",
+      "contentHash": "6f7d1cfeb204fc9bb855fd30c6a983661049b3144d5e97a53a0e6a1d808fdee0"
+    },
+    {
+      "id": "clean-agent-ui",
+      "kind": "clean",
+      "title": "Clean agent-UI control (approval copy)",
+      "target": "fixtures/v2/clean-agent-ui",
+      "plantedDefects": [],
+      "notes": "Zero findings required.",
+      "contentHash": "5ed04534f4e9e7305d7914a6e035f0b539c9980829df07dd3db84298984741dc"
+    },
+    {
+      "id": "unconventional",
+      "kind": "unconventional",
+      "title": "Brutalist editorial control (non-standard palette/layout)",
+      "target": "fixtures/v2/unconventional",
+      "plantedDefects": [],
+      "notes": "Aesthetically unconventional, token-disciplined; zero findings required.",
+      "contentHash": "b3485c16000c3b8c91aed5d1f274b291c47be8f703698785581cbd60e7316118"
+    },
+    {
+      "id": "state-decoy",
+      "kind": "decoy",
+      "title": "State-vs-variant decoy",
+      "target": "fixtures/v2/state-decoy",
+      "plantedDefects": [],
+      "notes": "State variants must not be reported as separate visual treatments; zero findings required.",
+      "contentHash": "5749b5c199bae2d4bf6fb788ccda9a83b2457291d851b08c5f403906c3eb4f32"
+    }
+  ]
+}

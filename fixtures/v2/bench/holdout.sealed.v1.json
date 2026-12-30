@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "designproof-designbench-holdout",
+  "version": "0.1.0",
+  "visibility": "private-holdout",
+  "description": "Private holdout fixture set (custodian-held). Only public commitments are committed; plaintext lives outside the repo.",
+  "fixtures": [
+    {
+      "id": "holdout-broken-01",
+      "kind": "broken",
+      "contentHash": "7d8eb5d20b10275911abaad4d9a3d03dc076a4608bd228667db0e537e9500a0c",
+      "sealed": {
+        "algorithm": "aes-256-gcm",
+        "kdf": "scrypt",
+        "saltB64": "I99yGpFo5GjZaJQd3g77HQ==",
+        "ivB64": "d27j3Yal9v1Mo+WN",
+        "ciphertextB64": "rCD8twuGpEqNgJ725avtk4NOuecpx/WGfgZzlhII8PpS2QA6eQYdNd+BwddaIPEdb8z8qa3ggmGJWpPr8dejQiV6lM/Y+4sXZPb51X8BjqN79Xm9GXqvoXfzdaDacJFQW+lNlocLP+0wlk9Kp6vKjV/ogmPBgc+orwJg2W69/WMundfn62MgzCcOj2QL9klIP54Z4UmyOWtnIDA5SnwYwaobEGrybEuE2z00MTdAD6BhJGFqbCOQ5AgNAGiNKXE4RTF3IRTVmNFPiRZ/U9DIvZUDCwre/19muPS7W2JINCZeovQ/Q5lKE5OrPsi+k+tldml1emPyDuYAFFPojHVtGkSKjMVRQnmQ02T/R9wBtA9DgJ4z8ZISmgnwZI/GgBNadqf7+jdWbPCpySW5K8I9pfCDVhy3ad9aIwSSxReF3mJeLKuPEwAkTBhazD+7sOWHQGX/HVKHltjKSvXukJft52v0JdV9ISPzeQ==",
+        "authTagB64": "FOLly6OsXGA5bRyue7vMfA=="
+      }
+    },
+    {
+      "id": "holdout-clean-01",
+      "kind": "clean",
+      "contentHash": "ab9a17559c97f257976c7ede11af702b87d2cfce0558a41ff284a784c489a1cb",
+      "sealed": {
+        "algorithm": "aes-256-gcm",
+        "kdf": "scrypt",
+        "saltB64": "Fdv4IABXESfZWYrBQrvnTQ==",
+        "ivB64": "zBJtxjbDXhHhxkAx",
+        "ciphertextB64": "hID8Nzu/tC2KNFveWD220Z1Wt4HNd4l0zMlz93dmPl4eAkfxKl4y/6m97TdR9m7rCN3PuHChK5nkaDY0q9Xy6gxrekJW57nwEXdcRxGhMSilsKyvEGInF8YLp8QdmFttUSHbCAdpDZIe7gmCYVc6/2GgrX9rBYejHOq1WMmTjrahmkTHiwHengtTbpX4rHnPxD4vS8T60Xjd8zPRJc65A7VO/oufmzkmrkwrfdU1RET3oglimUhuZEekeVxFN/UC437MWsK+qLjAGsgOlUxvoGYIt4jLDngtRKrDUkXfC07zn7hGqB2WtEJsNmthGRFVFE9lBwzNs2m3D7GQeeyqfB0t9r3fn8NUNA==",
+        "authTagB64": "kB/iqgqSB3/r0GulNkzAuA=="
+      }
+    },
+    {
+      "id": "holdout-decoy-01",
+      "kind": "decoy",
+      "contentHash": "cde2c2fd503ee53686fb5c0bf12f809f45750fd02fbf29e8b24098340bb9b01d",
+      "sealed": {
+        "algorithm": "aes-256-gcm",
+        "kdf": "scrypt",
+        "saltB64": "4ULJX9OBs3zby0/8BhQKjg==",
+        "ivB64": "bmPZB4PYhcqUsnfe",
+        "ciphertextB64": "hQZIeCFCs+NcxXso1N23MTyF1ytP8bzy/wLwAKpuNPZzBf4EYYgaS1b4/rWjnRH0svudtfjzlvY/givavzcm1K9cB/I2zbgjB5Gjxd3FQ5YekNugP37wV9FRz1tTdJ1knwPn35GkcmPSrUM5BAUvBnvXMyNZKc/dUR4lIWfgPAvkeXoBKcGbfhDpsTb09GeO4WyYCSSXR8BJAoc+vmN7wXo6xkAHZ4qLnO32IXs39LU/OAb7OxvE7gmmvB4LvIAwFejKExxAiwIYASLOuvGCncKwY0LFdQBGW9cqNFAx5NgKz2goZJr9k+GLjk+gKi10dw1gyUsRxbueGgW0m2KF1XXQYLEf8ZhFfg==",
+        "authTagB64": "4JMxiQjZ3KH5SQrfbUAYDg=="
+      }
+    }
+  ],
+  "custodianNote": "Passphrase generated at fixture build and discarded; real holdout passphrase is custodian-held user infrastructure."
+}

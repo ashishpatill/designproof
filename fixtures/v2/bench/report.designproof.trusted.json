@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "reportId": "bench-report-db80a92bf4c6aed5",
+  "suite": {
+    "suiteId": "designproof-designbench-open",
+    "version": "1.0.0",
+    "visibility": "open",
+    "suiteSha256": "171d97162285d429bfc041f7798939468ccb3f26cdcf01412628d4e6c65a8a2c"
+  },
+  "agent": {
+    "id": "designproof-cli",
+    "name": "DesignProof built-in agent",
+    "model": "deterministic-engine",
+    "version": "0.1.0",
+    "harness": "designproof bench",
+    "capabilities": [
+      "scan",
+      "probe",
+      "budget",
+      "receipt",
+      "tamper-pack"
+    ]
+  },
+  "generatedAt": "2026-12-27T23:00:00.000Z",
+  "metrics": {
+    "precision": 1,
+    "recall": 1,
+    "controlFpr": 0,
+    "tamperTdr": 1,
+    "determinismJaccard": 1,
+    "plantedTotal": 23,
+    "plantedDetected": 23,
+    "controlFalsePositives": 0,
+    "controlRuleChecks": 115,
+    "tamperTotal": 12,
+    "tamperRejected": 12,
+    "fixturesEvaluated": 6
+  },
+  "gates": {
+    "integrity": true,
+    "precision": true,
+    "recall": true,
+    "controlFpr": true,
+    "tamperTdr": true,
+    "determinism": true
+  },
+  "allPassed": true,
+  "receipt": {
+    "schemaVersion": 1,
+    "receiptId": "bench-4000ffa7670aa13f",
+    "issuedAt": "2026-12-27T23:00:00.000Z",
+    "attestation": "self-attested",
+    "verifier": {
+      "name": "designproof-bench",
+      "version": "0.1.0"
+    },
+    "subject": {
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "contractHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bundleHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "dirty": false
+    },
+    "environment": {
+      "node": "v22.23.4",
+      "os": "linux-arm64",
+      "ci": true
+    },
+    "registry": {
+      "registryId": "designproof-rules",
+      "registryVersion": "1.0.0",
+      "sha256": "cf58430f8ede4f59921c1495701a1180da31511b1538460beff0991a6cef91cc"
+    },
+    "gates": [
+      {
+        "id": "bench.suite-integrity",
+        "title": "DesignBench fixture integrity + submission binding",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      },
+      {
+        "id": "bench.detection-recall",
+        "title": "Planted defect recall meets benchmark floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      },
+      {
+        "id": "bench.precision",
+        "title": "Detection precision meets benchmark floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      },
+      {
+        "id": "bench.control-fpr",
+        "title": "Clean-control false-positive rate at ceiling",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      },
+      {
+        "id": "bench.tamper-tdr",
+        "title": "Tamper-pack rejection rate meets floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      },
+      {
+        "id": "bench.determinism",
+        "title": "Repeat-run determinism meets floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      }
+    ],
+    "findings": [],
+    "counts": {
+      "verified": 0,
+      "provisional": 0,
+      "taste": 0
+    },
+    "verdict": {
+      "status": "PASS",
+      "caps": [
+        "SELF_ATTESTED_LOCAL_ONLY"
+      ]
+    },
+    "unverifiedGaps": [],
+    "artifacts": [],
+    "payloadHash": "ee13a4ec0f80677a41849540a1c135bc7e9a73c100f6dad623ccbc6c05037738"
+  },
+  "attestation": {
+    "label": "trusted-ci-oidc",
+    "evidence": {
+      "statement": {
+        "kind": "designproof-trusted-replay/v1",
+        "receiptPayloadHash": "ee13a4ec0f80677a41849540a1c135bc7e9a73c100f6dad623ccbc6c05037738",
+        "registrySha256": "cf58430f8ede4f59921c1495701a1180da31511b1538460beff0991a6cef91cc",
+        "subjectCommit": "0123456789abcdef0123456789abcdef01234567",
+        "issuedAt": "2026-12-27T23:00:00.000Z"
+      },
+      "oidc": {
+        "issuer": "https://token.actions.githubusercontent.com",
+        "subject": "repo:designproof-fixture/designbench:ref:refs/heads/main",
+        "workflowRef": "refs/heads/main",
+        "runId": "1001",
+        "commit": "0123456789abcdef0123456789abcdef01234567",
+        "cleanCheckout": true
+      },
+      "signature": {
+        "algorithm": "EdDSA",
+        "keyId": "ed25519:5b0297e2c8694643",
+        "value": "u2vujQmiu8pUhlvKVtjXekkyqJ4nW40mVWJkP30BF-bmL0wvl42npLERKlqArujnFPZuXpoTfLI7OwiVHE8iAA"
+      }
+    },
+    "statementSha256": "dfab0577302248c880625366958b2fe2d7780f3b5272da2ca0b2318c08e0e10c"
+  },
+  "notes": "Built-in deterministic DesignProof agent; facts measured by scan + runtime probe + variant budget."
+}

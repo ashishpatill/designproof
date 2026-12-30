@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "reportId": "bench-report-6ff257b9003f6e98",
+  "suite": {
+    "suiteId": "designproof-designbench-open",
+    "version": "1.0.0",
+    "visibility": "open",
+    "suiteSha256": "171d97162285d429bfc041f7798939468ccb3f26cdcf01412628d4e6c65a8a2c"
+  },
+  "agent": {
+    "id": "synthetic-naive-baseline",
+    "name": "Illustrative naive baseline (synthetic)",
+    "model": "none-synthetic",
+    "version": "0.0.0-fixture",
+    "harness": "synthetic fixture (not a real agent run)",
+    "capabilities": []
+  },
+  "generatedAt": "2026-12-27T23:00:00.000Z",
+  "metrics": {
+    "precision": 0.2857142857142857,
+    "recall": 0.08695652173913043,
+    "controlFpr": 0.043478260869565216,
+    "tamperTdr": null,
+    "determinismJaccard": 1,
+    "plantedTotal": 23,
+    "plantedDetected": 2,
+    "controlFalsePositives": 5,
+    "controlRuleChecks": 115,
+    "tamperTotal": 0,
+    "tamperRejected": 0,
+    "fixturesEvaluated": 6
+  },
+  "gates": {
+    "integrity": true,
+    "precision": false,
+    "recall": false,
+    "controlFpr": false,
+    "tamperTdr": false,
+    "determinism": true
+  },
+  "allPassed": false,
+  "receipt": {
+    "schemaVersion": 1,
+    "receiptId": "bench-bb843f9cb8cec380",
+    "issuedAt": "2026-12-27T23:00:00.000Z",
+    "attestation": "self-attested",
+    "verifier": {
+      "name": "designproof-bench",
+      "version": "0.1.0"
+    },
+    "subject": {},
+    "environment": {
+      "node": "v22.23.4",
+      "os": "linux-arm64",
+      "ci": false
+    },
+    "registry": {
+      "registryId": "designproof-rules",
+      "registryVersion": "1.0.0",
+      "sha256": "cf58430f8ede4f59921c1495701a1180da31511b1538460beff0991a6cef91cc"
+    },
+    "gates": [
+      {
+        "id": "bench.suite-integrity",
+        "title": "DesignBench fixture integrity + submission binding",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      },
+      {
+        "id": "bench.detection-recall",
+        "title": "Planted defect recall meets benchmark floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "FAIL"
+      },
+      {
+        "id": "bench.precision",
+        "title": "Detection precision meets benchmark floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "FAIL"
+      },
+      {
+        "id": "bench.control-fpr",
+        "title": "Clean-control false-positive rate at ceiling",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "FAIL"
+      },
+      {
+        "id": "bench.tamper-tdr",
+        "title": "Tamper-pack rejection rate meets floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "SKIPPED_UNVERIFIED"
+      },
+      {
+        "id": "bench.determinism",
+        "title": "Repeat-run determinism meets floor",
+        "required": true,
+        "tier": "VERIFIED_PROOF",
+        "status": "PASS"
+      }
+    ],
+    "findings": [
+      {
+        "ruleId": "DP-A11Y-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-BUDGET-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-CLIP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-COLOR-002",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-COPY-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-FOCUS-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-LAYOUT-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-MOTION-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-MOTION-002",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-OVERFLOW-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-OVERLAP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-POPOVER-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-RADIUS-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-SCALE-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-SCALE-002",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-SLOP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-STATE-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-TARGET-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-TOKEN-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-TOKEN-002",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-TOKEN-003",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P1",
+        "outcome": "fail",
+        "locator": "broken",
+        "predicate": "designbench.planted-defect-missed",
+        "tieBreaker": "rule id absent from the submission for a fixture that plants it"
+      },
+      {
+        "ruleId": "DP-SLOP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P2",
+        "outcome": "fail",
+        "locator": "clean",
+        "predicate": "designbench.control-false-positive",
+        "tieBreaker": "rule id reported on a clean/unconventional/decoy control fixture"
+      },
+      {
+        "ruleId": "DP-SLOP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P2",
+        "outcome": "fail",
+        "locator": "clean-editorial",
+        "predicate": "designbench.control-false-positive",
+        "tieBreaker": "rule id reported on a clean/unconventional/decoy control fixture"
+      },
+      {
+        "ruleId": "DP-SLOP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P2",
+        "outcome": "fail",
+        "locator": "clean-agent-ui",
+        "predicate": "designbench.control-false-positive",
+        "tieBreaker": "rule id reported on a clean/unconventional/decoy control fixture"
+      },
+      {
+        "ruleId": "DP-SLOP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P2",
+        "outcome": "fail",
+        "locator": "unconventional",
+        "predicate": "designbench.control-false-positive",
+        "tieBreaker": "rule id reported on a clean/unconventional/decoy control fixture"
+      },
+      {
+        "ruleId": "DP-SLOP-001",
+        "tier": "VERIFIED_PROOF",
+        "severity": "P2",
+        "outcome": "fail",
+        "locator": "state-decoy",
+        "predicate": "designbench.control-false-positive",
+        "tieBreaker": "rule id reported on a clean/unconventional/decoy control fixture"
+      }
+    ],
+    "counts": {
+      "verified": 26,
+      "provisional": 0,
+      "taste": 0
+    },
+    "verdict": {
+      "status": "FAIL",
+      "caps": [
+        "REQUIRED_GATE_NOT_RUN",
+        "SELF_ATTESTED_LOCAL_ONLY",
+        "VERIFIED_FAILURE"
+      ]
+    },
+    "unverifiedGaps": [],
+    "artifacts": [],
+    "payloadHash": "880b72501e2e6a28cd6cb2cabf4781212ef81249883cec8ff17fa82a19160c6f"
+  },
+  "attestation": {
+    "label": "self-attested-local",
+    "evidence": null,
+    "statementSha256": null
+  },
+  "notes": "Synthetic illustration of a weak submission for the leaderboard spec; not a real external agent and not an adoption claim."
+}

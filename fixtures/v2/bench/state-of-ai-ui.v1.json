@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "state-of-ai-built-ui/v1",
+  "period": "2026-Q4 (fixture)",
+  "generatedAt": "2026-12-27T23:00:00.000Z",
+  "suite": {
+    "suiteId": "designproof-designbench-open",
+    "suiteVersion": "1.0.0",
+    "suiteSha256": "171d97162285d429bfc041f7798939468ccb3f26cdcf01412628d4e6c65a8a2c"
+  },
+  "rankedAgents": 1,
+  "trustedAgents": 1,
+  "disqualifiedAgents": 1,
+  "topAgent": {
+    "agentId": "designproof-cli",
+    "agentName": "DesignProof built-in agent",
+    "model": "deterministic-engine",
+    "recall": 1,
+    "precision": 1,
+    "controlFpr": 0
+  },
+  "medianRecall": 1,
+  "observations": [
+    "1 eligible entry; 1 trusted (signed) and 0 self-attested.",
+    "Top entry: DesignProof built-in agent (`designproof-cli`, model `deterministic-engine`) at recall 1.000 and control FPR 0.000.",
+    "Median recall across eligible entries: 1.000.",
+    "1 submission disqualified (see leaderboard JSON for reasons)."
+  ],
+  "limitations": [
+    "Submissions are self-reported outputs scored deterministically by the open runner; unless an entry is marked trusted, its run was not independently re-executed in a clean CI checkout.",
+    "Only the open DesignBench slice is ranked; held-out fixtures are sealed and not included in public leaderboards.",
+    "Fixture-scale detection metrics do not measure human preference, brand fit or production readiness.",
+    "No claim of third-party adoption, endorsement or independent audit is made by this report."
+  ]
+}
