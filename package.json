@@ -48,7 +48,10 @@
     "eval:gate": "node packages/eval/scripts/eval-gate.mjs",
     "eval:gate:write-baseline": "node packages/eval/scripts/eval-gate.mjs --write-baseline",
     "eval:gate:phase2": "node packages/eval/scripts/eval-phase2-gate.mjs",
-    "eval:gate:phase2:write-baseline": "node packages/eval/scripts/eval-phase2-gate.mjs --write-baseline"
+    "eval:gate:phase2:write-baseline": "node packages/eval/scripts/eval-phase2-gate.mjs --write-baseline",
+    "eval:gate:phase3": "node packages/eval/scripts/eval-phase3-gate.mjs",
+    "eval:gate:phase3:write-baseline": "node packages/eval/scripts/eval-phase3-gate.mjs --write-baseline",
+    "kit:sample": "node packages/eval/scripts/generate-kit-sample.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.1",

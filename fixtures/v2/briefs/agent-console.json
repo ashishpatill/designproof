@@ -1,0 +1,28 @@
+{
+  "id": "agent-console",
+  "title": "Agent Approval Console",
+  "grammar": "agent-ui",
+  "brief": "Approval console for a coding agent that edits repositories, showing tool calls, diffs and approval gates before anything is written.",
+  "description": "Approval console for a coding agent showing tool calls, diffs and approval gates.",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "userGoals": [
+    { "id": "g_review", "title": "Reviewer sees tool calls and diffs", "statement": "Reviewer sees the tool call and diff before approving a write.", "priority": "must", "acceptanceCriterion": "Diff preview appears in the approval card." },
+    { "id": "g_gate", "title": "Approve and reject are clearly separated", "statement": "Approve and reject actions are separated and never share a keystroke.", "priority": "must", "acceptanceCriterion": "Bare Enter never approves a destructive write." }
+  ],
+  "repoFacts": [
+    { "id": "f_transcript", "kind": "page", "title": "Session transcript route", "statement": "Existing /sessions/:id route shows the transcript.", "acceptanceCriterion": "Transcript stays live during streaming." },
+    { "id": "f_gate", "kind": "component", "title": "Approval gate panel", "statement": "Approval panel shows scope, diff preview and separated actions.", "acceptanceCriterion": "Approval panel is reachable by keyboard." },
+    { "id": "f_policy", "kind": "content_fact", "title": "Destructive writes need explicit approval", "statement": "Policy says destructive writes require explicit approval.", "acceptanceCriterion": "Policy is cited in the approval panel." }
+  ],
+  "constraints": [
+    { "id": "c_keyboard", "title": "Keyboard-first composer", "statement": "Composer is usable without a pointer." }
+  ],
+  "nonGoals": ["No autonomous apply without approval", "No model marketplace"],
+  "unknowns": [
+    { "id": "difflayout", "question": "How should multi-file diffs be laid out?", "options": ["Per-file tabs", "Single unified stream"], "dimension": "layout", "impact": 0.8, "uncertainty": 0.7 },
+    { "id": "batch", "question": "Can reviewers approve a batch of files at once?", "options": ["Per-file approval only", "Batch approve with summary"], "dimension": "flow", "impact": 0.7, "uncertainty": 0.6 },
+    { "id": "notify", "question": "Which channel gets approval-needed notifications?", "options": ["In-app only", "Email digest"], "dimension": "channel", "impact": 0.5, "uncertainty": 0.6 },
+    { "id": "retention", "question": "How long are transcripts retained?", "options": ["30 days", "90 days"], "dimension": "data", "impact": 0.4, "uncertainty": 0.5 }
+  ],
+  "preferredSilhouettes": ["command-palette", "split-diagonal", "instrument-panel", "field-notes", "editorial-index"]
+}

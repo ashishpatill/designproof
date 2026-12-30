@@ -1,0 +1,28 @@
+{
+  "id": "ops-console",
+  "title": "Water Ops Console",
+  "grammar": "dashboard",
+  "brief": "Operations console for a regional water utility tracking leak repairs, crew dispatch and pump uptime across eight districts.",
+  "description": "Operations console tracking leak repairs, crew dispatch and pump uptime across eight districts.",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "userGoals": [
+    { "id": "g_repairs", "title": "Crews see open leak repairs", "statement": "Field crews see every open leak repair ordered by district.", "priority": "must", "acceptanceCriterion": "Open repairs list loads in under 2 seconds." },
+    { "id": "g_dispatch", "title": "Dispatchers assign crews by district", "statement": "Dispatchers assign available crews to a district.", "priority": "must", "acceptanceCriterion": "Dispatch action is reachable in two clicks." }
+  ],
+  "repoFacts": [
+    { "id": "f_queue", "kind": "page", "title": "Repair queue route", "statement": "Existing /repairs route lists open repairs.", "acceptanceCriterion": "Queue keeps its URL and filters." },
+    { "id": "f_uptime", "kind": "component", "title": "District uptime tile", "statement": "Uptime tile shows pump uptime for each district.", "acceptanceCriterion": "Tile shows loading, empty and error states." },
+    { "id": "f_sla", "kind": "content_fact", "title": "SLA target is 24 hours", "statement": "Repair SLA is 24 hours confirmed by operations.", "acceptanceCriterion": "SLA target cited from operations record." }
+  ],
+  "constraints": [
+    { "id": "c_viewport", "title": "Single screen at 1280px", "statement": "Primary workflow fits one 1280px screen without horizontal scroll." }
+  ],
+  "nonGoals": ["No billing module", "No mobile app in this phase"],
+  "unknowns": [
+    { "id": "export", "question": "Should dispatchers export the queue as CSV?", "options": ["CSV export", "No export on launch"], "dimension": "scope", "impact": 0.8, "uncertainty": 0.7 },
+    { "id": "offline", "question": "Do field crews need offline mode?", "options": ["Read-only offline cache", "Online only"], "dimension": "flow", "impact": 0.7, "uncertainty": 0.8 },
+    { "id": "alerts", "question": "What threshold raises a pump uptime alert?", "options": ["Below 90% for 15 minutes", "Below 80% for an hour"], "dimension": "content", "impact": 0.6, "uncertainty": 0.7 },
+    { "id": "history", "question": "How much repair history is shown?", "options": ["30 days", "90 days"], "dimension": "data", "impact": 0.4, "uncertainty": 0.5 }
+  ],
+  "preferredSilhouettes": ["instrument-panel", "ledger-columns", "field-notes", "editorial-index", "margin-rail"]
+}

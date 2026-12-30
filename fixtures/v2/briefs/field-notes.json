@@ -1,0 +1,29 @@
+{
+  "id": "field-notes",
+  "title": "Field Notes",
+  "grammar": "marketing",
+  "brief": "Field notes for carbon removal procurement teams comparing durable suppliers by price and delivery risk.",
+  "description": "Field notes site for carbon removal procurement teams comparing durable suppliers by price and delivery risk.",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "userGoals": [
+    { "id": "g_compare", "title": "Compare suppliers", "statement": "Procurement teams compare suppliers side by side.", "priority": "must", "acceptanceCriterion": "Comparison table is visible in the first viewport." },
+    { "id": "g_price", "title": "Price per tonne", "statement": "Every supplier shows a durable removal price per tonne.", "priority": "must", "acceptanceCriterion": "Price per tonne appears on every supplier row." }
+  ],
+  "repoFacts": [
+    { "id": "f_route", "kind": "page", "title": "Supplier directory route", "statement": "Existing /suppliers route lists suppliers.", "acceptanceCriterion": "Route keeps its URL." },
+    { "id": "f_table", "kind": "component", "title": "Comparison table", "statement": "Comparison table renders price, delivery risk and verification date.", "acceptanceCriterion": "Table is keyboard navigable." },
+    { "id": "f_quote", "kind": "content_fact", "title": "Buyer quote from Northwind", "statement": "Quote provided by Northwind's head of sustainability.", "acceptanceCriterion": "Quote is attributed with name and role." }
+  ],
+  "constraints": [
+    { "id": "c_lang", "title": "English only launch", "statement": "Launch is English only." }
+  ],
+  "nonGoals": ["No checkout flow in this release", "No supplier onboarding portal"],
+  "unknowns": [
+    { "id": "pricing", "question": "Is there a pricing section on launch?", "options": ["Yes, three tiers", "No pricing yet"], "dimension": "scope", "impact": 0.9, "uncertainty": 0.8 },
+    { "id": "metrics", "question": "Which proof metrics are approved?", "options": ["Only finance-audited figures", "No metrics section"], "dimension": "content", "impact": 0.8, "uncertainty": 0.6 },
+    { "id": "auth", "question": "Do visitors need an account?", "options": ["Passwordless email", "No accounts"], "dimension": "flow", "impact": 0.7, "uncertainty": 0.9 },
+    { "id": "imagery", "question": "Do we have official product photography?", "options": ["Yes, licensed set", "Type-led only"], "dimension": "assets", "impact": 0.6, "uncertainty": 0.7 },
+    { "id": "locale", "question": "Which launch locale leads?", "options": ["English (India)", "English (US)"], "dimension": "locale", "impact": 0.3, "uncertainty": 0.4 }
+  ],
+  "preferredSilhouettes": ["field-notes", "editorial-index", "ledger-columns", "specimen-gallery", "margin-rail", "instrument-panel"]
+}

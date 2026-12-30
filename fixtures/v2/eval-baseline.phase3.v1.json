@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "phase": "3",
+  "suiteId": "designproof-eval-phase3-v1",
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "passed": true,
+  "summary": {
+    "briefs": 3,
+    "briefsPassed": 3,
+    "minFinalistDistance": 0.639,
+    "minRequirementCoverage": 1,
+    "totalAclTurns": 9,
+    "totalControlTurns": 13,
+    "episodeCompleteness": 1,
+    "kitsVerified": 3,
+    "nativeShared": 3,
+    "pilotImproved": true,
+    "pilotNoGateRegressions": true
+  },
+  "pilot": {
+    "mode": "deterministic-simulated-fixture-pilot",
+    "rounds": 3,
+    "memoryOff": {
+      "accepted": 3,
+      "total": 9,
+      "acceptance": 0.333,
+      "gateRegressions": 0
+    },
+    "memoryOn": {
+      "accepted": 9,
+      "total": 9,
+      "acceptance": 1,
+      "gateRegressions": 0
+    },
+    "improved": true,
+    "noGateRegressions": true
+  },
+  "sampleKit": {
+    "ok": true,
+    "contractHash": "ff0be064bc68cd726d55bc44ba18574c988a4a60911606236b5f16d89983cf93",
+    "files": 16,
+    "issues": []
+  },
+  "briefs": [
+    {
+      "id": "agent-console",
+      "grammar": "agent-ui",
+      "passed": true,
+      "requirements": {
+        "totalNodes": 13,
+        "coreRequirements": 5,
+        "unknowns": 4,
+        "questionsAsked": 4,
+        "aclTurns": 3,
+        "controlTurns": 4,
+        "inventedFacts": []
+      },
+      "tournament": {
+        "candidateCount": 6,
+        "finalistIds": [
+          "th_01",
+          "th_03",
+          "th_02"
+        ],
+        "finalistCount": 3,
+        "minFinalistDistance": 0.782,
+        "distinctSilhouettes": 3
+      },
+      "rlm": {
+        "nodesPlanned": 7,
+        "built": 6,
+        "deferred": 1,
+        "stopCondition": "max_depth",
+        "depthUsed": 1
+      },
+      "traceability": {
+        "coverage": 1,
+        "verifiedCoverage": 1,
+        "gateStatus": "PASS"
+      },
+      "episode": {
+        "completeness": 1,
+        "complete": true
+      },
+      "kit": {
+        "files": 16,
+        "verifyOk": true,
+        "contractVerified": true,
+        "contractHash": "4ca17e6908ad311137024d0e1a2bebc949f4ebaac4f84716999e132691521bbe"
+      },
+      "native": {
+        "platform": "react-native",
+        "sharedContract": true,
+        "lanes": 4,
+        "executable": false
+      },
+      "gates": {
+        "noInventedFacts": true,
+        "finalists2to3": true,
+        "finalistsDistinct": true,
+        "finalistsPassPrechecks": true,
+        "allCandidatesLogged": true,
+        "requirementCoverage": true,
+        "turnsNotIncreased": true,
+        "episodeComplete": true,
+        "episodeOutboxOk": true,
+        "rlmBounded": true,
+        "kitCompiles": true,
+        "nativeSharedContract": true,
+        "tasteAdvisory": true,
+        "houseTellsClean": true,
+        "contentIntegrityClean": true
+      }
+    },
+    {
+      "id": "field-notes",
+      "grammar": "marketing",
+      "passed": true,
+      "requirements": {
+        "totalNodes": 14,
+        "coreRequirements": 5,
+        "unknowns": 5,
+        "questionsAsked": 5,
+        "aclTurns": 3,
+        "controlTurns": 5,
+        "inventedFacts": []
+      },
+      "tournament": {
+        "candidateCount": 6,
+        "finalistIds": [
+          "th_01",
+          "th_02",
+          "th_03"
+        ],
+        "finalistCount": 3,
+        "minFinalistDistance": 0.639,
+        "distinctSilhouettes": 3
+      },
+      "rlm": {
+        "nodesPlanned": 7,
+        "built": 6,
+        "deferred": 1,
+        "stopCondition": "max_depth",
+        "depthUsed": 1
+      },
+      "traceability": {
+        "coverage": 1,
+        "verifiedCoverage": 1,
+        "gateStatus": "PASS"
+      },
+      "episode": {
+        "completeness": 1,
+        "complete": true
+      },
+      "kit": {
+        "files": 16,
+        "verifyOk": true,
+        "contractVerified": true,
+        "contractHash": "ff0be064bc68cd726d55bc44ba18574c988a4a60911606236b5f16d89983cf93"
+      },
+      "native": {
+        "platform": "react-native",
+        "sharedContract": true,
+        "lanes": 4,
+        "executable": false
+      },
+      "gates": {
+        "noInventedFacts": true,
+        "finalists2to3": true,
+        "finalistsDistinct": true,
+        "finalistsPassPrechecks": true,
+        "allCandidatesLogged": true,
+        "requirementCoverage": true,
+        "turnsNotIncreased": true,
+        "episodeComplete": true,
+        "episodeOutboxOk": true,
+        "rlmBounded": true,
+        "kitCompiles": true,
+        "nativeSharedContract": true,
+        "tasteAdvisory": true,
+        "houseTellsClean": true,
+        "contentIntegrityClean": true
+      }
+    },
+    {
+      "id": "ops-console",
+      "grammar": "dashboard",
+      "passed": true,
+      "requirements": {
+        "totalNodes": 13,
+        "coreRequirements": 5,
+        "unknowns": 4,
+        "questionsAsked": 4,
+        "aclTurns": 3,
+        "controlTurns": 4,
+        "inventedFacts": []
+      },
+      "tournament": {
+        "candidateCount": 6,
+        "finalistIds": [
+          "th_01",
+          "th_03",
+          "th_05"
+        ],
+        "finalistCount": 3,
+        "minFinalistDistance": 0.718,
+        "distinctSilhouettes": 3
+      },
+      "rlm": {
+        "nodesPlanned": 7,
+        "built": 6,
+        "deferred": 1,
+        "stopCondition": "max_depth",
+        "depthUsed": 1
+      },
+      "traceability": {
+        "coverage": 1,
+        "verifiedCoverage": 1,
+        "gateStatus": "PASS"
+      },
+      "episode": {
+        "completeness": 1,
+        "complete": true
+      },
+      "kit": {
+        "files": 16,
+        "verifyOk": true,
+        "contractVerified": true,
+        "contractHash": "f293ac015eb9a5475f0eedc08c62247cd5fb75ec077224ee3545bdc39aed42f3"
+      },
+      "native": {
+        "platform": "react-native",
+        "sharedContract": true,
+        "lanes": 4,
+        "executable": false
+      },
+      "gates": {
+        "noInventedFacts": true,
+        "finalists2to3": true,
+        "finalistsDistinct": true,
+        "finalistsPassPrechecks": true,
+        "allCandidatesLogged": true,
+        "requirementCoverage": true,
+        "turnsNotIncreased": true,
+        "episodeComplete": true,
+        "episodeOutboxOk": true,
+        "rlmBounded": true,
+        "kitCompiles": true,
+        "nativeSharedContract": true,
+        "tasteAdvisory": true,
+        "houseTellsClean": true,
+        "contentIntegrityClean": true
+      }
+    }
+  ]
+}

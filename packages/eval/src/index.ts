@@ -48,3 +48,20 @@ export type {
   Phase2EvalReport,
   Phase2RuleAdmission,
 } from "./phase2";
+export {
+  PHASE3_SUITE_ID,
+  generateSampleProjectKit,
+  loadPhase3Briefs,
+  runPhase3Eval,
+  toPhase3Baseline,
+} from "./phase3";
+export type {
+  Phase3BriefFixture,
+  Phase3BriefReport,
+  Phase3EvalOptions,
+  Phase3EvalReport,
+  Phase3GateMap,
+  Phase3PilotReport,
+  Phase3Baseline,
+  PilotArmReport,
+} from "./phase3";
