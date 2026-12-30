@@ -5,6 +5,7 @@
  */
 import { createHash } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
+import { effectivePlan } from "@/lib/billing/entitlement-state";
 
 export type HostedPlan = "free" | "maker" | "studio";
 
@@ -34,6 +35,13 @@ export interface EntitlementRow {
   plan: HostedPlan;
   source: string;
   updatedAt: string;
+  /** Stored subscription status (defaults to "active" for legacy rows). */
+  status?: string;
+  cycle?: string | null;
+  periodEnd?: string | null;
+  subscriptionId?: string | null;
+  customerId?: string | null;
+  lastEventAt?: string | null;
 }
 
 interface EntitlementDbRow {
@@ -41,6 +49,12 @@ interface EntitlementDbRow {
   plan: string;
   source: string;
   updated_at: string;
+  status?: string | null;
+  billing_cycle?: string | null;
+  current_period_end?: string | null;
+  provider_subscription_id?: string | null;
+  provider_customer_id?: string | null;
+  last_event_at?: string | null;
 }
 
 let tablesReady: Promise<void> | null = null;
@@ -55,9 +69,27 @@ export function ensureEntitlementTables(executor: SqlExecutor): Promise<void> {
           plan TEXT NOT NULL DEFAULT 'free'
             CHECK (plan IN ('free', 'maker', 'studio')),
           source TEXT NOT NULL DEFAULT 'default',
+          status TEXT NOT NULL DEFAULT 'active',
+          billing_cycle TEXT,
+          current_period_end TIMESTAMPTZ,
+          provider_subscription_id TEXT,
+          provider_customer_id TEXT,
+          last_event_at TIMESTAMPTZ,
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )`,
       );
+      // Additive migrations for databases created before subscription state
+      // tracking. Every statement is idempotent (IF NOT EXISTS).
+      for (const ddl of [
+        "ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'active'",
+        "ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS billing_cycle TEXT",
+        "ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS current_period_end TIMESTAMPTZ",
+        "ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS provider_subscription_id TEXT",
+        "ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS provider_customer_id TEXT",
+        "ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS last_event_at TIMESTAMPTZ",
+      ]) {
+        await executor.query(ddl);
+      }
       await executor.query(
         `CREATE TABLE IF NOT EXISTS generation_usage (
           bucket TEXT NOT NULL,
@@ -71,6 +103,25 @@ export function ensureEntitlementTables(executor: SqlExecutor): Promise<void> {
           bucket TEXT PRIMARY KEY,
           count INTEGER NOT NULL DEFAULT 0,
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )`,
+      );
+      await executor.query(
+        `CREATE TABLE IF NOT EXISTS billing_events (
+          event_id TEXT PRIMARY KEY,
+          provider TEXT NOT NULL,
+          type TEXT NOT NULL DEFAULT '',
+          user_id TEXT,
+          outcome TEXT NOT NULL DEFAULT 'processed',
+          received_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )`,
+      );
+      await executor.query(
+        `CREATE TABLE IF NOT EXISTS billing_checkout_intents (
+          idempotency_key TEXT PRIMARY KEY,
+          user_id TEXT NOT NULL,
+          product_id TEXT NOT NULL,
+          url TEXT NOT NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )`,
       );
     })().catch((err) => {
@@ -93,15 +144,34 @@ export function getEntitlementExecutor(): SqlExecutor | null {
   };
 }
 
-/** Free defaults on first session — every authenticated user starts on Free. */
-export async function resolveUserPlan(
+function toEntitlementRow(row: EntitlementDbRow, userId: string): EntitlementRow {
+  return {
+    userId,
+    plan: isHostedPlan(row.plan) ? row.plan : "free",
+    source: row.source,
+    updatedAt: row.updated_at,
+    status: row.status ?? "active",
+    cycle: row.billing_cycle ?? null,
+    periodEnd: row.current_period_end ?? null,
+    subscriptionId: row.provider_subscription_id ?? null,
+    customerId: row.provider_customer_id ?? null,
+    lastEventAt: row.last_event_at ?? null,
+  };
+}
+
+const SELECT_ENTITLEMENT =
+  "SELECT user_id, plan, source, updated_at, status, billing_cycle, current_period_end, provider_subscription_id, provider_customer_id, last_event_at FROM user_entitlements WHERE user_id = $1 LIMIT 1";
+
+/**
+ * Raw stored entitlement row (defaults to Free, never applies status/grace).
+ * Used by the webhook state machine, which must see the stored plan.
+ */
+export async function readEntitlementRow(
   executor: SqlExecutor,
   userId: string,
 ): Promise<EntitlementRow> {
   await ensureEntitlementTables(executor);
-  const selectPlan =
-    "SELECT user_id, plan, source, updated_at FROM user_entitlements WHERE user_id = $1 LIMIT 1";
-  let [row] = await executor.query(selectPlan, [userId]) as EntitlementDbRow[];
+  let [row] = (await executor.query(SELECT_ENTITLEMENT, [userId])) as EntitlementDbRow[];
   if (!row) {
     await executor.query(
       `INSERT INTO user_entitlements (user_id, plan, source)
@@ -110,17 +180,102 @@ export async function resolveUserPlan(
       [userId],
     );
     // Read the winner if another request created or upgraded the entitlement.
-    [row] = await executor.query(selectPlan, [userId]) as EntitlementDbRow[];
+    [row] = (await executor.query(SELECT_ENTITLEMENT, [userId])) as EntitlementDbRow[];
   }
   if (!row) {
     // Table exists but the read raced (or older Neon role lacks the write) — Free default.
-    return { userId, plan: "free", source: "default", updatedAt: new Date().toISOString() };
+    return {
+      userId,
+      plan: "free",
+      source: "default",
+      updatedAt: new Date().toISOString(),
+      status: "active",
+    };
   }
-  const plan = isHostedPlan(row.plan) ? row.plan : "free";
-  return { userId, plan, source: row.source, updatedAt: row.updated_at };
+  return toEntitlementRow(row, userId);
 }
 
-/** Upsert an entitlement (Dodo webhook path). Returns the row written. */
+/**
+ * Resolve the plan a user may actually use right now. A paid row whose
+ * subscription is active keeps its plan; grace statuses keep it until the
+ * paid period ends; everything else resolves to Free (see entitlement-state).
+ */
+export async function resolveUserPlan(
+  executor: SqlExecutor,
+  userId: string,
+): Promise<EntitlementRow> {
+  const row = await readEntitlementRow(executor, userId);
+  const plan = effectivePlan(
+    {
+      plan: row.plan,
+      status: row.status,
+      periodEnd: row.periodEnd,
+    },
+    new Date(),
+  );
+  return { ...row, plan };
+}
+
+/**
+ * Persist a full entitlement state (provider-neutral webhook path).
+ * Returns the row written.
+ */
+export async function saveEntitlementState(
+  executor: SqlExecutor,
+  userId: string,
+  state: {
+    plan: HostedPlan;
+    status: string;
+    cycle?: string | null;
+    periodEnd?: string | null;
+    subscriptionId?: string | null;
+    customerId?: string | null;
+    lastEventAt?: string | null;
+  },
+  source: string = "dodo",
+): Promise<EntitlementRow> {
+  await ensureEntitlementTables(executor);
+  const rows = await executor.query(
+    `INSERT INTO user_entitlements
+       (user_id, plan, source, status, billing_cycle, current_period_end, provider_subscription_id, provider_customer_id, last_event_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     ON CONFLICT (user_id)
+     DO UPDATE SET plan = EXCLUDED.plan, source = EXCLUDED.source, status = EXCLUDED.status,
+       billing_cycle = EXCLUDED.billing_cycle, current_period_end = EXCLUDED.current_period_end,
+       provider_subscription_id = EXCLUDED.provider_subscription_id,
+       provider_customer_id = EXCLUDED.provider_customer_id,
+       last_event_at = EXCLUDED.last_event_at, updated_at = NOW()
+     RETURNING user_id, plan, source, updated_at, status, billing_cycle, current_period_end, provider_subscription_id, provider_customer_id, last_event_at`,
+    [
+      userId,
+      state.plan,
+      source,
+      state.status,
+      state.cycle ?? null,
+      state.periodEnd ?? null,
+      state.subscriptionId ?? null,
+      state.customerId ?? null,
+      state.lastEventAt ?? null,
+    ],
+  );
+  const row = rows[0] as EntitlementDbRow | undefined;
+  return row
+    ? toEntitlementRow(row, userId)
+    : {
+        userId,
+        plan: state.plan,
+        source,
+        updatedAt: new Date().toISOString(),
+        status: state.status,
+        cycle: state.cycle ?? null,
+        periodEnd: state.periodEnd ?? null,
+        subscriptionId: state.subscriptionId ?? null,
+        customerId: state.customerId ?? null,
+        lastEventAt: state.lastEventAt ?? null,
+      };
+}
+
+/** Upsert an entitlement (legacy/simple grant path). Returns the row written. */
 export async function setUserPlan(
   executor: SqlExecutor,
   userId: string,
@@ -132,7 +287,7 @@ export async function setUserPlan(
     `INSERT INTO user_entitlements (user_id, plan, source)
      VALUES ($1, $2, $3)
      ON CONFLICT (user_id)
-     DO UPDATE SET plan = EXCLUDED.plan, source = EXCLUDED.source, updated_at = NOW()
+     DO UPDATE SET plan = EXCLUDED.plan, source = EXCLUDED.source, status = 'active', updated_at = NOW()
      RETURNING user_id, plan, source, updated_at`,
     [userId, plan, source],
   );
@@ -142,7 +297,71 @@ export async function setUserPlan(
     plan,
     source: row?.source ?? source,
     updatedAt: row?.updated_at ?? new Date().toISOString(),
+    status: "active",
   };
+}
+
+/**
+ * Record a webhook delivery id. Returns true when this is the first time the
+ * event was seen (caller may apply it), false for a replay/duplicate.
+ */
+export async function recordBillingEvent(
+  executor: SqlExecutor,
+  event: { eventId: string; provider: string; type: string; userId?: string; outcome?: string },
+): Promise<boolean> {
+  await ensureEntitlementTables(executor);
+  const rows = await executor.query(
+    `INSERT INTO billing_events (event_id, provider, type, user_id, outcome)
+     VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (event_id) DO NOTHING
+     RETURNING event_id`,
+    [event.eventId, event.provider, event.type, event.userId ?? null, event.outcome ?? "processed"],
+  );
+  return rows.length > 0;
+}
+
+/** Remove a recorded event id (rollback path when applying the event failed). */
+export async function forgetBillingEvent(executor: SqlExecutor, eventId: string): Promise<void> {
+  await executor.query("DELETE FROM billing_events WHERE event_id = $1", [eventId]);
+}
+
+/** Look up a stored checkout URL for an idempotency key (within the TTL). */
+export async function findCheckoutIntent(
+  executor: SqlExecutor,
+  idempotencyKey: string,
+  userId: string,
+  productId: string,
+  maxAgeSeconds: number = 600,
+): Promise<string | null> {
+  await ensureEntitlementTables(executor);
+  const rows = await executor.query(
+    `SELECT url FROM billing_checkout_intents
+     WHERE idempotency_key = $1 AND user_id = $2 AND product_id = $3
+       AND created_at > NOW() - ($4 * interval '1 second')
+     LIMIT 1`,
+    [idempotencyKey, userId, productId, maxAgeSeconds],
+  );
+  const row = rows[0] as { url?: unknown } | undefined;
+  return typeof row?.url === "string" && row.url ? row.url : null;
+}
+
+/** Store a checkout URL keyed by idempotency key so retries reuse the session. */
+export async function saveCheckoutIntent(
+  executor: SqlExecutor,
+  idempotencyKey: string,
+  userId: string,
+  productId: string,
+  url: string,
+): Promise<void> {
+  await ensureEntitlementTables(executor);
+  await executor.query(
+    `INSERT INTO billing_checkout_intents (idempotency_key, user_id, product_id, url)
+     VALUES ($1, $2, $3, $4)
+     ON CONFLICT (idempotency_key)
+     DO UPDATE SET user_id = EXCLUDED.user_id, product_id = EXCLUDED.product_id,
+       url = EXCLUDED.url, created_at = NOW()`,
+    [idempotencyKey, userId, productId, url],
+  );
 }
 
 /** UTC-anchored window start for a usage cap period (whole days by default). */

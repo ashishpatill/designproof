@@ -150,6 +150,8 @@ export interface HostedAccessContext {
   caps: PlanCaps;
   keys: HostedKeys;
   entitlementSource: string;
+  /** Stored subscription status of the entitlement row (active, past_due, …). */
+  entitlementStatus?: string;
   /**
    * Release the in-flight slot this request holds. Idempotent; routes MUST
    * call it in a finally block covering the whole generation path, including
@@ -166,7 +168,7 @@ export interface HostedDeps {
 
 function response401(reason: string): NextResponse {
   return NextResponse.json(
-    { ok: false, error: "auth_required: sign in to use hosted generation", reason },
+    { ok: false, code: "auth_required", error: "auth_required: sign in to use hosted generation", reason },
     { status: 401 },
   );
 }
@@ -201,26 +203,33 @@ export async function requireHostedGenerationAccess(
     return {
       ok: false,
       error: NextResponse.json(
-        { ok: false, error: "entitlements_unavailable: set DATABASE_URL (Neon) for hosted generation" },
-        { status: 401 },
+        {
+          ok: false,
+          code: "entitlements_unavailable",
+          error: "entitlements_unavailable: set DATABASE_URL (Neon) for hosted generation",
+        },
+        { status: 503 },
       ),
     };
   }
 
   let plan: HostedPlan = "free";
   let source = "default";
+  let entitlementStatus = "active";
   try {
     const row = await resolveUserPlan(executor, session.userId);
     plan = isHostedPlan(row.plan) ? row.plan : "free";
     source = row.source;
+    entitlementStatus = row.status ?? "active";
   } catch {
     // Entitlement lookup failed — degrade to Free caps rather than allowing paid tiers unverified.
     plan = "free";
     source = "default";
   }
 
+  const now = deps.now ?? new Date();
   const caps = planCaps(plan);
-  const windowStart = usageWindowStart(deps.now ?? new Date()).toISOString();
+  const windowStart = usageWindowStart(now).toISOString();
   const userBucket = `user:${session.userId}:daily`;
   const ipBucket = `ip:${hashIp(clientIp(request))}:daily`;
   const counts = { user: 0, ip: 0, cap: caps.userDailyCap,
@@ -234,11 +243,19 @@ export async function requireHostedGenerationAccess(
   }
   const decision = decideRateLimit(counts.user, counts.ip, caps.userDailyCap, caps.ipDailyCap);
   if (!decision.allowed) {
+    const userLimited = counts.user >= caps.userDailyCap;
+    const code = userLimited
+      ? plan === "free"
+        ? "free_cap_reached"
+        : "quota_exceeded"
+      : "ip_rate_limited";
+    const resetAt = new Date(now.getTime() + decision.retryAfterSeconds * 1000).toISOString();
     return {
       ok: false,
       error: NextResponse.json(
         {
           ok: false,
+          code,
           error: `rate_limited: ${plan} allows ${caps.userDailyCap}/user/day and ${caps.ipDailyCap}/IP/day`,
           plan,
           userCount: counts.user,
@@ -246,8 +263,17 @@ export async function requireHostedGenerationAccess(
           cap: caps.userDailyCap,
           userCap: caps.userDailyCap,
           ipCap: caps.ipDailyCap,
+          remaining: userLimited ? 0 : undefined,
+          resetAt,
+          retryAfter: decision.retryAfterSeconds,
         },
-        { status: 429, headers: { "Retry-After": String(decision.retryAfterSeconds) } },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(decision.retryAfterSeconds),
+            "Cache-Control": "no-store",
+          },
+        },
       ),
     };
   }
@@ -271,11 +297,13 @@ export async function requireHostedGenerationAccess(
       error: NextResponse.json(
         {
           ok: false,
+          code: "concurrency_limited",
           error: `concurrency_limited: ${plan} allows ${caps.concurrency} in-flight generation${caps.concurrency === 1 ? "" : "s"} — wait for your current one to finish`,
           plan,
           maxInflight: caps.concurrency,
+          retryAfter: 5,
         },
-        { status: 429, headers: { "Retry-After": "5" } },
+        { status: 429, headers: { "Retry-After": "5", "Cache-Control": "no-store" } },
       ),
     };
   }
@@ -306,6 +334,7 @@ export async function requireHostedGenerationAccess(
       caps,
       keys: resolveHostedKeys(request, plan),
       entitlementSource: source,
+      entitlementStatus,
       releaseInflight: releaseInflightOnce,
     },
   };

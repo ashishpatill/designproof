@@ -6,6 +6,7 @@
  */
 import { timingSafeEqual, createHmac } from "node:crypto";
 import type { HostedPlan } from "@/lib/entitlements";
+import type { BillingEvent, SubscriptionStatus } from "@/lib/billing/entitlement-state";
 
 export const DODO_PRODUCT_IDS = {
   makerMonthly: "pdt_0NqZOdQEPoUYY52egd9hw", // $7
@@ -32,6 +33,32 @@ export function tipProductId(env: Record<string, string | undefined> = process.e
   return live ? DODO_PRODUCT_TIP_LIVE : DODO_PRODUCT_TIP_TEST;
 }
 export const DODO_PRODUCT_TIP = tipProductId();
+
+/**
+ * Dodo API key for the active mode. The mode-specific key wins; DODO_API_KEY
+ * is a local/hermetic fallback. Never logged or returned to clients.
+ */
+export function dodoApiKey(env: Record<string, string | undefined> = process.env): string | undefined {
+  const modeKey =
+    billingMode(env) === "live"
+      ? env.DODO_DESIGNPROOF_LIVE_API_KEY
+      : env.DODO_DESIGNPROOF_TEST_API_KEY;
+  return modeKey?.trim() || env.DODO_API_KEY?.trim() || undefined;
+}
+
+/**
+ * Dodo webhook signing secret for the active mode. The mode-specific secret
+ * wins; DODO_WEBHOOK_SECRET is a local/hermetic fallback. Never logged.
+ */
+export function dodoWebhookSecret(
+  env: Record<string, string | undefined> = process.env,
+): string | undefined {
+  const modeSecret =
+    billingMode(env) === "live"
+      ? env.DODO_DESIGNPROOF_LIVE_WEBHOOK_SECRET
+      : env.DODO_DESIGNPROOF_TEST_WEBHOOK_SECRET;
+  return modeSecret?.trim() || env.DODO_WEBHOOK_SECRET?.trim() || undefined;
+}
 
 export type BillingCycle = "monthly" | "yearly";
 
@@ -113,6 +140,132 @@ export function entitlementFromWebhookEvent(
     return { userId, plan: "free", action: "downgrade" };
   }
   return undefined;
+}
+
+/** Product IDs valid for checkout in the current mode (plus the mode's tip). */
+export function checkoutProductIds(
+  env: Record<string, string | undefined> = process.env,
+): Set<string> {
+  const ids = new Set(productMap(env).map((entry) => entry.productId));
+  ids.add(tipProductId(env));
+  ids.add(billingMode(env) === "live" ? DODO_PRODUCT_TIP_LIVE : DODO_PRODUCT_TIP_TEST);
+  return ids;
+}
+
+const PAYMENT_ISSUE_EVENTS: Record<string, SubscriptionStatus> = {
+  "subscription.paused": "paused",
+  "subscription.on_hold": "on_hold",
+  "subscription.halted": "on_hold",
+  "subscription.past_due": "past_due",
+};
+
+function parseDateToIso(value: unknown): string | null {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    const ms = value < 1e12 ? value * 1000 : value;
+    return new Date(ms).toISOString();
+  }
+  if (typeof value === "string" && value.trim()) {
+    const ms = Date.parse(value);
+    if (Number.isFinite(ms)) return new Date(ms).toISOString();
+  }
+  return null;
+}
+
+export interface DodoEventPayload {
+  id?: unknown;
+  type?: unknown;
+  timestamp?: unknown;
+  data?: {
+    object?: Record<string, unknown> | null;
+    [key: string]: unknown;
+  } | null;
+}
+
+/**
+ * Parse a verified Dodo webhook payload into the provider-neutral BillingEvent
+ * used by the entitlement state machine. Unknown events map to kind:"ignored".
+ * Never throws on malformed payloads — absent fields simply stay undefined so
+ * the webhook handler can answer with an honest 200/422 instead of a 500.
+ */
+export function parseDodoEvent(
+  payload: unknown,
+  opts: { occurredAt?: number; env?: Record<string, string | undefined> } = {},
+): BillingEvent {
+  const env = opts.env ?? process.env;
+  const event = (payload && typeof payload === "object" ? payload : {}) as DodoEventPayload;
+  const rawType = typeof event.type === "string" ? event.type : "";
+  const data = event.data && typeof event.data === "object" ? event.data : null;
+  const nested =
+    data?.object && typeof data.object === "object" ? (data.object as Record<string, unknown>) : null;
+  const obj = (nested ?? data ?? {}) as Record<string, unknown>;
+  const metadata =
+    obj.metadata && typeof obj.metadata === "object" && !Array.isArray(obj.metadata)
+      ? (obj.metadata as Record<string, unknown>)
+      : {};
+  const userId = typeof metadata.user_id === "string" && metadata.user_id ? metadata.user_id : undefined;
+  const productId = typeof obj.product_id === "string" ? obj.product_id : "";
+  const entry = productId ? productMap(env).find((e) => e.productId === productId) : undefined;
+  const customerRaw = obj.customer;
+  const customer =
+    customerRaw && typeof customerRaw === "object" && !Array.isArray(customerRaw)
+      ? (customerRaw as Record<string, unknown>)
+      : {};
+  const customerId =
+    (typeof obj.customer_id === "string" && obj.customer_id) ||
+    (typeof customer.customer_id === "string" && customer.customer_id) ||
+    (typeof customer.id === "string" && customer.id) ||
+    undefined;
+  const subscriptionId =
+    (typeof obj.subscription_id === "string" && obj.subscription_id) ||
+    (rawType.startsWith("subscription.") && typeof obj.id === "string" && obj.id) ||
+    undefined;
+  const periodEnd =
+    parseDateToIso(obj.next_billing_date) ??
+    parseDateToIso(obj.current_period_end) ??
+    parseDateToIso(obj.period_end) ??
+    parseDateToIso(obj.expires_at);
+  const payloadTime =
+    typeof event.timestamp === "string" || typeof event.timestamp === "number"
+      ? parseDateToIso(event.timestamp)
+      : null;
+  // Prefer the event's own creation time for ordering; the delivery header is
+  // only a fallback when the payload carries no timestamp.
+  const occurredAt = (payloadTime ? Date.parse(payloadTime) : undefined) ?? opts.occurredAt;
+
+  const base = {
+    provider: "dodo",
+    eventId: typeof event.id === "string" ? event.id : "",
+    rawType,
+    userId,
+    cycle: entry?.cycle ?? null,
+    subscriptionId,
+    customerId,
+    periodEnd: periodEnd ?? null,
+    occurredAt,
+  } satisfies Partial<BillingEvent>;
+
+  if (ACTIVE_EVENTS.has(rawType)) {
+    if (!entry || entry.plan === "free") return { ...base, kind: "ignored" };
+    return { ...base, kind: "grant", plan: entry.plan, status: "active" };
+  }
+  if (rawType === "subscription.updated" || rawType === "subscription.plan_changed") {
+    if (!entry || entry.plan === "free") return { ...base, kind: "ignored" };
+    return { ...base, kind: "grant", plan: entry.plan, status: "active" };
+  }
+  const issueStatus = PAYMENT_ISSUE_EVENTS[rawType];
+  if (issueStatus) {
+    return { ...base, kind: "payment_issue", status: issueStatus };
+  }
+  if (rawType === "subscription.cancelled") {
+    return { ...base, kind: "cancel", status: "cancelled" };
+  }
+  if (rawType === "subscription.expired") {
+    return { ...base, kind: "revoke", status: "expired" };
+  }
+  if (rawType === "subscription.failed") {
+    return { ...base, kind: "revoke", status: "failed" };
+  }
+  return { ...base, kind: "ignored" };
 }
 
 export interface DodoProductMapEntry {
