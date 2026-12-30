@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "lockVersion": 1,
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "contractHash": "ff0be064bc68cd726d55bc44ba18574c988a4a60911606236b5f16d89983cf93",
+  "grammars": [
+    "marketing",
+    "mobile-native"
+  ],
+  "sources": {
+    "designMd": {
+      "digest": "1ded579f46d4dfde20266781680323d6d6f1de545646ba394cd9f406e5a15f5c",
+      "name": "Field Notes",
+      "path": "DESIGN.md"
+    },
+    "tokens": {
+      "digest": "eeac7d214270d9e859565ca1fcfe3b001e8e42611506a51b603452c1c48d4bd2",
+      "path": "design-tokens.json"
+    }
+  },
+  "bundles": {
+    "marketing": {
+      "file": ".designproof/contract/bundle.marketing.json",
+      "sha256": "724f7c3d485f33a6644033230ab9293ce5faa987f93453b03a7ec5273e9be811"
+    },
+    "mobile-native": {
+      "file": ".designproof/contract/bundle.mobile-native.json",
+      "sha256": "6a187b42dd3f62c6c30a29920f1071148729f9e528b01707066b4e743679f995"
+    }
+  }
+}

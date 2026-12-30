@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "sg_field-notes",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "nodes": [
+    {
+      "id": "skill:field-notes-design",
+      "name": "field-notes-design",
+      "kind": "skill",
+      "path": ".designproof/skills/field-notes-design/SKILL.md",
+      "sha256": "c6f21e64496b5d7f7c3275ddc89bd9110679404516d93d5aa74a92e5b0b70661"
+    },
+    {
+      "id": "grammar:marketing",
+      "name": "marketing grammar bundle",
+      "kind": "craft",
+      "path": ".designproof/contract/bundle.marketing.json",
+      "sha256": "724f7c3d485f33a6644033230ab9293ce5faa987f93453b03a7ec5273e9be811"
+    },
+    {
+      "id": "gate:contract",
+      "name": "contract lock",
+      "kind": "gate",
+      "path": "designproof.contract.lock.json",
+      "sha256": "5946f29cb2ef0181d355c900b29d01e36d35002af028324e4e46e2b3abb9c685"
+    },
+    {
+      "id": "gate:requirements",
+      "name": "requirements graph",
+      "kind": "gate",
+      "path": "requirements.graph.json",
+      "sha256": "1f232a371d984e34c68450a2b06eb7f9cf38d2ba8272b4dae4bf1a4435ba208e"
+    }
+  ],
+  "edges": [
+    {
+      "from": "skill:field-notes-design",
+      "to": "grammar:marketing",
+      "kind": "requires"
+    },
+    {
+      "from": "skill:field-notes-design",
+      "to": "gate:requirements",
+      "kind": "routes_to"
+    },
+    {
+      "from": "grammar:marketing",
+      "to": "gate:contract",
+      "kind": "gated_by"
+    }
+  ]
+}

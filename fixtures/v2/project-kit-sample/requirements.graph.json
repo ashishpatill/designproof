@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "id": "rg_field-notes_kit",
+  "createdAt": "2026-12-27T00:00:00.000Z",
+  "brief": "Field notes for carbon removal procurement teams comparing durable suppliers by price and delivery risk.",
+  "nodes": [
+    {
+      "id": "goal_brief",
+      "kind": "goal",
+      "title": "Brief",
+      "statement": "Field notes for carbon removal procurement teams comparing durable suppliers by price and delivery risk.",
+      "status": "decided",
+      "priority": "must",
+      "source": "user",
+      "acceptanceCriterion": "Every section answers the brief's subject without invented product facts."
+    },
+    {
+      "id": "g_compare",
+      "kind": "goal",
+      "title": "Compare suppliers",
+      "statement": "Procurement teams compare suppliers side by side.",
+      "status": "answered",
+      "priority": "must",
+      "source": "user",
+      "acceptanceCriterion": "Comparison table is visible in the first viewport."
+    },
+    {
+      "id": "g_price",
+      "kind": "goal",
+      "title": "Price per tonne",
+      "statement": "Every supplier shows a durable removal price per tonne.",
+      "status": "answered",
+      "priority": "must",
+      "source": "user",
+      "acceptanceCriterion": "Price per tonne appears on every supplier row."
+    },
+    {
+      "id": "f_route",
+      "kind": "page",
+      "title": "Supplier directory route",
+      "statement": "Existing /suppliers route lists suppliers.",
+      "status": "decided",
+      "priority": "should",
+      "source": "repo_fact",
+      "acceptanceCriterion": "Route keeps its URL."
+    },
+    {
+      "id": "f_table",
+      "kind": "component",
+      "title": "Comparison table",
+      "statement": "Comparison table renders price, delivery risk and verification date.",
+      "status": "decided",
+      "priority": "should",
+      "source": "repo_fact",
+      "acceptanceCriterion": "Table is keyboard navigable."
+    },
+    {
+      "id": "f_quote",
+      "kind": "content_fact",
+      "title": "Buyer quote from Northwind",
+      "statement": "Quote provided by Northwind's head of sustainability.",
+      "status": "decided",
+      "priority": "should",
+      "source": "repo_fact",
+      "acceptanceCriterion": "Quote is attributed with name and role."
+    },
+    {
+      "id": "c_lang",
+      "kind": "constraint",
+      "title": "English only launch",
+      "statement": "Launch is English only.",
+      "status": "decided",
+      "priority": "must",
+      "source": "user"
+    },
+    {
+      "id": "nongoal_1",
+      "kind": "constraint",
+      "title": "Non-goal: No checkout flow in this release",
+      "statement": "Out of scope: No checkout flow in this release",
+      "status": "decided",
+      "priority": "could",
+      "source": "user"
+    },
+    {
+      "id": "nongoal_2",
+      "kind": "constraint",
+      "title": "Non-goal: No supplier onboarding portal",
+      "statement": "Out of scope: No supplier onboarding portal",
+      "status": "decided",
+      "priority": "could",
+      "source": "user"
+    },
+    {
+      "id": "unknown_pricing",
+      "kind": "unknown",
+      "title": "Is there a pricing section on launch?",
+      "statement": "Is there a pricing section on launch?",
+      "status": "answered",
+      "priority": "should",
+      "source": "assumption",
+      "ambiguity": 0.72
+    },
+    {
+      "id": "unknown_auth",
+      "kind": "unknown",
+      "title": "Do visitors need an account?",
+      "statement": "Do visitors need an account?",
+      "status": "decided",
+      "priority": "should",
+      "source": "assumption",
+      "ambiguity": 0.63
+    },
+    {
+      "id": "unknown_metrics",
+      "kind": "unknown",
+      "title": "Which proof metrics are approved?",
+      "statement": "Which proof metrics are approved?",
+      "status": "answered",
+      "priority": "should",
+      "source": "assumption",
+      "ambiguity": 0.48
+    },
+    {
+      "id": "unknown_imagery",
+      "kind": "unknown",
+      "title": "Do we have official product photography?",
+      "statement": "Do we have official product photography?",
+      "status": "decided",
+      "priority": "should",
+      "source": "assumption",
+      "ambiguity": 0.42
+    },
+    {
+      "id": "unknown_locale",
+      "kind": "unknown",
+      "title": "Which launch locale leads?",
+      "statement": "Which launch locale leads?",
+      "status": "answered",
+      "priority": "should",
+      "source": "assumption",
+      "ambiguity": 0.12
+    }
+  ],
+  "edges": [
+    {
+      "from": "goal_brief",
+      "to": "g_compare",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "g_price",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "f_route",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "f_table",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "f_quote",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "c_lang",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "nongoal_1",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "nongoal_2",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_pricing",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_auth",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_metrics",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_imagery",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_locale",
+      "kind": "contains"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_pricing",
+      "kind": "depends_on"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_auth",
+      "kind": "depends_on"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_metrics",
+      "kind": "depends_on"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_imagery",
+      "kind": "depends_on"
+    },
+    {
+      "from": "goal_brief",
+      "to": "unknown_locale",
+      "kind": "depends_on"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_pricing",
+      "question": "Is there a pricing section on launch?",
+      "options": [
+        "Yes, three tiers",
+        "No pricing yet",
+        "Decide for me"
+      ],
+      "status": "answered",
+      "answer": "Yes, three tiers",
+      "rank": 1,
+      "ambiguity": 0.72,
+      "dimension": "scope"
+    },
+    {
+      "id": "q_auth",
+      "question": "Do visitors need an account?",
+      "options": [
+        "Passwordless email",
+        "No accounts",
+        "Decide for me"
+      ],
+      "status": "skipped",
+      "answer": "Decide for me",
+      "rank": 2,
+      "ambiguity": 0.63,
+      "dimension": "flow"
+    },
+    {
+      "id": "q_metrics",
+      "question": "Which proof metrics are approved?",
+      "options": [
+        "Only finance-audited figures",
+        "No metrics section",
+        "Decide for me"
+      ],
+      "status": "answered",
+      "answer": "Only finance-audited figures",
+      "rank": 3,
+      "ambiguity": 0.48,
+      "dimension": "content"
+    },
+    {
+      "id": "q_imagery",
+      "question": "Do we have official product photography?",
+      "options": [
+        "Yes, licensed set",
+        "Type-led only",
+        "Decide for me"
+      ],
+      "status": "skipped",
+      "answer": "Decide for me",
+      "rank": 1,
+      "ambiguity": 0.42,
+      "dimension": "assets"
+    },
+    {
+      "id": "q_locale",
+      "question": "Which launch locale leads?",
+      "options": [
+        "English (India)",
+        "English (US)",
+        "Decide for me"
+      ],
+      "status": "answered",
+      "answer": "English (India)",
+      "rank": 2,
+      "ambiguity": 0.12,
+      "dimension": "locale"
+    }
+  ],
+  "questionBudget": {
+    "maxPerTurn": 3
+  }
+}

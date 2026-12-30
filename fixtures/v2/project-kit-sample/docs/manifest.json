@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27",
+  "docs": [
+    {
+      "path": "AGENTS.md",
+      "title": "AGENTS.md — Field Notes",
+      "purpose": "Short agent operating guide and routes.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "agent workflow and routes"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "CLAUDE.md",
+      "title": "CLAUDE.md — Field Notes",
+      "purpose": "Thin Claude adapter pointing at canonical project docs.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "claude adapter and reading order"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "INSTRUCTIONS.md",
+      "title": "Field Notes — Instructions",
+      "purpose": "Working instructions, token discipline and verification.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "working instructions and verification"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "DESIGN.md",
+      "title": "Field Notes — Design contract",
+      "purpose": "Design contract source of truth (grammar, token references, components, exceptions).",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "design contract"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "RULES.md",
+      "title": "Field Notes — Rules",
+      "purpose": "Enforceable rules, non-negotiables and exception policy.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "rules and exception policy"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "llms.txt",
+      "title": "Field Notes — llms.txt",
+      "purpose": "Concise llmstxt-style entry index for agents.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "agent entry index"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "docs/README.md",
+      "title": "Field Notes — Documentation",
+      "purpose": "Documentation entry point and reading order.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "documentation entry point and reading order"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "docs/manifest.json",
+      "title": "Field Notes — Documentation manifest",
+      "purpose": "Machine-readable inventory of canonical generated project docs.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "documentation inventory"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "designproof.contract.json",
+      "title": "Field Notes — Compiled contract",
+      "purpose": "Compiled design contract with resolved contract values.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "compiled design contract"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "designproof.contract.lock.json",
+      "title": "Field Notes — Contract lock",
+      "purpose": "Hash lock pinning contract sources and grammar bundles.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "contract lock"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "designproof.skillgraph.json",
+      "title": "Field Notes — Skill graph",
+      "purpose": "Skill routing nodes, grammar routing and gate edges.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "skill graph"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "requirements.graph.json",
+      "title": "Field Notes — Requirements graph",
+      "purpose": "Sourced requirements, decisions, assumptions and open questions.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "requirements and decisions"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "design-tokens.json",
+      "title": "Field Notes — Design tokens",
+      "purpose": "Token source of truth; literal values live only here and in compiled bundles.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "literal token values"
+      ],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "docs/design/books/00-index.md",
+      "title": "Design books — Field Notes",
+      "purpose": "Index of generated explanatory design books.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "docs/design/books/01-foundations.md",
+      "title": "Foundations",
+      "purpose": "Generated explanatory design book; the contract remains authoritative.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "docs/design/books/02-grammar-and-components.md",
+      "title": "Grammar and components",
+      "purpose": "Generated explanatory design book; the contract remains authoritative.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": "docs/design/books/03-governance.md",
+      "title": "Governance",
+      "purpose": "Generated explanatory design book; the contract remains authoritative.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-27"
+    },
+    {
+      "path": ".designproof/skills/field-notes-design/SKILL.md",
+      "title": "field-notes-design skill",
+      "purpose": "Use when designing or changing UI in Field Notes.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-27"
+    }
+  ],
+  "excluded": []
+}

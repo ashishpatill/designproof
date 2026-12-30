@@ -1,0 +1,31 @@
+# Field Notes
+
+> Field notes site for carbon removal procurement teams comparing durable suppliers by price and delivery risk. Generated Project Design Kit for the `marketing` grammar; this belongs to the target project, not DesignProof.
+
+## Read first
+- [AGENTS.md](AGENTS.md): agent routes, skills and exception policy.
+- [CLAUDE.md](CLAUDE.md): thin Claude adapter pointing at the canonical docs.
+- [INSTRUCTIONS.md](INSTRUCTIONS.md): working instructions, token discipline and verification.
+- [DESIGN.md](DESIGN.md): design contract source of truth.
+- [RULES.md](RULES.md): enforceable rules, non-negotiables and exceptions.
+
+## Documentation
+- [docs/README.md](docs/README.md): documentation entry point and reading order.
+- [docs/manifest.json](docs/manifest.json): machine-readable inventory of canonical project files.
+- [docs/design/books/00-index.md](docs/design/books/00-index.md): generated design books index.
+
+## Contract and machine artifacts
+- [designproof.contract.json](designproof.contract.json): compiled design contract.
+- [designproof.contract.lock.json](designproof.contract.lock.json): contract hash lock.
+- [designproof.skillgraph.json](designproof.skillgraph.json): skill graph and gates.
+- [requirements.graph.json](requirements.graph.json): sourced requirements and open questions.
+- [design-tokens.json](design-tokens.json): token source (literal values live here and in compiled bundles).
+
+## Commands
+No project build or test commands are generated with the kit; use the target repository's own commands and verify the kit with `verifyKit` from `@tell/kit`.
+
+## Guardrails
+- Reference tokens as `var(--token)`; never duplicate literal token values in docs or code.
+- Exceptions require a rule, scope, rationale and expiry date.
+- State labels in generated docs are honest: code and contract files are authoritative, books are explanatory.
+- This kit belongs to the target project; never overwrite DesignProof's own root docs.

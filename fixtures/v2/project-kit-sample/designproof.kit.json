@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Field Notes",
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "files": [
+    {
+      "path": ".designproof/contract/bundle.marketing.json",
+      "kind": "other",
+      "sha256": "724f7c3d485f33a6644033230ab9293ce5faa987f93453b03a7ec5273e9be811",
+      "bytes": 3102
+    },
+    {
+      "path": ".designproof/contract/bundle.mobile-native.json",
+      "kind": "other",
+      "sha256": "6a187b42dd3f62c6c30a29920f1071148729f9e528b01707066b4e743679f995",
+      "bytes": 3096
+    },
+    {
+      "path": ".designproof/skills/field-notes-design/SKILL.md",
+      "kind": "skill",
+      "sha256": "c6f21e64496b5d7f7c3275ddc89bd9110679404516d93d5aa74a92e5b0b70661",
+      "bytes": 799
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "agents",
+      "sha256": "f26d79000fa870eff81ea02a23acdc37c168291c76ac23031bf73e92f1ced329",
+      "bytes": 799
+    },
+    {
+      "path": "CLAUDE.md",
+      "kind": "claude",
+      "sha256": "b3e8d9a5589cb402417a8f6b36af22390dc5cc8fea41d770915357c9f45709bb",
+      "bytes": 835
+    },
+    {
+      "path": "DESIGN.md",
+      "kind": "design",
+      "sha256": "1ded579f46d4dfde20266781680323d6d6f1de545646ba394cd9f406e5a15f5c",
+      "bytes": 1610
+    },
+    {
+      "path": "INSTRUCTIONS.md",
+      "kind": "instructions",
+      "sha256": "7ef5a31dfc0488e1e3c73225a0397c19b6cb2e64f348910d0fd96311f2e781df",
+      "bytes": 1210
+    },
+    {
+      "path": "RULES.md",
+      "kind": "rules",
+      "sha256": "153ca12f753237c61bd87a5d03693b79c870e65f10d9117f74623ca26fc6c455",
+      "bytes": 773
+    },
+    {
+      "path": "design-tokens.json",
+      "kind": "other",
+      "sha256": "ecc2d48ce7b12df424f22d60d097afcb5d23cbae4dcb02b7cea3cd2973ff7b93",
+      "bytes": 2036
+    },
+    {
+      "path": "designproof.contract.json",
+      "kind": "other",
+      "sha256": "f6d77d6c89277bb014ef570bb8405731e7365a693c9b8f4c8111ebb712e4a0d9",
+      "bytes": 1748
+    },
+    {
+      "path": "designproof.contract.lock.json",
+      "kind": "other",
+      "sha256": "5946f29cb2ef0181d355c900b29d01e36d35002af028324e4e46e2b3abb9c685",
+      "bytes": 926
+    },
+    {
+      "path": "designproof.skillgraph.json",
+      "kind": "skillgraph",
+      "sha256": "6ddeb2faf88cc665a14015d5e0652a82cb18c66d52e37001de5d4d493f3f2c2a",
+      "bytes": 1450
+    },
+    {
+      "path": "docs/README.md",
+      "kind": "docs-index",
+      "sha256": "721dd7d0b39502a40b9635d03d5a75a17591738f606859cc50167f118da7cbff",
+      "bytes": 2013
+    },
+    {
+      "path": "docs/design/books/00-index.md",
+      "kind": "book",
+      "sha256": "b5fc98465502e07790d0aec0740711bee831351bbdfe1c7b08f7613cea158090",
+      "bytes": 163
+    },
+    {
+      "path": "docs/design/books/01-foundations.md",
+      "kind": "book",
+      "sha256": "bc330385b19153e33cbd28ba8991b283b6f8d860f98f27424784255b42edcc6c",
+      "bytes": 705
+    },
+    {
+      "path": "docs/design/books/02-grammar-and-components.md",
+      "kind": "book",
+      "sha256": "9f34605f0fcb4dee6d138ef57cef26ef66b93f1d2b67f2ade19948d97292562b",
+      "bytes": 444
+    },
+    {
+      "path": "docs/design/books/03-governance.md",
+      "kind": "book",
+      "sha256": "ca94d030a130537a3528c41599348dd53cbbec7c7244c157990f5ea8e002cd1f",
+      "bytes": 381
+    },
+    {
+      "path": "docs/manifest.json",
+      "kind": "docs-manifest",
+      "sha256": "f858d23040886f6b355d4617bcdc7927c70196f021509aa59e6c7b3857860693",
+      "bytes": 6666
+    },
+    {
+      "path": "llms.txt",
+      "kind": "llms",
+      "sha256": "a52eb8d3da3a340b5ba86a1ad3c5a63475968117c43842078a19eef7fbfcdb00",
+      "bytes": 1957
+    },
+    {
+      "path": "requirements.graph.json",
+      "kind": "other",
+      "sha256": "1f232a371d984e34c68450a2b06eb7f9cf38d2ba8272b4dae4bf1a4435ba208e",
+      "bytes": 7896
+    }
+  ],
+  "skillGraphId": "sg_field-notes",
+  "contractHash": "ff0be064bc68cd726d55bc44ba18574c988a4a60911606236b5f16d89983cf93",
+  "grammarIds": [
+    "marketing",
+    "mobile-native"
+  ]
+}
