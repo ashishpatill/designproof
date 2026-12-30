@@ -140,12 +140,51 @@ describe("auth error mapping", () => {
     expect(friendlyAuthError({ status: 401 }, { flow: "verify" })).toContain("session has expired");
   });
 
-  it("classifies verification and user-not-found codes", () => {
+  it("classifies verification and user-not-found codes across both vocabularies", () => {
     expect(isEmailNotVerifiedError({ code: "EMAIL_NOT_VERIFIED" })).toBe(true);
     expect(isEmailNotVerifiedError({ code: "email_not_verified" })).toBe(true);
+    // Neon Auth client adapter normalizes EMAIL_NOT_VERIFIED -> email_not_confirmed
+    expect(isEmailNotVerifiedError({ code: "email_not_confirmed" })).toBe(true);
+    expect(isEmailNotVerifiedError({ error: { code: "email_not_confirmed" } })).toBe(true);
     expect(isEmailNotVerifiedError({ code: "INVALID_EMAIL_OR_PASSWORD" })).toBe(false);
     expect(isUserNotFoundError({ code: "USER_NOT_FOUND" })).toBe(true);
+    expect(isUserNotFoundError({ code: "user_not_found" })).toBe(true);
+    expect(isUserNotFoundError({ error: { code: "identity_not_found" } })).toBe(true);
     expect(isUserNotFoundError(null)).toBe(false);
+    expect(isEmailNotVerifiedError("weird")).toBe(false);
+  });
+
+  it("maps Neon Auth normalized snake_case codes", () => {
+    expect(friendlyAuthError({ code: "invalid_credentials" }, { flow: "sign-in" })).toBe(
+      "Email or password is incorrect.",
+    );
+    expect(friendlyAuthError({ code: "email_not_confirmed" })).toContain("Verify your email");
+    expect(friendlyAuthError({ code: "user_already_exists" })).toContain("already exists");
+    expect(friendlyAuthError({ code: "email_exists" })).toContain("already exists");
+    expect(friendlyAuthError({ code: "email_address_invalid" })).toBe("Enter a valid email address.");
+    expect(friendlyAuthError({ code: "weak_password" })).toContain("at least 8 characters");
+    expect(friendlyAuthError({ code: "over_request_rate_limit" })).toContain("Too many attempts");
+    expect(friendlyAuthError({ code: "session_not_found" })).toContain("session has expired");
+    expect(friendlyAuthError({ code: "bad_jwt" })).toContain("session has expired");
+    expect(friendlyAuthError({ code: "validation_failed" }, { flow: "verify" })).toContain(
+      "incorrect or has expired",
+    );
+    expect(friendlyAuthError({ code: "validation_failed" }, { flow: "reset" })).toContain(
+      "incorrect or has expired",
+    );
+    expect(friendlyAuthError({ code: "validation_failed" }, { flow: "sign-up" })).toBe(
+      "Check your details and try again.",
+    );
+    expect(friendlyAuthError({ code: "feature_not_supported", status: 503 })).toContain(
+      "temporarily unavailable",
+    );
+    expect(friendlyAuthError({ code: "internal_error" })).toContain("temporarily unavailable");
+    expect(friendlyAuthError({ code: "invalid_credentials" }, { flow: "account" })).toBe(
+      "Current password is incorrect.",
+    );
+    expect(friendlyAuthError({ code: "validation_failed" }, { flow: "account" })).toBe(
+      "Check your current password and use a new password with at least 8 characters.",
+    );
   });
 
   it("maps thrown network/timeout exceptions safely", () => {
@@ -155,6 +194,18 @@ describe("auth error mapping", () => {
     expect(friendlyThrownError(timeout)).toContain("took too long");
     expect(friendlyThrownError(new Error("stack details"))).toBe("Something went wrong. Try again.");
     expect(friendlyThrownError("weird")).toBe("Something went wrong. Try again.");
+    expect(friendlyThrownError({ status: 503, message: "raw upstream" })).toContain("temporarily unavailable");
+    expect(friendlyThrownError({ status: 400, error: { code: "INVALID_EMAIL_OR_PASSWORD", message: "raw" } })).toBe(
+      "Check your password and try again.",
+    );
+    expect(friendlyThrownError({ status: 400, error: { code: "UNKNOWN" } })).toBe("Something went wrong. Try again.");
+    expect(friendlyThrownError({ status: 403, code: "email_not_confirmed" })).toContain("Verify your email");
+    expect(friendlyThrownError({ status: 401, code: "invalid_credentials" }, { flow: "sign-in" })).toBe(
+      "Email or password is incorrect.",
+    );
+    expect(friendlyThrownError({ status: 400, error: { code: "validation_failed" } }, { flow: "verify" })).toContain(
+      "incorrect or has expired",
+    );
   });
 });
 

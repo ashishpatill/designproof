@@ -18,6 +18,9 @@ export type NeonAuthCookieSameSite = "strict" | "lax" | "none";
 export const NEON_AUTH_COOKIE_SECRET_MIN_LENGTH = 32;
 export const NEON_AUTH_SESSION_TIMEOUT_MS = 5_000;
 export const NEON_AUTH_COOKIE_SAME_SITE: NeonAuthCookieSameSite = "lax";
+/** Cookie names minted by @neondatabase/auth — cleared defensively on account deletion. */
+export const NEON_AUTH_SESSION_COOKIE_NAME = "__Secure-neon-auth.session_token";
+export const NEON_AUTH_SESSION_DATA_COOKIE_NAME = "__Secure-neon-auth.local.session_data";
 
 export interface NeonAuthServerConfig {
   baseUrl: string;
@@ -40,6 +43,7 @@ function parseBaseUrl(raw: string | undefined): string | null {
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
+    if (process.env.NODE_ENV === "production" && parsed.protocol !== "https:") return null;
     if (parsed.username || parsed.password) return null;
     // Managed Neon Auth lives at an origin root; strip trailing slashes.
     return parsed.toString().replace(/\/+$/, "");

@@ -13,6 +13,8 @@
 import { NextResponse } from "next/server";
 import { getEntitlementExecutor, resolveUserPlan, type HostedPlan } from "@/lib/entitlements";
 import {
+  NEON_AUTH_SESSION_COOKIE_NAME,
+  NEON_AUTH_SESSION_DATA_COOKIE_NAME,
   getSessionFromRequest,
   neonAuthConfig,
   type HostedSession,
@@ -206,6 +208,20 @@ function copySetCookies(upstream: Response, target: Headers): void {
   }
   const single = upstream.headers.get("set-cookie");
   if (single) target.append("set-cookie", single);
+}
+
+/**
+ * Clear both the provider session cookie and the SDK's cached session-data
+ * cookie after account deletion, so no stale server session survives even if
+ * the provider omits a Set-Cookie header.
+ */
+function appendClearedSessionCookies(headers: Headers): void {
+  for (const name of [NEON_AUTH_SESSION_COOKIE_NAME, NEON_AUTH_SESSION_DATA_COOKIE_NAME]) {
+    headers.append(
+      "set-cookie",
+      `${name}=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax`,
+    );
+  }
 }
 
 function abortSignal(): AbortSignal | undefined {
@@ -510,5 +526,6 @@ export async function handleAccountDelete(
 
   const headers = new Headers();
   copySetCookies(response, headers);
+  appendClearedSessionCookies(headers);
   return jsonResponse(200, { ok: true, deleted: true }, headers);
 }

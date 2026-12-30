@@ -296,7 +296,11 @@ describe("DELETE /api/account", () => {
     expect(await response.json()).toEqual({ ok: true, deleted: true });
     expect(response.headers.get("cache-control")).toContain("no-store");
     const cookies = response.headers.getSetCookie?.() ?? [];
-    expect(cookies.length).toBe(2);
+    expect(cookies.length).toBe(4);
+    expect(cookies.some((cookie) => cookie.startsWith("__Secure-neon-auth.session_token=;"))).toBe(true);
+    expect(cookies.some((cookie) => cookie.startsWith("__Secure-neon-auth.local.session_data=;"))).toBe(true);
+    expect(cookies.every((cookie) => cookie.includes("Max-Age=0"))).toBe(true);
+    expect(cookies.every((cookie) => cookie.includes("HttpOnly") && cookie.includes("Secure") && cookie.includes("SameSite=Lax"))).toBe(true);
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://auth.example.test/delete-user");
     expect(init.method).toBe("POST");

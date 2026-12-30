@@ -49,6 +49,16 @@ describe("neonAuthConfigState", () => {
     }
   });
 
+  it("requires https for the auth base URL in production", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    process.env.NEON_AUTH_COOKIE_SECRET = "s".repeat(32);
+    process.env.NEON_AUTH_BASE_URL = "http://auth.example.test";
+    expect(neonAuthConfigState()).toEqual({ status: "invalid_base_url" });
+    process.env.NEON_AUTH_BASE_URL = "https://auth.example.test";
+    expect(neonAuthConfigured()).toBe(true);
+    vi.unstubAllEnvs();
+  });
+
   it("normalizes config and pins SameSite lax", () => {
     configure();
     const config = neonAuthConfig();
