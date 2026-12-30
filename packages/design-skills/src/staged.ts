@@ -294,6 +294,116 @@ const CONCEPT_TABLE: Record<string, ConceptRow> = {
     ],
     phrase: "teaches through an interactive mechanism",
   },
+  "fintech-marketing": {
+    metaphor: "a wire room with one cutoff rail and a settlement ledger",
+    rejects: ["mint gradient hero", "floating coin chart", "system-font stack"],
+    visibleTests: [
+      "cutoff rail frames the settlement window above the fold",
+      "wire ledger names every capability once",
+      "no shared proof board repeats the ledger",
+    ],
+    phrase: "clears money work against a hard cutoff",
+  },
+  "consumer-craft": {
+    metaphor: "an opaque claim band over a numbered detail card",
+    rejects: ["pastel blob hero", "star-rating strip", "system-font stack"],
+    visibleTests: [
+      "opaque claim band sits above the detail card",
+      "details are numbered inside one card",
+      "numbering runs unbroken through the card",
+    ],
+    phrase: "lets the numbered details carry the page",
+  },
+  "signal-observatory": {
+    metaphor: "a live time bracket over a channel lattice",
+    rejects: ["waveform stock hero", "neon telemetry dashboard", "system-font stack"],
+    visibleTests: [
+      "chrono fold brackets the live window",
+      "channel lattice plots every channel on one grid",
+      "signal-lattice figure replaces a marquee board",
+    ],
+    phrase: "keeps every channel under one live window",
+  },
+  "archive-index": {
+    metaphor: "a ruled register page with numbered entries",
+    rejects: ["hero carousel", "card grid of covers", "system-font stack"],
+    visibleTests: [
+      "register field rules the fold",
+      "entries carry identifiers in one list",
+      "index-ledger figure stands in for a proof board",
+    ],
+    phrase: "files every claim in a ruled register",
+  },
+  "commerce-loom": {
+    metaphor: "a drawloom weaving one specimen through the fold",
+    rejects: ["lifestyle card grid", "sale banner overlay", "system-font stack"],
+    visibleTests: [
+      "drawloom cloth shows warp and line numbers",
+      "lines index one SKU per row",
+      "loom-weave figure replaces a proof board",
+    ],
+    phrase: "weaves one specimen through the catalog",
+  },
+  "field-guide": {
+    metaphor: "a glassine specimen plate pinned beside the claim",
+    rejects: ["soft blob hero", "icon row feature strip", "system-font stack"],
+    visibleTests: [
+      "specimen plate sits beside the fold claim",
+      "traits read as numbered field notes",
+      "specimen-plate figure replaces a proof board",
+    ],
+    phrase: "pins the specimen beside the claim",
+  },
+  "press-atelier": {
+    metaphor: "a trimmed press sheet with register and signature marks",
+    rejects: ["browser mockup hero", "drop-shadow screenshot", "system-font stack"],
+    visibleTests: [
+      "press sheet prints register and signature marks",
+      "trim field owns the fold",
+      "plates letter from A through F",
+    ],
+    phrase: "prints the claim on a trimmed press sheet",
+  },
+  "lantern-path": {
+    metaphor: "a waypoint atlas traced chapter by chapter",
+    rejects: ["dark neon glow hero", "metric band spam", "system-font stack"],
+    visibleTests: [
+      "path atlas marks waypoints in the fold",
+      "chapters run I through VI along one route",
+      "path-plate figure replaces a proof board",
+    ],
+    phrase: "walks the reader along a lit route",
+  },
+  "care-pathway": {
+    metaphor: "a clinical pathway read beside an encounter log",
+    rejects: ["stock-photo hero", "rainbow status chips", "system-font stack"],
+    visibleTests: [
+      "encounter log records the case at the fold",
+      "stages run 01 through 06 as a pathway",
+      "care-plate figure replaces a proof board",
+    ],
+    phrase: "moves the case through staged care",
+  },
+  "agent-harness": {
+    metaphor: "a helm console with a turn rail and one pending permit",
+    rejects: ["chat bubble hero", "typing-dots mock chat", "system-font stack"],
+    visibleTests: [
+      "turn rail shows T01 tool beats with tags",
+      "permit plate offers allow once or deny",
+      "steer pin lists the finish checks",
+    ],
+    phrase: "hands the operator the helm and one permit",
+  },
+  "control-plane-oss": {
+    metaphor: "a keel terminal specimen set under a plain claim",
+    rejects: ["dark terminal wallpaper", "fake CLI screenshot", "system-font stack"],
+    visibleTests: [
+      "keel terminal specimen sits beside the claim",
+      "permit line offers allow or deny",
+      "steer pin carries done-when checks",
+    ],
+    phrase: "keeps the claim and terminal in one frame",
+  },
 };
 
 /**
