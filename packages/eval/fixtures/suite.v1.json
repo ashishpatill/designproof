@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "designbench-scaffold-v1",
+  "status": "scaffold",
+  "updatedAt": "2026-12-27",
+  "controls": [
+    {
+      "id": "broken-001",
+      "kind": "broken",
+      "title": "Broken control (scaffold)",
+      "status": "scaffold",
+      "target": "fixtures/generic-app",
+      "plantedDefects": [],
+      "decoys": [],
+      "notes": "Placeholder for Phase 1 planted P0/P1 defects; no assertions are wired yet."
+    },
+    {
+      "id": "clean-001",
+      "kind": "clean",
+      "title": "Clean control (scaffold)",
+      "status": "scaffold",
+      "target": "fixtures/generic-app",
+      "plantedDefects": [],
+      "decoys": [],
+      "notes": "Placeholder for a contract-clean control; no assertions are wired yet."
+    },
+    {
+      "id": "unconventional-001",
+      "kind": "unconventional",
+      "title": "Unconventional control (scaffold)",
+      "status": "scaffold",
+      "target": "fixtures/generic-app/app/brutalist",
+      "plantedDefects": [],
+      "decoys": [],
+      "notes": "The brutalist route exists in the fixture; Phase 1 wires the decoy contract and assertions."
+    },
+    {
+      "id": "tamper-001",
+      "kind": "tamper",
+      "title": "Receipt tamper control (scaffold)",
+      "status": "scaffold",
+      "target": "packages/receipt/fixtures/sample-receipt.json",
+      "plantedDefects": ["modified-payload", "phantom-rule", "severity-downgrade"],
+      "decoys": [],
+      "notes": "Tamper cases are covered by packages/receipt tests; eval-harness wiring is Phase 1."
+    }
+  ]
+}

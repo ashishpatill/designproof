@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Operator — clean agent-UI control</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Ledger</a>
+      <a class="nav-link" href="/reports">Reports</a>
+    </header>
+    <main>
+      <h1>Run queue</h1>
+      <p class="muted">Three saved checks are ready. Approval is required before any write.</p>
+      <section class="card" aria-label="Run status">
+        <div class="card-inner">Status: waiting for approval</div>
+      </section>
+      <div>
+        <button class="cta" type="button">Approve run</button>
+      </div>
+      <div class="popover-wrap">
+        <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">Run details</button>
+        <div class="popover" role="menu" hidden>
+          <button class="cta" type="button" role="menuitem">Last month</button>
+        </div>
+      </div>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

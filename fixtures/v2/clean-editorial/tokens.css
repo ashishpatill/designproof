@@ -1,0 +1,16 @@
+:root {
+  --color-paper: oklch(0.96 0.015 85);
+  --color-ink: oklch(0.2 0.02 250);
+  --color-muted: oklch(0.36 0.02 250);
+  --color-primary: oklch(0.38 0.13 25);
+  --color-primary-ink: oklch(0.99 0.005 25);
+  --color-line: oklch(0.84 0.01 85);
+  --color-focus: oklch(0.5 0.16 30);
+  --color-surface: oklch(0.93 0.015 85);
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-card: 16px;
+  --radius-inner: 8px;
+  --radius-control: 8px;
+}

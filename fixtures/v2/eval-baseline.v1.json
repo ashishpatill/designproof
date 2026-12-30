@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "designproof-eval-v1",
+  "phase": "1",
+  "measuredAt": "2026-12-27T20:04:24.942Z",
+  "metrics": {
+    "precision": 1,
+    "recall": 1,
+    "controlFpr": 0,
+    "tdr": 1,
+    "determinismJaccard": 1,
+    "controlFindings": 0,
+    "scanMaxFileMs": 30,
+    "tamperTdr": 1
+  },
+  "fixtures": [
+    {
+      "app": "broken",
+      "durationMs": 6886,
+      "findings": 124,
+      "ruleIds": [
+        "DP-A11Y-001",
+        "DP-BUDGET-001",
+        "DP-CLIP-001",
+        "DP-COLOR-001",
+        "DP-COLOR-002",
+        "DP-CONTRAST-001",
+        "DP-COPY-001",
+        "DP-FOCUS-001",
+        "DP-LAYOUT-001",
+        "DP-MOTION-001",
+        "DP-MOTION-002",
+        "DP-OVERFLOW-001",
+        "DP-OVERLAP-001",
+        "DP-POPOVER-001",
+        "DP-RADIUS-001",
+        "DP-SCALE-001",
+        "DP-SCALE-002",
+        "DP-SLOP-001",
+        "DP-STATE-001",
+        "DP-TARGET-001",
+        "DP-TOKEN-001",
+        "DP-TOKEN-002",
+        "DP-TOKEN-003"
+      ],
+      "scanMaxFileMs": 30,
+      "probeVerdict": {
+        "status": "FAIL",
+        "failed": [
+          "probe.contrast",
+          "probe.horizontal-overflow",
+          "probe.overlap",
+          "probe.text-clipping",
+          "probe.touch-target",
+          "probe.accessible-name",
+          "probe.focus-visible",
+          "probe.concentric-radii",
+          "probe.popover-origin",
+          "probe.oklch-ceiling"
+        ],
+        "notRun": [],
+        "gates": 28
+      },
+      "budgetViolations": 2,
+      "budgetStateStripped": 1,
+      "budgetClusters": 10
+    },
+    {
+      "app": "clean",
+      "durationMs": 5021,
+      "findings": 0,
+      "ruleIds": [],
+      "scanMaxFileMs": 2,
+      "probeVerdict": {
+        "status": "PASS",
+        "failed": [],
+        "notRun": [],
+        "gates": 28
+      },
+      "budgetViolations": 0,
+      "budgetStateStripped": 1,
+      "budgetClusters": 5
+    },
+    {
+      "app": "clean-editorial",
+      "durationMs": 5092,
+      "findings": 0,
+      "ruleIds": [],
+      "scanMaxFileMs": 2,
+      "probeVerdict": {
+        "status": "PASS",
+        "failed": [],
+        "notRun": [],
+        "gates": 28
+      },
+      "budgetViolations": 0,
+      "budgetStateStripped": 1,
+      "budgetClusters": 5
+    },
+    {
+      "app": "clean-agent-ui",
+      "durationMs": 5070,
+      "findings": 0,
+      "ruleIds": [],
+      "scanMaxFileMs": 4,
+      "probeVerdict": {
+        "status": "PASS",
+        "failed": [],
+        "notRun": [],
+        "gates": 28
+      },
+      "budgetViolations": 0,
+      "budgetStateStripped": 1,
+      "budgetClusters": 5
+    },
+    {
+      "app": "unconventional",
+      "durationMs": 4914,
+      "findings": 0,
+      "ruleIds": [],
+      "scanMaxFileMs": 4,
+      "probeVerdict": {
+        "status": "PASS",
+        "failed": [],
+        "notRun": [],
+        "gates": 28
+      },
+      "budgetViolations": 0,
+      "budgetStateStripped": 1,
+      "budgetClusters": 3
+    },
+    {
+      "app": "state-decoy",
+      "durationMs": 5186,
+      "findings": 0,
+      "ruleIds": [],
+      "scanMaxFileMs": 4,
+      "probeVerdict": {
+        "status": "PASS",
+        "failed": [],
+        "notRun": [],
+        "gates": 28
+      },
+      "budgetViolations": 0,
+      "budgetStateStripped": 8,
+      "budgetClusters": 2
+    }
+  ],
+  "admission": {
+    "total": 23,
+    "passed": 23,
+    "rules": [
+      {
+        "ruleId": "DP-COLOR-001",
+        "detectedInstancesInBroken": 53,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "state-decoy/decoy.css#url-fragment",
+            "app": "state-decoy",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-TOKEN-001",
+        "detectedInstancesInBroken": 2,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/tokens.css#raw-primitives",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-TOKEN-002",
+        "detectedInstancesInBroken": 7,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "state-decoy/decoy.tsx#plain-class",
+            "app": "state-decoy",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-TOKEN-003",
+        "detectedInstancesInBroken": 2,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#declared-tokens",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-SCALE-001",
+        "detectedInstancesInBroken": 9,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#var-spacing",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-SCALE-002",
+        "detectedInstancesInBroken": 5,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "unconventional/styles.css#square-corners",
+            "app": "unconventional",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-MOTION-001",
+        "detectedInstancesInBroken": 3,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#background-transition",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-MOTION-002",
+        "detectedInstancesInBroken": 2,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#reduced-motion-media",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-LAYOUT-001",
+        "detectedInstancesInBroken": 2,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#no-scroll-modal",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-STATE-001",
+        "detectedInstancesInBroken": 3,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#button-hover",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-COPY-001",
+        "detectedInstancesInBroken": 4,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/index.html#plain-product-copy",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-SLOP-001",
+        "detectedInstancesInBroken": 4,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "unconventional/styles.css#paper-ink",
+            "app": "unconventional",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-CONTRAST-001",
+        "detectedInstancesInBroken": 18,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "unconventional/styles.css#black-on-yellow",
+            "app": "unconventional",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-OVERFLOW-001",
+        "detectedInstancesInBroken": 2,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#fluid-max-width",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-OVERLAP-001",
+        "detectedInstancesInBroken": 12,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#stacked-flow",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-CLIP-001",
+        "detectedInstancesInBroken": 3,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#plain-paragraphs",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-TARGET-001",
+        "detectedInstancesInBroken": 8,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#min-height-44",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-A11Y-001",
+        "detectedInstancesInBroken": 3,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/index.html#labelled-buttons",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-FOCUS-001",
+        "detectedInstancesInBroken": 18,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#focus-visible-ring",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-RADIUS-001",
+        "detectedInstancesInBroken": 6,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#concentric-16-8-8",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-POPOVER-001",
+        "detectedInstancesInBroken": 3,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/styles.css#popover-origin-0-0",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-COLOR-002",
+        "detectedInstancesInBroken": 3,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "clean/tokens.css#oklch-under-ceiling",
+            "app": "clean",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      },
+      {
+        "ruleId": "DP-BUDGET-001",
+        "detectedInstancesInBroken": 2,
+        "requiredInstances": 2,
+        "decoyChecks": [
+          {
+            "decoy": "state-decoy/index.html#pressed-open-disabled-states",
+            "app": "state-decoy",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "reasons": []
+      }
+    ]
+  },
+  "tamper": {
+    "total": 12,
+    "rejected": 12,
+    "cases": [
+      {
+        "id": "tamper-payload-no-rehash",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "PAYLOAD_HASH_MISMATCH",
+          "VERDICT_CONTRADICTION",
+          "VERDICT_CAP_VIOLATION"
+        ]
+      },
+      {
+        "id": "tamper-severity-downgrade",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "SEVERITY_MISMATCH"
+        ]
+      },
+      {
+        "id": "tamper-phantom-rule",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "PHANTOM_RULE"
+        ]
+      },
+      {
+        "id": "tamper-registry-version",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "REGISTRY_VERSION_MISMATCH"
+        ]
+      },
+      {
+        "id": "tamper-registry-hash",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "REGISTRY_HASH_MISMATCH"
+        ]
+      },
+      {
+        "id": "tamper-verdict-contradiction",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "VERDICT_CONTRADICTION",
+          "VERDICT_CAP_VIOLATION",
+          "VERDICT_CAPS_MISMATCH"
+        ]
+      },
+      {
+        "id": "tamper-missing-gap",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "MISSING_UNVERIFIED_GAP",
+          "VERDICT_CAPS_MISMATCH"
+        ]
+      },
+      {
+        "id": "tamper-artifact-digest",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "ARTIFACT_HASH_MISMATCH"
+        ]
+      },
+      {
+        "id": "tamper-duplicate-gate",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "DUPLICATE_GATE"
+        ]
+      },
+      {
+        "id": "tamper-taste-gate-required",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "TASTE_GATE_REQUIRED"
+        ]
+      },
+      {
+        "id": "tamper-counts",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "COUNT_MISMATCH"
+        ]
+      },
+      {
+        "id": "tamper-dirty-pass",
+        "ok": true,
+        "rejected": true,
+        "codes": [
+          "VERDICT_CONTRADICTION",
+          "VERDICT_CAP_VIOLATION",
+          "VERDICT_CAPS_MISMATCH"
+        ]
+      }
+    ]
+  },
+  "allPassed": true,
+  "verify": {
+    "seconds": 5.11,
+    "status": "PASS",
+    "ok": true
+  },
+  "thresholds": {
+    "precisionMin": 0.98,
+    "recallMin": 0.98,
+    "controlFprMax": 0,
+    "tdrMin": 0.97,
+    "determinismMin": 1,
+    "admissionAll": true,
+    "tamperAll": true,
+    "verifySecondsMax": 20
+  },
+  "gates": {
+    "precision": true,
+    "recall": true,
+    "controlFpr": true,
+    "tdr": true,
+    "determinism": true,
+    "admission": true,
+    "scanSpeed": true,
+    "verifySeconds": true,
+    "evalAllPassed": true
+  },
+  "baseline": {
+    "checked": false,
+    "ok": true,
+    "detail": "no baseline yet"
+  }
+}

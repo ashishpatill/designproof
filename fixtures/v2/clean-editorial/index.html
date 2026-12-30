@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Broadsheet — clean editorial control</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Ledger</a>
+      <a class="nav-link" href="/reports">Reports</a>
+    </header>
+    <main>
+      <h1>Issue thirty-one</h1>
+      <p class="muted">A quarterly letter on typography, paper and the long read.</p>
+      <section class="card" aria-label="Digest">
+        <div class="card-inner">Reading time: 14 minutes</div>
+      </section>
+      <div>
+        <button class="cta" type="button">Read the issue</button>
+      </div>
+      <div class="popover-wrap">
+        <button class="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">Sections</button>
+        <div class="popover" role="menu" hidden>
+          <button class="cta" type="button" role="menuitem">Last month</button>
+        </div>
+      </div>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

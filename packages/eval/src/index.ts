@@ -1,0 +1,43 @@
+export { parseEvalSuite, listControlKinds, controlsByKind } from "./manifest";
+export {
+  precision,
+  recall,
+  controlFalsePositiveRate,
+  jaccard,
+  getEvalScaffoldStatus,
+} from "./metrics";
+export type {
+  BinaryConfusionCounts,
+  EvalScaffoldStatus,
+} from "./metrics";
+export type { EvalControl, EvalControlKind, EvalSuiteManifest } from "@tell/schema";
+export { startStaticServer } from "./server";
+export type { StaticServer } from "./server";
+export {
+  PROBE_GATE_RULE,
+  declaredTokensFor,
+  findingKey,
+  runFixtureEngine,
+} from "./engine";
+export type { FixtureEngineResult, NormalizedFinding } from "./engine";
+export {
+  buildTamperPack,
+  sha256HexLocal,
+} from "./tamper";
+export type { TamperCase, TamperPack } from "./tamper";
+export {
+  EVAL_V1_THRESHOLDS,
+  findEvalRepoRoot,
+  loadEvalSuiteV2,
+  runEvalSuite,
+  toBaseline,
+  writeTamperPackFixture,
+} from "./suite";
+export type {
+  EvalBaseline,
+  EvalReport,
+  EvalThresholds,
+  RuleAdmissionReport,
+  RunEvalOptions,
+  TamperCaseReport,
+} from "./suite";

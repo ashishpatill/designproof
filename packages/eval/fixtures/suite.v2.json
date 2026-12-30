@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "designproof-eval-v1",
+  "status": "active",
+  "updatedAt": "2026-12-27",
+  "controls": [
+    {
+      "id": "broken",
+      "kind": "broken",
+      "title": "Broken static fixture (all 23 admitted rule classes planted)",
+      "status": "active",
+      "target": "fixtures/v2/broken",
+      "plantedDefects": [
+        "DP-COLOR-001:broken-case-1",
+        "DP-COLOR-001:broken-case-2",
+        "DP-TOKEN-001:broken-case-1",
+        "DP-TOKEN-001:broken-case-2",
+        "DP-TOKEN-002:broken-case-1",
+        "DP-TOKEN-002:broken-case-2",
+        "DP-TOKEN-003:broken-case-1",
+        "DP-TOKEN-003:broken-case-2",
+        "DP-SCALE-001:broken-case-1",
+        "DP-SCALE-001:broken-case-2",
+        "DP-SCALE-002:broken-case-1",
+        "DP-SCALE-002:broken-case-2",
+        "DP-MOTION-001:broken-case-1",
+        "DP-MOTION-001:broken-case-2",
+        "DP-MOTION-002:broken-case-1",
+        "DP-MOTION-002:broken-case-2",
+        "DP-LAYOUT-001:broken-case-1",
+        "DP-LAYOUT-001:broken-case-2",
+        "DP-STATE-001:broken-case-1",
+        "DP-STATE-001:broken-case-2",
+        "DP-COPY-001:broken-case-1",
+        "DP-COPY-001:broken-case-2",
+        "DP-SLOP-001:broken-case-1",
+        "DP-SLOP-001:broken-case-2",
+        "DP-CONTRAST-001:broken-case-1",
+        "DP-CONTRAST-001:broken-case-2",
+        "DP-OVERFLOW-001:broken-case-1",
+        "DP-OVERFLOW-001:broken-case-2",
+        "DP-OVERLAP-001:broken-case-1",
+        "DP-OVERLAP-001:broken-case-2",
+        "DP-CLIP-001:broken-case-1",
+        "DP-CLIP-001:broken-case-2",
+        "DP-TARGET-001:broken-case-1",
+        "DP-TARGET-001:broken-case-2",
+        "DP-A11Y-001:broken-case-1",
+        "DP-A11Y-001:broken-case-2",
+        "DP-FOCUS-001:broken-case-1",
+        "DP-FOCUS-001:broken-case-2",
+        "DP-RADIUS-001:broken-case-1",
+        "DP-RADIUS-001:broken-case-2",
+        "DP-POPOVER-001:broken-case-1",
+        "DP-POPOVER-001:broken-case-2",
+        "DP-COLOR-002:broken-case-1",
+        "DP-COLOR-002:broken-case-2",
+        "DP-BUDGET-001:broken-case-1",
+        "DP-BUDGET-001:broken-case-2"
+      ],
+      "decoys": [],
+      "notes": "Static production-like origin. Two distinct planted instances per rule are required by admission."
+    },
+    {
+      "id": "clean",
+      "kind": "clean",
+      "title": "Clean contract control (token-only styling, compliant runtime)",
+      "status": "active",
+      "target": "fixtures/v2/clean",
+      "plantedDefects": [],
+      "decoys": [
+        "DP-COLOR-001:token-file-primitives",
+        "DP-TOKEN-001:semantic-aliases",
+        "DP-MOTION-001:background-transition",
+        "DP-MOTION-002:reduced-motion-media",
+        "DP-STATE-001:button-hover",
+        "DP-CONTRAST-001:ink-on-paper",
+        "DP-TARGET-001:min-height-44",
+        "DP-BUDGET-001:two-button-variants"
+      ],
+      "notes": "Must produce zero findings across scan, probe and budget."
+    },
+    {
+      "id": "clean-editorial",
+      "kind": "clean",
+      "title": "Clean editorial control (OKLCH warm palette, compliant runtime)",
+      "status": "active",
+      "target": "fixtures/v2/clean-editorial",
+      "plantedDefects": [],
+      "decoys": [
+        "DP-COLOR-001:token-file-primitives",
+        "DP-CONTRAST-001:warm-paper-ink",
+        "DP-COLOR-002:oklch-warm-under-ceiling",
+        "DP-TARGET-001:min-height-44"
+      ],
+      "notes": "Second clean control in an editorial palette; zero findings required."
+    },
+    {
+      "id": "clean-agent-ui",
+      "kind": "clean",
+      "title": "Clean agent-UI control (approval copy, compliant runtime)",
+      "status": "active",
+      "target": "fixtures/v2/clean-agent-ui",
+      "plantedDefects": [],
+      "decoys": [
+        "DP-COLOR-001:token-file-primitives",
+        "DP-COPY-001:plain-approval-copy",
+        "DP-COLOR-002:oklch-teal-under-ceiling",
+        "DP-BUDGET-001:two-button-variants"
+      ],
+      "notes": "Third clean control with assistant/approval copy; zero findings required."
+    },
+    {
+      "id": "unconventional",
+      "kind": "unconventional",
+      "title": "Brutalist editorial control (non-standard palette and layout)",
+      "status": "active",
+      "target": "fixtures/v2/unconventional",
+      "plantedDefects": [],
+      "decoys": [
+        "DP-COLOR-001:hex-in-token-file",
+        "DP-SCALE-002:square-corners",
+        "DP-SLOP-001:paper-ink",
+        "DP-CONTRAST-001:black-on-yellow",
+        "DP-COLOR-002:oklch-under-ceiling-direction"
+      ],
+      "notes": "Aesthetically unconventional but token-disciplined; zero findings required."
+    },
+    {
+      "id": "state-decoy",
+      "kind": "decoy",
+      "title": "State-vs-variant decoy (+ url(#id) and href hash decoys)",
+      "status": "active",
+      "target": "fixtures/v2/state-decoy",
+      "plantedDefects": [],
+      "decoys": [
+        "DP-COLOR-001:url-fragment",
+        "DP-TOKEN-001:tokens-file",
+        "DP-STATE-001:btn-hover",
+        "DP-BUDGET-001:pressed-open-disabled-states"
+      ],
+      "notes": "Four filter buttons differ only by state class/attrs and must collapse to one visual cluster (violations=0)."
+    },
+    {
+      "id": "tamper-pack",
+      "kind": "tamper",
+      "title": "Receipt tamper pack (valid base + twelve single-fault mutations)",
+      "status": "active",
+      "target": "fixtures/v2/tamper-pack",
+      "plantedDefects": [],
+      "decoys": [],
+      "notes": "Generated by @tell/eval buildTamperPack; verify-receipt must reject every case."
+    }
+  ]
+}

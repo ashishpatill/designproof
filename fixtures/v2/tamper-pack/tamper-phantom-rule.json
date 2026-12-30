@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "rcpt-eval-tamper-base",
+  "issuedAt": "2026-12-27T00:00:00.000Z",
+  "attestation": "self-attested",
+  "verifier": {
+    "name": "designproof",
+    "version": "0.1.0"
+  },
+  "subject": {
+    "commit": "abc1234",
+    "url": "http://127.0.0.1:4173",
+    "dirty": false
+  },
+  "environment": {
+    "node": "v22.0.0",
+    "os": "linux-arm64",
+    "ci": false
+  },
+  "registry": {
+    "registryId": "designproof-rules",
+    "registryVersion": "1.0.0",
+    "sha256": "cf58430f8ede4f59921c1495701a1180da31511b1538460beff0991a6cef91cc"
+  },
+  "gates": [
+    {
+      "id": "probe.contrast",
+      "title": "Composited-pixel text contrast (WCAG 2.1 AA)",
+      "required": true,
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS"
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "DP-PHANTOM-999",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "outcome": "fail",
+      "locator": "probe.contrast@mobile:/",
+      "predicate": "Composited-pixel text contrast (WCAG 2.1 AA)"
+    }
+  ],
+  "counts": {
+    "verified": 1,
+    "provisional": 0,
+    "taste": 0
+  },
+  "verdict": {
+    "status": "FAIL",
+    "caps": [
+      "SELF_ATTESTED_LOCAL_ONLY",
+      "VERIFIED_FAILURE"
+    ]
+  },
+  "unverifiedGaps": [],
+  "artifacts": [
+    {
+      "id": "shot-1",
+      "kind": "screenshot",
+      "path": "artifacts/shot-1.png",
+      "sha256": "6521df166eb07efaf36eba5b6bedefd9d6a252e9c80bab1c99653700ec71473c",
+      "bytes": 14
+    }
+  ],
+  "payloadHash": "d3ce5674873a53cf138a2c415bb2bd97df3057cc392d2100cffe04bcc97b3295"
+}

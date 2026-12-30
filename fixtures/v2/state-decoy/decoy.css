@@ -1,0 +1,8 @@
+/* Decoy: id references are not hex colors. Legacy note once said #7c3aed, ignore that comment. */
+.swatch {
+  background: url(#gradient);
+}
+
+.ring {
+  mask: url(#clip);
+}

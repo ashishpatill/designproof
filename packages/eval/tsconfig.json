@@ -1,0 +1,56 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "paths": {
+      "@tell/schema": [
+        "../schema/src"
+      ],
+      "@tell/budget": [
+        "../budget/src"
+      ],
+      "@tell/probe": [
+        "../probe/src"
+      ],
+      "@tell/receipt": [
+        "../receipt/src"
+      ],
+      "@tell/scan": [
+        "../scan/src"
+      ],
+      "@tell/acl": [
+        "../acl/src"
+      ],
+      "@tell/contract": [
+        "../contract/src"
+      ],
+      "@tell/kit": [
+        "../kit/src"
+      ],
+      "@tell/memory": [
+        "../memory/src"
+      ],
+      "@tell/foundry": [
+        "../foundry/src"
+      ],
+      "@tell/trust": [
+        "../trust/src"
+      ],
+      "@tell/bench": [
+        "../bench/src"
+      ],
+      "@tell/team": [
+        "../team/src"
+      ],
+      "@tell/sdk": [
+        "../sdk/src"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/**/*.test.ts"
+  ]
+}

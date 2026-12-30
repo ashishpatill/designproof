@@ -1,0 +1,22 @@
+button {
+  background: #2563eb;
+  color: #fff;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.btn {
+  background: #111827;
+  border-radius: 15px;
+  padding: 5px;
+  font-size: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 7px;
+}
+
+.grow {
+  transition: height 180ms ease;
+}

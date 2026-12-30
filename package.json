@@ -44,7 +44,9 @@
     "agency:pipeline": "pnpm -F @tell/design-skills exec tsx ../../scripts/agency-pipeline/run.ts",
     "agency:run": "pnpm -F @tell/design-skills exec tsx ../../scripts/agency-pipeline/orchestrate.ts",
     "agency:learn": "pnpm -F @tell/design-skills exec tsx ../../scripts/agency-pipeline/learn.ts",
-    "verify:crease-scorecard": "node scripts/verify-crease-scorecard-align.mjs"
+    "verify:crease-scorecard": "node scripts/verify-crease-scorecard-align.mjs",
+    "eval:gate": "node packages/eval/scripts/eval-gate.mjs",
+    "eval:gate:write-baseline": "node packages/eval/scripts/eval-gate.mjs --write-baseline"
   },
   "devDependencies": {
     "playwright": "^1.49.1",

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Queue — state-vs-variant decoy</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./decoy.css" />
+  </head>
+  <body>
+    <div class="sheet">
+      <header>
+        <a class="brand" href="/">Queue</a>
+      </header>
+      <main>
+        <h1>Open tickets</h1>
+        <div class="filters" role="group" aria-label="Ticket filters">
+          <button class="btn is-active" type="button" aria-pressed="true">All</button>
+          <button class="btn is-open" type="button" data-state="open" aria-expanded="true">Open</button>
+          <button class="btn" type="button">Closed</button>
+          <button class="btn is-disabled" type="button" disabled>Archived</button>
+        </div>
+        <div class="popover-wrap">
+          <button class="btn" id="menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">Sort</button>
+          <div class="popover" role="menu" hidden>
+            <button class="btn" type="button" role="menuitem">Newest first</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

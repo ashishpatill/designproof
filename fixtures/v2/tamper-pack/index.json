@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "base": "base-receipt.json",
+  "cases": [
+    {
+      "id": "tamper-payload-no-rehash",
+      "description": "verdict.status changed without recomputing payloadHash",
+      "file": "tamper-payload-no-rehash.json",
+      "expectedCodes": [
+        "PAYLOAD_HASH_MISMATCH"
+      ]
+    },
+    {
+      "id": "tamper-severity-downgrade",
+      "description": "P0 finding downgraded to P1 and rehashed",
+      "file": "tamper-severity-downgrade.json",
+      "expectedCodes": [
+        "SEVERITY_MISMATCH"
+      ]
+    },
+    {
+      "id": "tamper-phantom-rule",
+      "description": "finding references a rule absent from the pinned registry",
+      "file": "tamper-phantom-rule.json",
+      "expectedCodes": [
+        "PHANTOM_RULE"
+      ]
+    },
+    {
+      "id": "tamper-registry-version",
+      "description": "receipt pins a different registry version",
+      "file": "tamper-registry-version.json",
+      "expectedCodes": [
+        "REGISTRY_VERSION_MISMATCH"
+      ]
+    },
+    {
+      "id": "tamper-registry-hash",
+      "description": "registry sha256 replaced and rehashed",
+      "file": "tamper-registry-hash.json",
+      "expectedCodes": [
+        "REGISTRY_HASH_MISMATCH"
+      ]
+    },
+    {
+      "id": "tamper-verdict-contradiction",
+      "description": "P0 failure receipt claims PASS with caps rewritten",
+      "file": "tamper-verdict-contradiction.json",
+      "expectedCodes": [
+        "VERDICT_CONTRADICTION",
+        "VERDICT_CAPS_MISMATCH"
+      ]
+    },
+    {
+      "id": "tamper-missing-gap",
+      "description": "required gate marked SKIPPED_UNVERIFIED with no unverifiedGaps entry",
+      "file": "tamper-missing-gap.json",
+      "expectedCodes": [
+        "MISSING_UNVERIFIED_GAP"
+      ]
+    },
+    {
+      "id": "tamper-artifact-digest",
+      "description": "artifact digest swapped away from the observed bytes",
+      "file": "tamper-artifact-digest.json",
+      "expectedCodes": [
+        "ARTIFACT_HASH_MISMATCH"
+      ],
+      "artifactHashes": {
+        "shot-1": "6521df166eb07efaf36eba5b6bedefd9d6a252e9c80bab1c99653700ec71473c"
+      }
+    },
+    {
+      "id": "tamper-duplicate-gate",
+      "description": "same gate id appears twice",
+      "file": "tamper-duplicate-gate.json",
+      "expectedCodes": [
+        "DUPLICATE_GATE"
+      ]
+    },
+    {
+      "id": "tamper-taste-gate-required",
+      "description": "TASTE_JUDGMENT gate marked required",
+      "file": "tamper-taste-gate-required.json",
+      "expectedCodes": [
+        "TASTE_GATE_REQUIRED"
+      ]
+    },
+    {
+      "id": "tamper-counts",
+      "description": "counts.verified inflated and rehashed",
+      "file": "tamper-counts.json",
+      "expectedCodes": [
+        "COUNT_MISMATCH"
+      ]
+    },
+    {
+      "id": "tamper-dirty-pass",
+      "description": "dirty subject plus PASS verdict with caps rewritten",
+      "file": "tamper-dirty-pass.json",
+      "expectedCodes": [
+        "VERDICT_CONTRADICTION",
+        "VERDICT_CAPS_MISMATCH"
+      ]
+    }
+  ]
+}

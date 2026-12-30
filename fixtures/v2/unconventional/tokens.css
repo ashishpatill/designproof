@@ -1,0 +1,10 @@
+:root {
+  --ink: #111111;
+  --paper: #f5d90a;
+  --paper-alt: #fff7c2;
+  --line: #111111;
+  --volt: oklch(0.82 0.15 95);
+  --pad: 16px;
+  --pad-lg: 24px;
+  --gap: 12px;
+}
