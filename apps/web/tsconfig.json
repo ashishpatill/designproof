@@ -32,6 +32,12 @@
       ],
       "@tell/design-skills/training-data-sink": [
         "../../packages/design-skills/src/training-data-sink.ts"
+      ],
+      "@tell/receipt": [
+        "../../packages/receipt/src"
+      ],
+      "@tell/trust": [
+        "../../packages/trust/src"
       ]
     },
     "allowJs": true,

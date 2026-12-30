@@ -10,7 +10,7 @@ loadEnvConfig(tellRoot);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["@tell/schema", "@tell/taste", "@tell/redesign", "@tell/core", "@tell/design-skills"],
+  transpilePackages: ["@tell/schema", "@tell/taste", "@tell/redesign", "@tell/core", "@tell/design-skills", "@tell/receipt", "@tell/trust"],
   modularizeImports: {
     "lucide-react": {
       transform: "lucide-react/dist/esm/icons/{{kebabCase member}}",
