@@ -1,9 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { HostedGenerateGate } from "@/components/shell/HostedGenerateGate";
 import { BillingStatusIsland } from "@/components/billing/BillingStatusIsland";
 import { reportBillingError } from "@/lib/billing/billing-events";
+import { authClient } from "@/lib/auth-client";
 import {
   DesignBrief,
   DesignFromFeaturesResponse,
@@ -34,6 +36,7 @@ import {
 } from "@tell/design-skills";
 import { DesignControls } from "@/components/design-controls";
 import { ProductShell } from "@/components/shell";
+import "./studio.css";
 import {
   DEFAULT_DESIGN_CONTROLS,
   accentHex,
@@ -101,6 +104,13 @@ const STAGE_DESCRIPTIONS: Record<string, string> = {
   refinement: "Polish, budgets, swap test",
 };
 
+function studioErrorText(message: string) {
+  if (/auth_required/i.test(message)) {
+    return "Sign in to run hosted generation. Free includes a daily hosted quota.";
+  }
+  return message;
+}
+
 export default function StudioPage() {
   const [productName, setProductName] = useState(DEFAULT_BRIEF.productName);
   const [tagline, setTagline] = useState(DEFAULT_BRIEF.tagline);
@@ -110,6 +120,7 @@ export default function StudioPage() {
   const [controls, setControls] = useState<DesignControlsValue>(controlsFromStudioPreset);
   const [magic, setMagic] = useState("");
   const [loading, setLoading] = useState(true);
+  const [authState, setAuthState] = useState<"loading" | "signed-in" | "signed-out">("loading");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<DesignResponse | null>(null);
   const [generation, setGeneration] = useState(0);
@@ -135,6 +146,35 @@ export default function StudioPage() {
       setTagline(fromQuery.slice(0, 120));
     }
     setControls(parseDesignControls(params, controlsFromStudioPreset()));
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await authClient.getSession();
+        if (cancelled) return;
+        if (data) {
+          setAuthState("signed-in");
+        } else {
+          setAuthState("signed-out");
+          setLoading(false);
+        }
+      } catch {
+        if (cancelled) return;
+        setAuthState("signed-out");
+        setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches) {
+      setViewport("390");
+    }
   }, []);
 
   const brief = useMemo(() => {
@@ -218,6 +258,7 @@ export default function StudioPage() {
   }, [brief, generateWith]);
 
   useEffect(() => {
+    if (authState !== "signed-in") return;
     let cancelled = false;
     const start = () => {
       if (!cancelled) void generateWith(brief, "create");
@@ -242,7 +283,7 @@ export default function StudioPage() {
       abortRef.current?.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [authState]);
 
   async function copyHtml() {
     if (!result?.previewHtml) return;
@@ -356,655 +397,910 @@ export default function StudioPage() {
     });
   }
 
+  const concept = result?.spec?.concept ?? currentConcept;
+  const currentStage = stagedRun.stages.find((s) => s.status === "in-review");
+  const allStagesApproved = stagedRun.stages.every((s) => s.status === "approved");
+  const approvedCount = stagedRun.stages.filter((s) => s.status === "approved").length;
+  const refinementBlocked = currentStage?.id === "refinement" && !refinementGate.ok;
+
   return (
     <ProductShell active="studio">
-    <div className="min-h-screen bg-bg text-text" data-testid="studio-page">
-      <div className="border-b border-border px-4 py-4 md:px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">Studio</p>
-        <h1 className="font-display text-xl font-semibold tracking-tight">Premium content-custom design</h1>
-        <p className="mt-1 max-w-2xl text-sm text-secondary">
-          Describe the product and taste. Specimens live on Showcase — Studio starts from your brief.
-        </p>
-      </div>
+      <div className="st-page" data-testid="studio-page">
+        <div className="st-shell">
+          <header className="st-head">
+            <div>
+              <p className="st-kicker">Studio</p>
+              <h1>Design a page that earns a second look.</h1>
+            </div>
+            <div className="st-head__side">
+              {authState === "signed-out" ? (
+                <Link className="st-head__auth" href="/auth/sign-in">
+                  Sign in
+                </Link>
+              ) : null}
+              <p className="st-head__lede">
+                Describe the product and the taste you want.{" "}
+                DesignProof matches the niche, routes the right skills, and renders
+                a page you can approve stage by stage — or redesign from the last
+                run.
+              </p>
+            </div>
+          </header>
 
-      <div className="mx-auto max-w-[1600px] px-4 pb-6 md:px-6">
-        <div className="mb-4">
-          <BillingStatusIsland />
-        </div>
-        <div className="rounded-card border border-border bg-surface p-6 text-sm" data-testid="staged-panel">
-          <h2 className="font-display text-lg font-semibold tracking-tight">Concept-first staged run</h2>
-          <p className="mt-1 text-sm text-secondary">Approve each stage before the next runs.</p>
-          <div className="mt-5 grid grid-cols-1 gap-6 text-sm lg:grid-cols-3">
-            {/* col1: Theme picker + concept card */}
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm">
-                  <span className="mb-1 block font-medium">Theme</span>
-                  <select
-                    className="w-full rounded border border-border bg-bg px-3 py-2 text-text outline-none focus-visible:border-accent"
-                    value={theme}
-                    onChange={(e) => setTheme(e.target.value)}
-                    data-testid="theme-select"
+          <div className="st-body">
+            <BillingStatusIsland />
+
+            <section
+              className="st-panel"
+              data-testid="staged-panel"
+              aria-labelledby="st-run-title"
+            >
+              <div className="st-panel__head">
+                <div>
+                  <p className="st-kicker st-kicker--small">The run</p>
+                  <h2 id="st-run-title">Concept-first staged run</h2>
+                </div>
+                <p className="st-panel__sub">
+                  Approve each stage before the next one runs.
+                </p>
+              </div>
+
+              <div className="st-stage-grid">
+                {/* Column 1 — theme and concept */}
+                <div className="st-col">
+                  <div className="st-theme">
+                    <label className="st-field" htmlFor="studio-theme">
+                      <span className="st-label">Theme</span>
+                      <select
+                        id="studio-theme"
+                        className="st-select"
+                        value={theme}
+                        onChange={(e) => setTheme(e.target.value)}
+                        data-testid="theme-select"
+                      >
+                        {themes.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {t.label}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <p className="st-help">{getTheme(theme)?.description}</p>
+                    <div className="st-swatches" role="group" aria-label="Theme palettes">
+                      {themes.map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          className="st-swatch"
+                          data-active={t.id === theme ? "true" : "false"}
+                          aria-pressed={t.id === theme}
+                          aria-label={`Use ${t.label} theme`}
+                          title={t.label}
+                          onClick={() => setTheme(t.id)}
+                        >
+                          <i style={{ background: t.paper }} aria-hidden />
+                          <i style={{ background: t.ink }} aria-hidden />
+                          <i style={{ background: t.brandAccent }} aria-hidden />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {concept ? (
+                    <div className="st-concept" data-testid="concept-card">
+                      <p className="st-concept__label">Direction</p>
+                      <p className="st-concept__one">{concept.oneLiner}</p>
+                      <dl className="st-concept__dl">
+                        <div>
+                          <dt>Metaphor</dt>
+                          <dd>{concept.metaphor}</dd>
+                        </div>
+                        <div>
+                          <dt>Rejects</dt>
+                          <dd>
+                            <ul>
+                              {concept.rejects.map((r) => (
+                                <li key={r}>{r}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Visible tests</dt>
+                          <dd>
+                            <ul>
+                              {concept.visibleTests.map((v) => (
+                                <li key={v}>{v}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+                  ) : null}
+                </div>
+
+                {/* Column 2 — staged run */}
+                <div className="st-col st-col--run">
+                  <div className="st-runhead">
+                    <h3>Staged run</h3>
+                    <span className="st-runhead__count">
+                      {approvedCount} of {stagedRun.stages.length} approved
+                    </span>
+                  </div>
+
+                  <div
+                    className="st-actionbar"
+                    data-empty={currentStage ? "false" : "true"}
                   >
-                    {themes.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.label}
+                    {allStagesApproved ? (
+                      <div>
+                        <p className="st-actionbar__label">Run complete</p>
+                        <p className="st-actionbar__name">All stages approved</p>
+                      </div>
+                    ) : currentStage ? (
+                      <div>
+                        <p className="st-actionbar__label">Current stage</p>
+                        <p className="st-actionbar__name">
+                          {currentStage.id}
+                          {STAGE_DESCRIPTIONS[currentStage.id] ? (
+                            <span className="st-actionbar__note st-actionbar__note--muted">
+                              {" "}
+                              — {STAGE_DESCRIPTIONS[currentStage.id]}
+                            </span>
+                          ) : null}
+                        </p>
+                        {currentStage.id === "brief" ? (
+                          <p className="st-actionbar__summary">
+                            {productName} — {tagline}
+                          </p>
+                        ) : currentStage.id === "concepts" && concept ? (
+                          <p className="st-actionbar__summary">{concept.oneLiner}</p>
+                        ) : currentStage.id === "art-direction" ? (
+                          <p className="st-actionbar__summary">
+                            {getTheme(theme)?.label ?? theme} · {controls.aestheticLean}
+                          </p>
+                        ) : null}
+                        {currentStage.id === "refinement" ? (
+                          <p
+                            className={
+                              refinementGate.ok
+                                ? "st-actionbar__note st-actionbar__note--muted"
+                                : "st-actionbar__note"
+                            }
+                            data-testid="refinement-verdict-inline"
+                          >
+                            Refinement proof: {refinementProof?.verdict ?? "not run"}
+                            {refinementGate.reason ? ` — ${refinementGate.reason}` : ""}
+                          </p>
+                        ) : null}
+                        {authState !== "signed-in" ? (
+                          <p className="st-actionbar__note st-actionbar__note--muted">
+                            Sign in to approve or reject stages.
+                          </p>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <div>
+                        <p className="st-actionbar__label">Waiting</p>
+                        <p className="st-actionbar__name">Start a run to begin.</p>
+                      </div>
+                    )}
+
+                    {!allStagesApproved ? (
+                      <div className="st-actionbar__btns">
+                        <button
+                          type="button"
+                          className="st-btn st-btn--primary st-btn--small"
+                          data-testid="stage-approve"
+                          disabled={!currentStage || refinementBlocked || authState !== "signed-in"}
+                          onClick={() => {
+                            if (!currentStage || refinementBlocked) return;
+                            try {
+                              setStagedRun(approveStage(stagedRun, currentStage.id));
+                            } catch {
+                              /* ignore */
+                            }
+                          }}
+                        >
+                          Approve
+                        </button>
+                        <button
+                          type="button"
+                          className="st-btn st-btn--danger st-btn--small"
+                          data-testid="stage-reject"
+                          disabled={!currentStage || authState !== "signed-in"}
+                          onClick={() => {
+                            if (!currentStage) return;
+                            try {
+                              setStagedRun(rejectStage(stagedRun, currentStage.id));
+                            } catch {
+                              /* ignore */
+                            }
+                          }}
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  {!allStagesApproved && refinementBlocked ? (
+                    <p
+                      className="st-actionbar__note"
+                      data-testid="refinement-approve-blocked"
+                      style={{ margin: "-0.35rem 0 0.85rem" }}
+                    >
+                      {refinementGate.reason ?? "Refinement proof must pass before approval."}
+                    </p>
+                  ) : null}
+
+                  <ol className="st-steplist">
+                    {stagedRun.stages.map((s, index) => {
+                      const isCurrent = s.status === "in-review";
+                      const desc = STAGE_DESCRIPTIONS[s.id] ?? "";
+                      return (
+                        <li
+                          key={s.id}
+                          className="st-step"
+                          data-active={isCurrent ? "true" : "false"}
+                          data-status={s.status}
+                        >
+                          <span className="st-step__num" aria-hidden>
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <div>
+                            <p className="st-step__name">{s.id}</p>
+                            <p className="st-step__desc">{desc}</p>
+                          </div>
+                          <span className="st-pill" data-status={s.status}>
+                            {s.status}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+
+                {/* Column 3 — swap test and proof */}
+                <div className="st-col st-col--proof">
+                  <div className="st-proofhead">
+                    <h3>Refinement proof</h3>
+                    <button
+                      type="button"
+                      className="st-btn st-btn--ghost st-btn--small"
+                      data-testid="btn-swap-test"
+                      disabled={swapLoading || !result?.spec}
+                      onClick={async () => {
+                        if (!result?.spec) return;
+                        setSwapLoading(true);
+                        setSwapError(null);
+                        try {
+                          const swappedBrief = buildSwappedBrief(result.spec.brief);
+                          const res = await fetch("/api/design", {
+                            method: "POST",
+                            headers: { "content-type": "application/json" },
+                            body: JSON.stringify({ brief: swappedBrief, theme }),
+                          });
+                          const raw = await res.json();
+                          if (!res.ok) {
+                            reportBillingError(res.status, raw as { code?: unknown; error?: unknown });
+                            throw new Error((raw as { error?: string }).error || "Swap failed");
+                          }
+                          const data = DesignFromFeaturesResponse.parse(raw);
+                          const original = {
+                            concept: result.spec.concept!,
+                            heroTitle: result.spec.sections[0]?.title ?? "",
+                            bodyCopy: result.spec.sections.map((s) => s.title + " " + s.body),
+                            ...swapStructuralFields(result.spec),
+                          };
+                          const swappedConcept = (data.spec.concept ?? {
+                            oneLiner: "",
+                            metaphor: "",
+                            rejects: [],
+                            visibleTests: [],
+                            siteKind: data.spec.brief.siteKind,
+                          }) as any;
+                          const swapped = {
+                            concept: swappedConcept,
+                            heroTitle: data.spec.sections[0]?.title ?? "",
+                            bodyCopy: data.spec.sections.map((s) => s.title + " " + s.body),
+                            ...swapStructuralFields(data.spec),
+                          };
+                          const r = swapTest(original, swapped);
+                          setSwapResult(r);
+                        } catch (e) {
+                          setSwapError(e instanceof Error ? e.message : "Swap failed");
+                        } finally {
+                          setSwapLoading(false);
+                        }
+                      }}
+                    >
+                      {swapLoading ? "Running…" : "Run swap test"}
+                    </button>
+                  </div>
+
+                  {swapError ? (
+                    <p className="st-error" role="alert">
+                      {swapError}
+                    </p>
+                  ) : null}
+
+                  {swapResult ? (
+                    <div className="st-swapresult" data-testid="swap-result">
+                      <p>
+                        <strong>{swapResult.passed ? "Passed" : "Failed"}</strong>{" "}
+                        · {Math.round(swapResult.changedRatio * 100)}% changed copy
+                      </p>
+                      <p className="st-swapresult__meta">
+                        {swapResult.gate === "string+structure"
+                          ? "String + structure gate"
+                          : "String-level gate (no structural signals supplied)"}
+                        : passes at ≥50% changed copy; structural signals must change when supplied.
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {result?.previewHtml ? (
+                    <div className="st-budget" data-testid="budget-result">
+                      {(() => {
+                        const report = checkPreviewBudgets(result.previewHtml);
+                        return (
+                          <>
+                            <p>
+                              <strong>Preview budgets:</strong>{" "}
+                              {report.passed ? "passed" : "failed"}
+                            </p>
+                            <ul>
+                              {report.findings.map((f) => (
+                                <li key={f.id}>
+                                  <span>{f.id}</span>
+                                  <span>
+                                    {f.ok ? "ok" : "fail"} — {f.detail}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        );
+                      })()}
+                    </div>
+                  ) : null}
+
+                  <div className="st-proof" data-testid="refinement-proof">
+                    <div className="st-proof__head">
+                      <p className="st-proof__title">Refinement result</p>
+                      {refinementProof ? (
+                        <span
+                          className="st-pill"
+                          data-status={refinementProof.verdict === "pass" ? "approved" : "in-review"}
+                        >
+                          {refinementProof.verdict}
+                        </span>
+                      ) : null}
+                    </div>
+                    {refinementProof ? (
+                      <>
+                        <p data-testid="refinement-proof-verdict">
+                          Verdict: <strong>{refinementProof.verdict}</strong>
+                        </p>
+                        <p data-testid="refinement-proof-swap">
+                          Swap: {refinementProof.swap.passed ? "passed" : "failed"} ·{" "}
+                          {Math.round(refinementProof.swap.changedRatio * 100)}% changed ·{" "}
+                          {refinementProof.swap.gate === "string+structure"
+                            ? "string + structure"
+                            : "string only"}
+                        </p>
+                        {refinementProof.swap.structural.sectionOrder ? (
+                          <p
+                            className="st-proof__detail"
+                            data-testid="refinement-proof-structure"
+                          >
+                            sectionOrder:{" "}
+                            {refinementProof.swap.structural.sectionOrder.changed
+                              ? "changed"
+                              : "unchanged"}{" "}
+                            — {refinementProof.swap.structural.sectionOrder.detail}
+                          </p>
+                        ) : null}
+                        {refinementProof.swap.structural.firstScreenDevice ? (
+                          <p
+                            className="st-proof__detail"
+                            data-testid="refinement-proof-device"
+                          >
+                            firstScreenDevice:{" "}
+                            {refinementProof.swap.structural.firstScreenDevice.changed
+                              ? "changed"
+                              : "unchanged"}{" "}
+                            — {refinementProof.swap.structural.firstScreenDevice.detail}
+                          </p>
+                        ) : null}
+                        <p data-testid="refinement-proof-budget">
+                          Budgets:{" "}
+                          {refinementProof.budgets
+                            ? refinementProof.budgets.passed
+                              ? "passed"
+                              : "failed"
+                            : "not measured (no preview HTML)"}
+                        </p>
+                        {refinementProof.reasons.length > 0 ? (
+                          <ul data-testid="refinement-proof-reasons">
+                            {refinementProof.reasons.map((reason) => (
+                              <li key={reason}>{reason}</li>
+                            ))}
+                          </ul>
+                        ) : null}
+                        <p
+                          className="st-proof__remote"
+                          data-testid="refinement-proof-remote"
+                        >
+                          Remote verify: unavailable — {refinementProof.remoteVerify.reason}
+                        </p>
+                      </>
+                    ) : (
+                      <p data-testid="refinement-proof-empty">
+                        Run a draft first, then test whether this direction still
+                        holds when the brief is swapped.
+                      </p>
+                    )}
+                  </div>
+
+                  {result?.spec?.concept ? (
+                    <div className="st-motion" data-testid="motion-review">
+                      {(() => {
+                        const mr = motionReviewFor(result.spec.concept, result.spec.taste);
+                        return (
+                          <>
+                            <p className="st-motion__label">Motion review</p>
+                            <p>{mr.idea}</p>
+                            <p>
+                              {mr.after} → {mr.before}
+                            </p>
+                            <p>{mr.keyInteraction}</p>
+                          </>
+                        );
+                      })()}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            </section>
+
+            <div className="st-workspace">
+              <aside className="st-controls" data-testid="studio-controls">
+                <div className="st-controls__head">
+                  <p className="st-kicker st-kicker--small">Brief</p>
+                  <h2>Features and taste</h2>
+                  <p>
+                    Set the product story and the controls. DesignProof uses these
+                    instead of a template gallery.
+                  </p>
+                </div>
+
+                <label className="st-field">
+                  <span className="st-label">Product name</span>
+                  <input
+                    className="st-input"
+                    value={productName}
+                    onChange={(e) => setProductName(e.target.value)}
+                    data-testid="input-product"
+                  />
+                </label>
+
+                <label className="st-field">
+                  <span className="st-label">Tagline</span>
+                  <input
+                    className="st-input"
+                    value={tagline}
+                    onChange={(e) => setTagline(e.target.value)}
+                    data-testid="input-tagline"
+                  />
+                </label>
+
+                <label className="st-field">
+                  <span className="st-label">Audience</span>
+                  <input
+                    className="st-input"
+                    value={audience}
+                    onChange={(e) => setAudience(e.target.value)}
+                    data-testid="input-audience"
+                  />
+                </label>
+
+                <label className="st-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={lockSiteKind}
+                    onChange={(e) => setLockSiteKind(e.target.checked)}
+                    data-testid="input-lock-sitekind"
+                  />
+                  <span>Lock site kind (disable auto-detect)</span>
+                </label>
+
+                <label className="st-field">
+                  <span className="st-label">Features (one per line: Name — description)</span>
+                  <textarea
+                    className="st-textarea st-textarea--mono"
+                    value={featuresText}
+                    onChange={(e) => setFeaturesText(e.target.value)}
+                    data-testid="input-features"
+                  />
+                </label>
+
+                <div className="st-taste">
+                  <div>
+                    <span className="st-label">Taste controls</span>
+                    <p className="st-help">
+                      Shape the surface. These replace third-party starter themes.
+                    </p>
+                  </div>
+                  <DesignControls layout="sidebar" value={controls} onChange={setControls} />
+                  {/* Hidden native selects keep existing e2e/testids stable */}
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.siteKind}
+                    onChange={(e) =>
+                      setControls((c) => ({ ...c, siteKind: e.target.value as SiteKind }))
+                    }
+                    data-testid="input-sitekind"
+                  >
+                    {SURFACE_OPTIONS_FULL_VALUES.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
                       </option>
                     ))}
                   </select>
-                </label>
-                <p className="mt-1 text-secondary">{getTheme(theme)?.description}</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {themes.map((t) => (
-                    <span
-                      key={t.id}
-                      className="inline-flex items-center gap-1 rounded border border-border px-2 py-1"
-                      title={t.label}
-                    >
-                      <span className="h-3 w-3 rounded-full" style={{ background: t.paper }} />
-                      <span className="h-3 w-3 rounded-full" style={{ background: t.ink }} />
-                      <span className="h-3 w-3 rounded-full" style={{ background: t.brandAccent }} />
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {result?.spec?.concept || currentConcept ? (
-                <div className="space-y-1" data-testid="concept-card">
-                  <p>
-                    <strong className="text-text">One-liner:</strong> {(result?.spec?.concept ?? currentConcept)!.oneLiner}
-                  </p>
-                  <p>
-                    <strong className="text-text">Metaphor:</strong> {(result?.spec?.concept ?? currentConcept)!.metaphor}
-                  </p>
-                  <p className="font-medium text-text">Rejects</p>
-                  <ul className="list-disc pl-4">
-                    {(result?.spec?.concept ?? currentConcept)!.rejects.map((r) => (
-                      <li key={r}>{r}</li>
-                    ))}
-                  </ul>
-                  <p className="font-medium text-text">Visible tests</p>
-                  <ul className="list-disc pl-4">
-                    {(result?.spec?.concept ?? currentConcept)!.visibleTests.map((v) => (
-                      <li key={v}>{v}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-            </div>
-
-            {/* col2: Staged run stepper */}
-            <div className="space-y-2">
-              <p className="font-medium text-text">Staged run</p>
-              <ul className="space-y-2">
-                {stagedRun.stages.map((s) => {
-                  const isCurrent = s.status === "in-review";
-                  const desc = STAGE_DESCRIPTIONS[s.id] ?? "";
-                  const pillClass =
-                    s.status === "approved"
-                      ? "bg-accent text-white"
-                      : s.status === "in-review"
-                      ? "border border-accent text-accent"
-                      : "text-muted border border-border";
-                  return (
-                    <li
-                      key={s.id}
-                      className={`flex items-center justify-between gap-2 rounded border p-2 ${
-                        isCurrent ? "border-accent" : "border-border"
-                      }`}
-                    >
-                      <div className="min-w-0">
-                        <p className="font-medium text-text">{s.id}</p>
-                        <p className="text-xs text-secondary">{desc}</p>
-                      </div>
-                      <span className={`shrink-0 rounded px-2 py-0.5 text-xs font-mono ${pillClass}`}>
-                        {s.status}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-              {(() => {
-                const current = stagedRun.stages.find((s) => s.status === "in-review")?.id;
-                const allApproved = stagedRun.stages.every((s) => s.status === "approved");
-                if (allApproved) {
-                  return <p className="text-text">All stages approved</p>;
-                }
-                const refinementBlocked = current === "refinement" && !refinementGate.ok;
-                return (
-                  <div className="space-y-2">
-                    {current === "refinement" ? (
-                      <p
-                        className={refinementGate.ok ? "text-xs text-secondary" : "text-xs text-drift"}
-                        data-testid="refinement-verdict-inline"
-                      >
-                        Refinement proof: {refinementProof?.verdict ?? "not run"}
-                        {refinementGate.reason ? ` — ${refinementGate.reason}` : ""}
-                      </p>
-                    ) : null}
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        className="rounded border border-border px-4 py-2 text-sm font-semibold disabled:opacity-50"
-                        data-testid="stage-approve"
-                        disabled={!current || refinementBlocked}
-                        onClick={() => {
-                          if (!current || refinementBlocked) return;
-                          try {
-                            setStagedRun(approveStage(stagedRun, current));
-                          } catch {
-                            /* ignore */
-                          }
-                        }}
-                      >
-                        Approve
-                      </button>
-                      <button
-                        type="button"
-                        className="rounded border border-border px-4 py-2 text-sm font-semibold disabled:opacity-50"
-                        data-testid="stage-reject"
-                        disabled={!current}
-                        onClick={() => {
-                          if (!current) return;
-                          try {
-                            setStagedRun(rejectStage(stagedRun, current));
-                          } catch {
-                            /* ignore */
-                          }
-                        }}
-                      >
-                        Reject
-                      </button>
-                    </div>
-                    {refinementBlocked ? (
-                      <p className="text-xs text-drift" data-testid="refinement-approve-blocked">
-                        {refinementGate.reason ?? "Refinement proof must pass before approval."}
-                      </p>
-                    ) : null}
-                  </div>
-                );
-              })()}
-            </div>
-
-            {/* col3: Swap test + budgets + motion review */}
-            <div className="space-y-4">
-              <div className="space-y-1">
-                <button
-                  type="button"
-                  className="rounded border border-border px-4 py-2 text-sm font-semibold disabled:opacity-50"
-                  data-testid="btn-swap-test"
-                  disabled={swapLoading || !result?.spec}
-                  onClick={async () => {
-                    if (!result?.spec) return;
-                    setSwapLoading(true);
-                    setSwapError(null);
-                    try {
-                      const swappedBrief = buildSwappedBrief(result.spec.brief);
-                      const res = await fetch("/api/design", {
-                        method: "POST",
-                        headers: { "content-type": "application/json" },
-                        body: JSON.stringify({ brief: swappedBrief, theme }),
-                      });
-                      const raw = await res.json();
-                      if (!res.ok) {
-                        reportBillingError(res.status, raw as { code?: unknown; error?: unknown });
-                        throw new Error((raw as { error?: string }).error || "Swap failed");
-                      }
-                      const data = DesignFromFeaturesResponse.parse(raw);
-                      const original = {
-                        concept: result.spec.concept!,
-                        heroTitle: result.spec.sections[0]?.title ?? "",
-                        bodyCopy: result.spec.sections.map((s) => s.title + " " + s.body),
-                        ...swapStructuralFields(result.spec),
-                      };
-                      const swappedConcept = (data.spec.concept ?? {
-                        oneLiner: "",
-                        metaphor: "",
-                        rejects: [],
-                        visibleTests: [],
-                        siteKind: data.spec.brief.siteKind,
-                      }) as any;
-                      const swapped = {
-                        concept: swappedConcept,
-                        heroTitle: data.spec.sections[0]?.title ?? "",
-                        bodyCopy: data.spec.sections.map((s) => s.title + " " + s.body),
-                        ...swapStructuralFields(data.spec),
-                      };
-                      const r = swapTest(original, swapped);
-                      setSwapResult(r);
-                    } catch (e) {
-                      setSwapError(e instanceof Error ? e.message : "Swap failed");
-                    } finally {
-                      setSwapLoading(false);
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.businessGoal}
+                    onChange={(e) =>
+                      setControls((c) => ({
+                        ...c,
+                        businessGoal: e.target.value as DesignControlsValue["businessGoal"],
+                      }))
                     }
-                  }}
-                >
-                  {swapLoading ? "Running…" : "Swap test"}
-                </button>
-                {swapError ? <p className="text-drift">{swapError}</p> : null}
-                {swapResult ? (
-                  <div data-testid="swap-result">
-                    <p>{swapResult.passed ? "passed" : "failed"}</p>
-                    <p>{Math.round(swapResult.changedRatio * 100)}%</p>
-                    <p className="text-xs text-secondary">
-                      {swapResult.gate === "string+structure"
-                        ? "String + structure gate"
-                        : "String-level gate (no structural signals supplied)"}
-                      : passes at ≥50% changed copy; structural signals must change when supplied.
+                    data-testid="input-goal"
+                  >
+                    {["demos", "leads", "trust", "sales", "activation"].map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.density}
+                    data-testid="taste-density"
+                    onChange={(e) =>
+                      setControls((c) => ({ ...c, density: e.target.value as Density }))
+                    }
+                  >
+                    {["sparse", "balanced", "information-rich"].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.motion}
+                    data-testid="taste-motion"
+                    onChange={(e) =>
+                      setControls((c) => ({ ...c, motion: e.target.value as MotionLevel }))
+                    }
+                  >
+                    {["none", "subtle-micro", "light-scroll-reveals", "scroll-narrative", "immersive"].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.aestheticLean}
+                    data-testid="taste-lean"
+                    onChange={(e) =>
+                      setControls((c) => ({
+                        ...c,
+                        aestheticLean: e.target.value as AestheticLean,
+                      }))
+                    }
+                  >
+                    {["minimal-clean", "conversion-sharp", "system-crafted", "refined-story"].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.colorMood}
+                    data-testid="taste-color"
+                    onChange={(e) =>
+                      setControls((c) => ({ ...c, colorMood: e.target.value as ColorMood }))
+                    }
+                  >
+                    {["neutral-professional", "soft-brand-accent", "dark-premium", "light-airy"].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.typographyWeight}
+                    data-testid="taste-type"
+                    onChange={(e) =>
+                      setControls((c) => ({
+                        ...c,
+                        typographyWeight: e.target.value as TypeWeight,
+                      }))
+                    }
+                  >
+                    {["light-elegant", "medium-modern", "bold-confident"].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="sr-only"
+                    aria-hidden
+                    tabIndex={-1}
+                    value={controls.roundingDepth}
+                    data-testid="taste-rounding"
+                    onChange={(e) =>
+                      setControls((c) => ({
+                        ...c,
+                        roundingDepth: e.target.value as RoundingDepth,
+                      }))
+                    }
+                  >
+                    {["sharp", "soft", "soft-elevation"].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="st-taste__meta">
+                    Accent {accentHex(controls.accentToken)} · fidelity {controls.fidelity}
+                  </p>
+                </div>
+
+                <div className="st-field">
+                  <label className="st-field">
+                    <span className="st-label">Magic edit</span>
+                    <textarea
+                      className="st-textarea st-textarea--magic"
+                      placeholder="e.g. redesign as dashboard, minimal-clean, no motion"
+                      value={magic}
+                      onChange={(e) => setMagic(e.target.value)}
+                      data-testid="input-magic"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="st-btn st-btn--ghost st-btn--wide"
+                    onClick={applyMagic}
+                    disabled={loading || authState !== "signed-in"}
+                    data-testid="btn-magic"
+                  >
+                    Apply magic edit
+                  </button>
+                </div>
+
+                <HostedGenerateGate />
+
+                <div className="st-actions">
+                  {authState === "signed-out" ? (
+                    <Link
+                      className="st-btn st-btn--primary st-btn--wide"
+                      href="/auth/sign-in"
+                      data-testid="btn-generate"
+                    >
+                      Sign in to generate
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      className="st-btn st-btn--primary st-btn--wide"
+                      onClick={() => void generate()}
+                      disabled={loading}
+                      aria-busy={loading}
+                      data-testid="btn-generate"
+                    >
+                      {loading ? (
+                        <>
+                          <span className="st-btn__spinner" aria-hidden />
+                          Generating…
+                        </>
+                      ) : generation === 0 ? (
+                        "Generate from scratch"
+                      ) : (
+                        "Redesign from features"
+                      )}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="st-btn st-btn--ghost st-btn--wide"
+                    onClick={() => void copyHtml()}
+                    disabled={!result?.previewHtml || loading}
+                    data-testid="btn-copy-html"
+                  >
+                    {copyState === "copied"
+                      ? "Copied"
+                      : copyState === "failed"
+                        ? "Copy failed"
+                        : "Copy HTML"}
+                  </button>
+                </div>
+
+                {error ? (
+                  <p className="st-error" role="alert" data-testid="studio-error">
+                    {studioErrorText(error)}
+                  </p>
+                ) : null}
+
+              </aside>
+
+              <section className="st-preview" data-testid="studio-canvas" aria-label="Design preview">
+                <div className="st-preview__bar" data-testid="viewport-bar">
+                  <div>
+                    <p className="st-kicker st-kicker--small">Canvas</p>
+                    <h3>Preview</h3>
+                  </div>
+                  <div className="st-seg" role="group" aria-label="Preview width">
+                    {(
+                      [
+                        ["390", "Mobile"],
+                        ["768", "Tablet"],
+                        ["1280", "Desktop"],
+                      ] as const
+                    ).map(([w, label]) => (
+                      <button
+                        key={w}
+                        type="button"
+                        data-active={viewport === w ? "true" : "false"}
+                        aria-pressed={viewport === w}
+                        onClick={() => setViewport(w)}
+                        data-testid={`viewport-${label.toLowerCase()}`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {loading && !result ? (
+                  <div className="st-canvas-empty" role="status" aria-live="polite">
+                    <span className="st-spinner" aria-hidden />
+                    <h4>Rendering a preview from your brief</h4>
+                    <p>
+                      DesignProof is matching the niche and shaping the first
+                      surface. The stage list stays at the brief until you approve it.
                     </p>
                   </div>
-                ) : null}
-              </div>
+                ) : result?.previewHtml ? (
+                  <div className="st-preview__wrap" data-testid="preview-frame-wrap">
+                    <div
+                      className="st-preview__stage"
+                      style={{ ["--st-preview-w" as string]: `${viewport}px` }}
+                    >
+                      <iframe
+                        title="Design preview"
+                        style={{ maxWidth: `${viewport}px` }}
+                        srcDoc={result.previewHtml}
+                        data-testid="preview-frame"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="st-canvas-empty">
+                    <div className="st-canvas-empty__mark" aria-hidden>
+                      01
+                    </div>
+                    <h4>Your preview lands here</h4>
+                    <p>
+                      Set the brief and taste, then generate. Nothing is applied to
+                      your project until you copy it.
+                    </p>
+                    <p className="st-empty-hint">⌘/Ctrl + Enter runs a new generation</p>
+                  </div>
+                )}
+              </section>
+            </div>
 
-              {result?.previewHtml ? (
-                <div data-testid="budget-result">
-                  {(() => {
-                    const report = checkPreviewBudgets(result.previewHtml);
-                    return (
-                      <>
-                        <p>Overall: {report.passed ? "passed" : "failed"}</p>
-                        <ul className="list-disc pl-4">
-                          {report.findings.map((f) => (
-                            <li key={f.id}>
-                              {f.id}: {f.ok ? "ok" : "fail"} — {f.detail}
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    );
-                  })()}
+            {result?.spec ? (
+              <section className="st-panel st-metapanel" data-testid="studio-meta" aria-label="Run details">
+                <div className="st-panel__head">
+                  <div>
+                    <p className="st-kicker st-kicker--small">Run details</p>
+                    <h2>What this run used</h2>
+                  </div>
+                  <p className="st-panel__sub">
+                    Site kind, routed skills and the build record for this generation.
+                  </p>
                 </div>
-              ) : null}
+                <div className="st-metagrid">
+                  <div className="st-metagroup">
+                    <p data-testid="meta-summary">
+                      <strong>Summary:</strong> {result.spec.summary}
+                    </p>
+                    <dl className="st-metafacts">
+                      <div>
+                        <dt>Site kind</dt>
+                        <dd data-testid="meta-sitekind">{result.spec.brief.siteKind}</dd>
+                      </div>
+                      <div>
+                        <dt>Direction</dt>
+                        <dd data-testid="meta-direction">{result.spec.tellDirectionId}</dd>
+                      </div>
+                      <div>
+                        <dt>Generation</dt>
+                        <dd data-testid="meta-generation">{generation}</dd>
+                      </div>
+                    </dl>
+                    <div className="st-metablock">
+                      <p className="st-metagroup__label">Sections</p>
+                      <p data-testid="meta-sections">
+                        {result.spec.sections.map((s) => s.kind).join(", ")}
+                      </p>
+                    </div>
+                    <div className="st-metablock">
+                      <p className="st-metagroup__label">Motion</p>
+                      <p data-testid="meta-motion-packs">
+                        {result.spec.motionPacks.length
+                          ? result.spec.motionPacks.map((id) => getMotionPack(id).title).join(", ")
+                          : "static specimen only"}
+                      </p>
+                      <p data-testid="meta-motion-seek" className="st-mono">
+                        {result.spec.specimenMotion?.seek.global}{" "}
+                        {result.spec.specimenMotion?.seek.signature}
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="space-y-1" data-testid="refinement-proof">
-                <p className="font-medium text-text">Refinement proof</p>
-                {refinementProof ? (
-                  <>
-                    <p data-testid="refinement-proof-verdict">
-                      Verdict: <strong>{refinementProof.verdict}</strong>
-                    </p>
-                    <p data-testid="refinement-proof-swap">
-                      Swap: {refinementProof.swap.passed ? "passed" : "failed"} ·{" "}
-                      {Math.round(refinementProof.swap.changedRatio * 100)}% changed ·{" "}
-                      {refinementProof.swap.gate === "string+structure"
-                        ? "string + structure"
-                        : "string only"}
-                    </p>
-                    {refinementProof.swap.structural.sectionOrder ? (
-                      <p className="text-xs text-secondary" data-testid="refinement-proof-structure">
-                        sectionOrder:{" "}
-                        {refinementProof.swap.structural.sectionOrder.changed ? "changed" : "unchanged"} —{" "}
-                        {refinementProof.swap.structural.sectionOrder.detail}
-                      </p>
-                    ) : null}
-                    {refinementProof.swap.structural.firstScreenDevice ? (
-                      <p className="text-xs text-secondary" data-testid="refinement-proof-device">
-                        firstScreenDevice:{" "}
-                        {refinementProof.swap.structural.firstScreenDevice.changed ? "changed" : "unchanged"} —{" "}
-                        {refinementProof.swap.structural.firstScreenDevice.detail}
-                      </p>
-                    ) : null}
-                    <p data-testid="refinement-proof-budget">
-                      Budgets:{" "}
-                      {refinementProof.budgets
-                        ? refinementProof.budgets.passed
-                          ? "passed"
-                          : "failed"
-                        : "not measured (no preview HTML)"}
-                    </p>
-                    {refinementProof.reasons.length > 0 ? (
-                      <ul className="list-disc pl-4 text-xs text-drift" data-testid="refinement-proof-reasons">
-                        {refinementProof.reasons.map((reason) => (
-                          <li key={reason}>{reason}</li>
+                  <div className="st-metagroup">
+                    <div className="st-metablock">
+                      <p className="st-metagroup__label">Routed skills</p>
+                      <div className="st-taglist" data-testid="meta-skills">
+                        {result.spec.routedSkills.map((skill) => (
+                          <span key={skill}>{skill}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <details className="st-runhints">
+                      <summary>
+                        <span>Run hints ({result.spec.customizationHints.length})</span>
+                        <span className="st-runhints__hint">Research and craft notes for this generation.</span>
+                      </summary>
+                      <ul data-testid="meta-hints">
+                        {result.spec.customizationHints.map((h) => (
+                          <li key={h}>{h}</li>
                         ))}
                       </ul>
-                    ) : null}
-                    <p className="text-xs text-secondary" data-testid="refinement-proof-remote">
-                      Remote verify: unavailable — {refinementProof.remoteVerify.reason}
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-xs text-secondary" data-testid="refinement-proof-empty">
-                    Run the swap test to evaluate refinement proof. No remote MCP verify call is made from the browser.
-                  </p>
-                )}
-              </div>
-
-              {result?.spec?.concept ? (
-                <div data-testid="motion-review">
-                  {(() => {
-                    const mr = motionReviewFor(result.spec.concept, result.spec.taste);
-                    return (
-                      <>
-                        <p>{mr.idea}</p>
-                        <p>
-                          {mr.after} → {mr.before}
-                        </p>
-                        <p>{mr.keyInteraction}</p>
-                      </>
-                    );
-                  })()}
+                    </details>
+                  </div>
                 </div>
-              ) : null}
-            </div>
+              </section>
+            ) : null}
           </div>
         </div>
       </div>
-
-
-      <div className="mx-auto grid max-w-[1600px] gap-4 p-4 md:grid-cols-[380px_1fr] md:p-6">
-        <aside className="space-y-4 rounded-card border border-border bg-surface p-4" data-testid="studio-controls">
-          <p className="text-xs text-secondary">
-            Features and taste controls — not a template gallery.
-          </p>
-
-          <label className="block text-sm">
-            <span className="mb-1 block font-medium">Product name</span>
-            <input
-              className="w-full rounded border border-border bg-bg px-3 py-2 text-text outline-none focus-visible:border-accent"
-              value={productName}
-              onChange={(e) => setProductName(e.target.value)}
-              data-testid="input-product"
-            />
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1 block font-medium">Tagline</span>
-            <input
-              className="w-full rounded border border-border bg-bg px-3 py-2 text-text outline-none focus-visible:border-accent"
-              value={tagline}
-              onChange={(e) => setTagline(e.target.value)}
-              data-testid="input-tagline"
-            />
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1 block font-medium">Audience</span>
-            <input
-              className="w-full rounded border border-border bg-bg px-3 py-2 text-text outline-none focus-visible:border-accent"
-              value={audience}
-              onChange={(e) => setAudience(e.target.value)}
-              data-testid="input-audience"
-            />
-          </label>
-
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={lockSiteKind}
-              onChange={(e) => setLockSiteKind(e.target.checked)}
-              data-testid="input-lock-sitekind"
-            />
-            Lock site kind (disable auto-detect)
-          </label>
-
-          <label className="block text-sm">
-            <span className="mb-1 block font-medium">Features (one per line: Name — description)</span>
-            <textarea
-              className="min-h-[140px] w-full rounded border border-border bg-bg px-3 py-2 font-mono text-xs text-text outline-none focus-visible:border-accent"
-              value={featuresText}
-              onChange={(e) => setFeaturesText(e.target.value)}
-              data-testid="input-features"
-            />
-          </label>
-
-          <fieldset className="space-y-2 border-t border-border pt-3">
-            <legend className="text-sm font-semibold">Taste Controls</legend>
-            <DesignControls layout="sidebar" value={controls} onChange={setControls} />
-            {/* Hidden native selects keep existing e2e/testids stable */}
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.siteKind}
-              onChange={(e) => setControls((c) => ({ ...c, siteKind: e.target.value as SiteKind }))}
-              data-testid="input-sitekind"
-            >
-              {SURFACE_OPTIONS_FULL_VALUES.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.businessGoal}
-              onChange={(e) =>
-                setControls((c) => ({
-                  ...c,
-                  businessGoal: e.target.value as DesignControlsValue["businessGoal"],
-                }))
-              }
-              data-testid="input-goal"
-            >
-              {["demos", "leads", "trust", "sales", "activation"].map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.density}
-              data-testid="taste-density"
-              onChange={(e) => setControls((c) => ({ ...c, density: e.target.value as Density }))}
-            >
-              {["sparse", "balanced", "information-rich"].map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.motion}
-              data-testid="taste-motion"
-              onChange={(e) => setControls((c) => ({ ...c, motion: e.target.value as MotionLevel }))}
-            >
-              {["none", "subtle-micro", "light-scroll-reveals", "scroll-narrative", "immersive"].map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.aestheticLean}
-              data-testid="taste-lean"
-              onChange={(e) => setControls((c) => ({ ...c, aestheticLean: e.target.value as AestheticLean }))}
-            >
-              {["minimal-clean", "conversion-sharp", "system-crafted", "refined-story"].map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.colorMood}
-              data-testid="taste-color"
-              onChange={(e) => setControls((c) => ({ ...c, colorMood: e.target.value as ColorMood }))}
-            >
-              {["neutral-professional", "soft-brand-accent", "dark-premium", "light-airy"].map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.typographyWeight}
-              data-testid="taste-type"
-              onChange={(e) => setControls((c) => ({ ...c, typographyWeight: e.target.value as TypeWeight }))}
-            >
-              {["light-elegant", "medium-modern", "bold-confident"].map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-            <select
-              className="sr-only"
-              aria-hidden
-              tabIndex={-1}
-              value={controls.roundingDepth}
-              data-testid="taste-rounding"
-              onChange={(e) => setControls((c) => ({ ...c, roundingDepth: e.target.value as RoundingDepth }))}
-            >
-              {["sharp", "soft", "soft-elevation"].map((o) => (
-                <option key={o} value={o}>
-                  {o}
-                </option>
-              ))}
-            </select>
-            <p className="font-mono text-[0.65rem] text-secondary">
-              Accent {accentHex(controls.accentToken)} · fidelity {controls.fidelity}
-            </p>
-          </fieldset>
-
-          <label className="block text-sm">
-            <span className="mb-1 block font-medium">Magic edit</span>
-            <textarea
-              className="min-h-[72px] w-full rounded border border-border bg-bg px-3 py-2 text-sm text-text outline-none focus-visible:border-accent"
-              placeholder="e.g. redesign as dashboard, minimal-clean, no motion"
-              value={magic}
-              onChange={(e) => setMagic(e.target.value)}
-              data-testid="input-magic"
-            />
-          </label>
-
-          <HostedGenerateGate />
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="rounded bg-accent px-3 py-2 text-sm font-semibold text-white transition hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
-              onClick={() => void generate()}
-              disabled={loading}
-              data-testid="btn-generate"
-            >
-              {loading ? "Generating…" : generation === 0 ? "Generate from scratch" : "Redesign from features"}
-            </button>
-            <button
-              type="button"
-              className="rounded border border-border px-3 py-2 text-sm font-semibold transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
-              onClick={applyMagic}
-              disabled={loading}
-              data-testid="btn-magic"
-            >
-              Apply magic edit
-            </button>
-            <button
-              type="button"
-              className="rounded border border-border px-3 py-2 text-sm font-semibold transition hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50"
-              onClick={() => void copyHtml()}
-              disabled={!result?.previewHtml || loading}
-              data-testid="btn-copy-html"
-            >
-              {copyState === "copied" ? "Copied" : copyState === "failed" ? "Copy failed" : "Copy HTML"}
-            </button>
-          </div>
-
-          {error ? (
-            <p className="text-sm text-drift" data-testid="studio-error">
-              {error}
-            </p>
-          ) : null}
-
-          {result?.spec ? (
-            <div className="space-y-2 border-t border-border pt-3 text-xs text-secondary" data-testid="studio-meta">
-              <p data-testid="meta-summary">
-                <strong className="text-text">Summary:</strong> {result.spec.summary}
-              </p>
-              <p data-testid="meta-sitekind">
-                <strong className="text-text">Site kind:</strong> {result.spec.brief.siteKind}
-              </p>
-              <p data-testid="meta-skills">
-                <strong className="text-text">Routed skills:</strong> {result.spec.routedSkills.join(", ")}
-              </p>
-              <p data-testid="meta-motion-packs">
-                <strong className="text-text">Motion packs:</strong>{" "}
-                {result.spec.motionPacks.length
-                  ? result.spec.motionPacks.map((id) => getMotionPack(id).title).join(", ")
-                  : "static specimen only"}
-              </p>
-              <p data-testid="meta-motion-seek">
-                <strong className="text-text">Seek contract:</strong>{" "}
-                {result.spec.specimenMotion?.seek.global} {result.spec.specimenMotion?.seek.signature}
-              </p>
-              <p data-testid="meta-sections">
-                <strong className="text-text">Sections:</strong> {result.spec.sections.map((s) => s.kind).join(", ")}
-              </p>
-              <p data-testid="meta-direction">
-                <strong className="text-text">Direction:</strong> {result.spec.tellDirectionId}
-              </p>
-              <p data-testid="meta-generation">
-                <strong className="text-text">Generation:</strong> {generation}
-              </p>
-              <ul className="list-disc pl-4" data-testid="meta-hints">
-                {result.spec.customizationHints.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-        </aside>
-
-        <section className="overflow-hidden rounded-card border border-border bg-surface" data-testid="studio-canvas">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2" data-testid="viewport-bar">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-secondary">Preview</p>
-            <div className="flex gap-1">
-              {(
-                [
-                  ["390", "Mobile"],
-                  ["768", "Tablet"],
-                  ["1280", "Desktop"],
-                ] as const
-              ).map(([w, label]) => (
-                <button
-                  key={w}
-                  type="button"
-                  className={`rounded px-2 py-1 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                    viewport === w ? "bg-accent text-white" : "border border-border text-secondary hover:border-accent hover:text-accent"
-                  }`}
-                  onClick={() => setViewport(w)}
-                  data-testid={`viewport-${label.toLowerCase()}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-          {loading && !result ? (
-            <div className="flex h-[50vh] items-center justify-center text-sm text-secondary">Generating…</div>
-          ) : result?.previewHtml ? (
-            <div className="overflow-auto bg-bg p-3" data-testid="preview-frame-wrap">
-              <iframe
-                title="Design preview"
-                className="mx-auto min-h-[70vh] w-full rounded border border-border bg-white"
-                style={{ maxWidth: `${viewport}px` }}
-                srcDoc={result.previewHtml}
-                data-testid="preview-frame"
-              />
-            </div>
-          ) : (
-            <div className="flex h-[50vh] items-center justify-center text-sm text-secondary">Generate a design to preview</div>
-          )}
-        </section>
-      </div>
-
-
-    </div>
     </ProductShell>
   );
 }

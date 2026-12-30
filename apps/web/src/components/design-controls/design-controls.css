@@ -231,6 +231,11 @@
 
 /* Mobile: wrap chips; collapse Motion/Density into More affordance */
 @media (max-width: 40rem) {
+  .tell-dc__chip {
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
+  }
+
   .tell-dc--compact .tell-dc__chip--desktop {
     display: none;
   }

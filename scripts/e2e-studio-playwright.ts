@@ -8,7 +8,7 @@ import { chromium, type APIRequestContext, type Page } from "playwright";
 const BASE = process.env.TELL_E2E_BASE ?? "http://localhost:3000";
 
 async function assertText(page: Page, selector: string, includes: string) {
-  const text = await page.locator(selector).innerText();
+  const text = (await page.locator(selector).textContent()) ?? "";
   if (!text.toLowerCase().includes(includes.toLowerCase())) {
     throw new Error(`Expected ${selector} to include "${includes}", got: ${text.slice(0, 240)}`);
   }

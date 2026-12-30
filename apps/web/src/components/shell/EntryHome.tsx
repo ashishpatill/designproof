@@ -63,9 +63,9 @@ export function EntryHome({
         </div>
         <h1 className="tell-home__title">What do you want to design?</h1>
         <p className="tell-home__sub">
-          Name the product story. Shape the surface with DesignProof's own controls — never third-party brands.
-          Create a site from a brief — DesignProof matches the niche, runs research routing, and shows a preview before you
-          touch anything. Or paste a live URL to diagnose tells.
+          Describe the product and the surface you want. DesignProof matches the
+          niche, routes research, and shows a preview before anything is applied.
+          Or paste a live URL to diagnose its tells.
         </p>
       </div>
 
@@ -147,7 +147,7 @@ export function EntryHome({
 
       {mode === "design" ? (
         <p className="tell-home__controls-note">
-          v1 Design Controls — DesignProof's own options only. No third-party starter brands.
+          Design controls are DesignProof&apos;s own — no third-party starter brands.
         </p>
       ) : null}
 

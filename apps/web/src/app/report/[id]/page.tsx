@@ -3,88 +3,178 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { TellReport } from "@tell/schema";
+import "../report.css";
+
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="rp">
+      <div className="rp__shell">
+        <header className="rp__bar">
+          <Link className="rp__logo" href="/">
+            Design<em>Proof</em>
+          </Link>
+          <nav aria-label="Report navigation">
+            <Link href="/studio">Studio</Link>
+            <Link href="/verify">Verify</Link>
+            <Link href="/">Home</Link>
+          </nav>
+        </header>
+        {children}
+      </div>
+    </main>
+  );
+}
+
+function StateActions() {
+  return (
+    <div className="rp__actions">
+      <Link className="rp__btn rp__btn--primary" href="/studio">
+        Open studio
+      </Link>
+      <Link className="rp__btn rp__btn--ghost" href="/">
+        Back to home
+      </Link>
+    </div>
+  );
+}
 
 export default function SharedReportPage({ params }: { params: { id: string } }) {
   const [report, setReport] = useState<TellReport | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let cancelled = false;
+    setReport(null);
+    setError("");
     fetch(`/api/reports/${params.id}`)
       .then(async (res) => {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error ?? "Could not load report.");
-        setReport(data.report);
+        if (!cancelled) setReport(data.report);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : String(err)));
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [params.id]);
 
   if (error) {
+    const missing = /invalid share id|not found|missing/i.test(error);
     return (
-      <main className="mx-auto max-w-3xl px-6 py-16 font-sans text-text">
-        <p className="font-mono text-meta uppercase tracking-[0.14em] text-secondary">Shared report</p>
-        <p className="mt-3 text-drift">{error}</p>
-        <p className="mt-2 text-sm text-muted">
-          Links persist when Neon (`DATABASE_URL`) or Vercel Blob is configured on the host.
-        </p>
-        <Link href="/" className="mt-4 inline-block text-accent underline">Back to DesignProof</Link>
-      </main>
+      <Shell>
+        <section className="rp__state">
+          <p className="rp__kicker">Shared report</p>
+          <h1>{missing ? "This report link is not available." : "We could not open this report."}</h1>
+          <p>
+            {missing
+              ? "The link may be incomplete, or the shared report has expired. Start a new proof from the studio, or ask the sender for a fresh link."
+              : "The report service did not answer. Try again in a moment, or start a new proof from the studio."}
+          </p>
+          <StateActions />
+        </section>
+      </Shell>
     );
   }
 
   if (!report) {
-    return <main className="px-6 py-16 font-mono text-secondary">Loading shared report…</main>;
+    return (
+      <Shell>
+        <section className="rp__state rp__state--center" role="status" aria-live="polite">
+          <span className="rp__spinner" aria-hidden />
+          <p className="rp__kicker">Shared report</p>
+          <h1>Opening the report</h1>
+          <p>Fetching the capture, findings and evidence for this link.</p>
+        </section>
+      </Shell>
+    );
   }
 
+  const stateShots = report.capture.stateShots ?? [];
+  const withImages = stateShots.filter((shot) => shot.imageBase64);
+
   return (
-    <main className="mx-auto max-w-4xl px-6 py-10 font-sans text-text">
-      <header className="mb-8 border-b border-border pb-4">
-        <p className="font-mono text-meta uppercase tracking-[0.14em] text-secondary">Shared DesignProof report</p>
-        <h1 className="mt-2 font-display text-3xl">{report.capture.url}</h1>
-        <p className="mt-2 font-mono text-label text-muted">
-          {report.score.total} findings · {report.score.generic} generic · {report.score.drift} drift
-        </p>
-        <Link href="/" className="mt-4 inline-block font-mono text-label text-accent underline">Open in DesignProof</Link>
+    <Shell>
+      <header className="rp__hero">
+        <p className="rp__kicker">Shared DesignProof report</p>
+        <h1 className="rp__url">{report.capture.url}</h1>
+        <dl className="rp__stats">
+          <div>
+            <dt>Findings</dt>
+            <dd>{report.score.total}</dd>
+          </div>
+          <div>
+            <dt>Generic tells</dt>
+            <dd>{report.score.generic}</dd>
+          </div>
+          <div>
+            <dt>Consistency drift</dt>
+            <dd>{report.score.drift}</dd>
+          </div>
+        </dl>
       </header>
 
-      <section className="grid gap-4">
-        {report.findings.map((finding) => {
-          const verdict = report.verdicts.find((v) => v.findingId === finding.id);
-          return (
-            <article key={finding.id} className="rounded-card border border-border bg-surface p-4">
-              <h2 className="font-mono text-label font-semibold uppercase tracking-[0.12em] text-accent">
-                {finding.detector} · {verdict?.verdict ?? finding.verdictHint}
-              </h2>
-              <p className="mt-2 text-sm text-secondary">{verdict?.rationale}</p>
-              <ul className="mt-3 space-y-1 font-mono text-meta text-muted">
-                {finding.evidence.map((ev) => (
-                  <li key={`${ev.label}-${ev.value}`}>{ev.label}: {ev.value}</li>
-                ))}
-              </ul>
-            </article>
-          );
-        })}
+      <section className="rp__section" aria-labelledby="rp-findings-title">
+        <div className="rp__sechead">
+          <h2 id="rp-findings-title">What the capture showed</h2>
+          <p>
+            {report.findings.length} {report.findings.length === 1 ? "finding" : "findings"}
+          </p>
+        </div>
+        <div className="rp__findings">
+          {report.findings.map((finding) => {
+            const verdict = report.verdicts.find((v) => v.findingId === finding.id);
+            const label = verdict?.verdict ?? finding.verdictHint;
+            return (
+              <article key={finding.id} className="rp__finding">
+                <div className="rp__finding-head">
+                  <h3 className="rp__detector">{finding.detector}</h3>
+                  <span className="rp__verdict" data-verdict={label}>
+                    {label}
+                  </span>
+                </div>
+                {verdict?.rationale ? (
+                  <p className="rp__rationale">{verdict.rationale}</p>
+                ) : null}
+                {finding.evidence.length > 0 ? (
+                  <dl className="rp__evidence">
+                    {finding.evidence.map((ev) => (
+                      <div key={`${ev.label}-${ev.value}`} style={{ display: "contents" }}>
+                        <dt>{ev.label}</dt>
+                        <dd>{ev.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </article>
+            );
+          })}
+        </div>
       </section>
 
-      {report.capture.stateShots.length > 0 ? (
-        <section className="mt-10">
-          <h2 className="font-mono text-label uppercase tracking-[0.14em] text-secondary">State probes</h2>
-          {report.capture.stateShots.some((shot) => shot.imageBase64) ? (
-            <div className="mt-4 flex flex-wrap gap-3">
-              {report.capture.stateShots.filter((shot) => shot.imageBase64).map((shot) => (
-                <figure key={`${shot.selector}-${shot.state}`} className="rounded-md border border-border bg-bg p-2">
+      {stateShots.length > 0 ? (
+        <section className="rp__section" aria-labelledby="rp-probes-title">
+          <div className="rp__sechead">
+            <h2 id="rp-probes-title">State probes</h2>
+            <p>{stateShots.length} captured states</p>
+          </div>
+          {withImages.length > 0 ? (
+            <div className="rp__probes">
+              {withImages.map((shot) => (
+                <figure key={`${shot.selector}-${shot.state}`} className="rp__probe">
                   <img
                     alt={`${shot.selector} ${shot.state}`}
                     src={`data:image/png;base64,${shot.imageBase64}`}
-                    className="h-16 w-auto max-w-[140px] object-contain"
                   />
-                  <figcaption className="mt-1 font-mono text-meta text-muted">{shot.state}</figcaption>
+                  <figcaption>{shot.state}</figcaption>
                 </figure>
               ))}
             </div>
           ) : (
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {report.capture.stateShots.map((shot) => (
-                <li key={`${shot.selector}-${shot.state}`} className="rounded-full border border-border px-3 py-1 font-mono text-meta text-secondary">
+            <ul className="rp__chiplist">
+              {stateShots.map((shot) => (
+                <li key={`${shot.selector}-${shot.state}`} className="rp__chip">
                   {shot.selector} · {shot.state}
                 </li>
               ))}
@@ -92,6 +182,14 @@ export default function SharedReportPage({ params }: { params: { id: string } })
           )}
         </section>
       ) : null}
-    </main>
+
+      <footer className="rp__foot">
+        <p>
+          This is a read-only shared report. Proofs are self-attested unless verified
+          independently in a clean checkout.
+        </p>
+        <Link href="/studio">Run a proof on your own page →</Link>
+      </footer>
+    </Shell>
   );
 }

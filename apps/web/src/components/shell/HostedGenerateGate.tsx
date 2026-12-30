@@ -33,12 +33,12 @@ export function HostedGenerateGate({
     };
   }, []);
 
-  if (state === "signed-in") return null;
-  if (fallback) return <>{fallback(state === "loading" ? "loading" : "signed-out")}</>;
+  if (state === "signed-in" || state === "loading") return null;
+  if (fallback) return <>{fallback("signed-out")}</>;
   return (
-    <p className="rounded border border-amber-600/40 bg-amber-950/30 p-3 text-sm text-amber-200">
+    <p className="st-gate">
       Hosted generation needs an account.{" "}
-      <Link href="/auth/sign-in" className="underline">
+      <Link href="/auth/sign-in">
         Sign in
       </Link>{" "}
       (Free includes a daily hosted quota) — or run the capture tool locally with your own key.
