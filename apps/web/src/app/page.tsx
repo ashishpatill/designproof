@@ -119,7 +119,7 @@ export default function HomePage() {
         <section className="ld-hero">
           <div className="ld-wrap ld-hero__grid">
             <div className="ld-hero__copy">
-              <p className="ld-eyebrow">Design review for AI-built interfaces</p>
+              <p className="ld-eyebrow">Design review for AI-built pages</p>
               <h1 className="ld-hero__title">
                 Every AI-built page has a <em>tell.</em> We find it and fix it.
               </h1>

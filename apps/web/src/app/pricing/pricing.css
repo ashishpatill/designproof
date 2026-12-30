@@ -65,10 +65,10 @@
 
 .pr-cadence-note {
   margin: 1.25rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
   line-height: 1.55;
-  color: rgb(var(--text-muted));
+  color: rgb(var(--text-secondary));
 }
 
 /* Plan cards — exactly three columns; the tip is a footnote below, never a card */
@@ -99,8 +99,8 @@
 }
 
 .pr-card--featured {
-  border-color: rgb(var(--accent));
-  box-shadow: 0 0 0 1px rgb(var(--accent) / 0.35);
+  border-color: rgb(var(--accent) / 0.7);
+  background: linear-gradient(180deg, rgb(var(--surface-raised)) 0%, rgb(var(--surface)) 100%);
 }
 
 .pr-card--current {
@@ -130,8 +130,8 @@
   background: rgb(var(--accent) / 0.12);
   color: rgb(var(--accent-hover));
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -151,8 +151,8 @@
 
 .pr-trust {
   margin: 1rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
   line-height: 1.55;
   color: rgb(var(--text-secondary));
 }
@@ -217,7 +217,7 @@
   width: 0.28rem;
   height: 0.28rem;
   border-radius: 999px;
-  background: rgb(var(--accent) / 0.75);
+  background: rgb(var(--text-muted));
 }
 
 /* Buttons */
@@ -290,9 +290,9 @@
 
 .pr-tip__title {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: rgb(var(--text));
+  color: rgb(var(--text-secondary));
 }
 
 .pr-tip__blurb {
@@ -312,10 +312,10 @@
 
 .pr-honesty {
   margin: 1.25rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
   line-height: 1.5;
-  color: rgb(var(--text-muted));
+  color: rgb(var(--text-secondary));
 }
 
 .pr-status {

@@ -190,10 +190,9 @@
 .tell-rail__link[data-active="true"],
 .tell-rail__btn[aria-current="page"],
 .tell-rail__btn[data-active="true"] {
-  border-color: rgb(var(--accent) / 0.4);
-  background: rgb(var(--accent) / 0.18);
+  border-color: transparent;
+  background: rgb(var(--accent) / 0.16);
   color: rgb(var(--text));
-  box-shadow: inset 3px 0 0 rgb(var(--accent));
   font-weight: 600;
 }
 
@@ -202,6 +201,9 @@
 .tell-rail .tell-rail__btn[aria-current="page"],
 .tell-rail .tell-rail__btn[data-active="true"] {
   color: var(--ink-on-paper);
+  background: rgb(var(--accent) / 0.16);
+  border-color: rgb(var(--accent) / 0.35);
+  box-shadow: none;
 }
 
 .tell-rail__link[aria-current="page"]:hover,

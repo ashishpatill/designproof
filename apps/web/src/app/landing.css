@@ -242,7 +242,7 @@
 .ld-proof__ev {
   margin: 0.25rem 0 0;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   line-height: 1.45;
   color: var(--ink-on-paper-muted);
   overflow-wrap: anywhere;
@@ -285,7 +285,7 @@
 .ld-proof__label {
   margin: 0 0 0.2rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-on-paper-muted);
@@ -296,7 +296,7 @@
   padding-top: 0.65rem;
   border-top: 1px solid var(--ink-rule);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.74rem;
   letter-spacing: 0.06em;
   color: var(--ink-on-paper-muted);
 }
@@ -315,8 +315,8 @@
 
 .ld-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
   text-wrap: balance;
   text-transform: uppercase;
   color: rgb(var(--accent));

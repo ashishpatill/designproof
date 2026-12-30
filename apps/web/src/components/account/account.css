@@ -18,7 +18,7 @@
 .dp-auth-frame {
   width: min(1120px, 100%);
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   min-height: min(720px, calc(100dvh - 4rem));
   background: var(--surface-paper);
   color: var(--ink-on-paper);
@@ -36,7 +36,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 2.25rem;
-  padding: clamp(2rem, 4.5vw, 3.5rem);
+  padding: clamp(1.75rem, 3.4vw, 2.6rem);
   background: rgb(var(--bg));
   color: rgb(var(--text));
 }
@@ -82,8 +82,8 @@
   margin: 0.85rem 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.4rem, 4.4vw, 3.5rem);
-  line-height: 1.02;
+  font-size: clamp(1.95rem, 3.1vw, 2.5rem);
+  line-height: 1.06;
   letter-spacing: -0.01em;
   color: rgb(var(--text));
 }
@@ -163,7 +163,7 @@
 
 .dp-account-card {
   width: 100%;
-  max-width: 26rem;
+  max-width: 28rem;
   margin-inline: auto;
   color: var(--ink-on-paper);
   font-family: var(--font-sans), system-ui, sans-serif;
@@ -189,7 +189,7 @@
   margin: 0.4rem 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.45rem);
   line-height: 1.04;
   letter-spacing: -0.005em;
   color: var(--ink-on-paper);
@@ -236,9 +236,9 @@
 }
 
 .dp-auth-tab[aria-pressed="true"] {
-  background: rgb(255 255 255 / 0.92);
-  border-color: rgb(24 22 20 / 0.24);
-  color: var(--ink-on-paper);
+  background: var(--ink-on-paper);
+  border-color: var(--ink-on-paper);
+  color: var(--surface-paper);
   box-shadow:
     0 1px 3px rgb(24 22 20 / 0.22),
     inset 0 0 0 1px rgb(24 22 20 / 0.08);

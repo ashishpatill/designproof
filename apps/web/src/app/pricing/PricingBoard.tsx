@@ -185,7 +185,7 @@ export function PricingBoard() {
             cta = (
               <button
                 type="button"
-                className={`pr-btn ${isUpgradeFromMaker ? "pr-btn--primary" : "pr-btn--ghost"}`}
+                className="pr-btn pr-btn--secondary"
                 data-testid={`pricing-cta-${plan.id}`}
                 disabled={busyId !== null}
                 onClick={() => manageBilling(plan.id)}
@@ -201,7 +201,7 @@ export function PricingBoard() {
             cta = (
               <button
                 type="button"
-                className="pr-btn pr-btn--primary"
+                className={`pr-btn ${plan.id === "studio" ? "pr-btn--primary" : "pr-btn--secondary"}`}
                 data-testid={`pricing-cta-${plan.id}`}
                 disabled={busy || !productId}
                 onClick={() => beginCheckout(plan.id, productId)}

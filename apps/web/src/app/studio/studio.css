@@ -335,10 +335,10 @@
   justify-content: space-between;
   gap: 0.75rem 1rem;
   margin-bottom: 1rem;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid rgb(var(--accent) / 0.4);
+  padding: 0.9rem 1rem;
+  border: 0;
   border-radius: 12px;
-  background: rgb(var(--accent) / 0.07);
+  background: rgb(var(--accent) / 0.09);
 }
 
 .st-actionbar[data-empty="true"] {
@@ -401,21 +401,29 @@
   grid-template-columns: 1.65rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid rgb(var(--border) / 0.55);
-  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid rgb(var(--border) / 0.4);
+  border-radius: 8px;
+}
+
+.st-step:last-child {
+  border-bottom-color: transparent;
 }
 
 .st-step[data-active="true"] {
-  border-color: rgb(var(--accent) / 0.65);
-  background: rgb(var(--accent) / 0.07);
+  background: rgb(var(--accent) / 0.09);
+  box-shadow: inset 2px 0 0 rgb(var(--accent));
 }
 
 .st-step__num {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
-  color: rgb(var(--accent));
+  color: rgb(var(--text-muted));
+}
+
+.st-step[data-active="true"] .st-step__num {
+  color: rgb(var(--accent-hover));
 }
 
 .st-step__name {
