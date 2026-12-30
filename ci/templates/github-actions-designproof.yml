@@ -1,0 +1,117 @@
+# Template: copy to .github/workflows/designproof.yml in YOUR repository.
+# NOT active in the DesignProof monorepo (local CI only). Requires user-provided
+# infrastructure: GitHub repository + Actions minutes, repository secret
+# DESIGNPROOF_TRUSTED_SIGNING_KEY, committed public key, verify URL host, and a
+# working receipt command for your project.
+name: DesignProof trusted replay
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+jobs:
+  designproof-trusted-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Clean-checkout receipt. Replace/extend flags for your project: e.g.
+      #   --url "$PREVIEW_URL" to add runtime probe + budget gates.
+      - name: DesignProof verify (clean checkout)
+        id: verify
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/designproof"
+          pnpm -F @tell/cli exec tsx src/cli.ts verify --root . --receipt --json \
+            > "$RUNNER_TEMP/designproof/receipt.json"
+
+      # Requires user-provided secret: the Ed25519 private key PEM from
+      # `designproof trust keygen`. Keep the public half committed at
+      # .github/designproof-trusted-public.pem.
+      - name: Sign trusted replay claim
+        env:
+          DESIGNPROOF_TRUSTED_SIGNING_KEY: ${{ secrets.DESIGNPROOF_TRUSTED_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$DESIGNPROOF_TRUSTED_SIGNING_KEY" > "$RUNNER_TEMP/designproof-key.pem"
+          chmod 600 "$RUNNER_TEMP/designproof-key.pem"
+          pnpm -F @tell/cli exec tsx src/cli.ts trust oidc-claims \
+            --repo "${{ github.repository }}" \
+            --workflow-ref "${{ github.ref }}" \
+            --run-id "${{ github.run_id }}" \
+            --commit "${{ github.sha }}" \
+            --out "$RUNNER_TEMP/designproof/oidc.json"
+          pnpm -F @tell/cli exec tsx src/cli.ts trust sign-receipt \
+            --receipt "$RUNNER_TEMP/designproof/receipt.json" \
+            --key "$RUNNER_TEMP/designproof-key.pem" \
+            --oidc "$RUNNER_TEMP/designproof/oidc.json" \
+            --out "$RUNNER_TEMP/designproof/evidence.json"
+          rm -f "$RUNNER_TEMP/designproof-key.pem"
+
+      - name: Verify trusted replay against pinned public key
+        continue-on-error: true
+        run: |
+          pnpm -F @tell/cli exec tsx src/cli.ts trust verify-trusted \
+            --receipt "$RUNNER_TEMP/designproof/receipt.json" \
+            --evidence "$RUNNER_TEMP/designproof/evidence.json" \
+            --public-key .github/designproof-trusted-public.pem \
+            --at "$(date -u +%FT%TZ)" \
+            --out "$RUNNER_TEMP/designproof/verification.json"
+
+      # Requires user-provided verify host (see ci/README.md; copy the local
+      # /verify/[id] page + record store and deploy it).
+      - name: Render PR comment
+        run: |
+          pnpm -F @tell/cli exec tsx src/cli.ts trust comment \
+            --receipt "$RUNNER_TEMP/designproof/receipt.json" \
+            --evidence "$RUNNER_TEMP/designproof/evidence.json" \
+            --public-key .github/designproof-trusted-public.pem \
+            --verify-url "https://your-verify-host.example/verify/${{ github.sha }}" \
+            --at "$(date -u +%FT%TZ)" \
+            --out "$RUNNER_TEMP/designproof/comment.md"
+
+      - name: Upsert PR comment
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync(`${process.env.RUNNER_TEMP}/designproof/comment.md`, 'utf8');
+            const marker = '<!-- designproof-pr-comment:v1 -->';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner: context.repo.owner, repo: context.repo.repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body });
+            }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: designproof-receipt
+          path: |
+            ${{ runner.temp }}/designproof/receipt.json
+            ${{ runner.temp }}/designproof/evidence.json
+            ${{ runner.temp }}/designproof/verification.json
+            ${{ runner.temp }}/designproof/comment.md
+          if-no-files-found: warn
