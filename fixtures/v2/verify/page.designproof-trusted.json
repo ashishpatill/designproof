@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "verifyId": "demo-trusted-001",
+  "receiptId": "bench-4000ffa7670aa13f",
+  "status": "valid",
+  "badge": "verified",
+  "badgeLabel": "DesignProof Verified — signed trusted replay",
+  "receiptVerdict": "PASS",
+  "trustLabel": "trusted CI/OIDC replay (externally verified signature + clean checkout)",
+  "trusted": true,
+  "stale": false,
+  "staleReasons": [],
+  "subjectCommit": "0123456789abcdef0123456789abcdef01234567",
+  "contractSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issuedAt": "2026-12-27T23:00:00.000Z",
+  "registrySha256": "cf58430f8ede4f59921c1495701a1180da31511b1538460beff0991a6cef91cc",
+  "verifyUrl": "https://designproof.example/verify/demo-trusted-001",
+  "verifiedAt": "2026-12-27T23:00:00.000Z",
+  "errors": [],
+  "findings": [],
+  "gates": [
+    {
+      "id": "bench.suite-integrity",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.detection-recall",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.precision",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.control-fpr",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.tamper-tdr",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.determinism",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    }
+  ],
+  "humanReview": null
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "verifyId": "demo-self-attested-001",
+  "receiptId": "bench-4000ffa7670aa13f",
+  "status": "valid",
+  "badge": "self-attested",
+  "badgeLabel": "Self-attested local receipt — integrity only, not trusted",
+  "receiptVerdict": "PASS",
+  "trustLabel": "self-attested local receipt (integrity only, not trusted)",
+  "trusted": false,
+  "stale": false,
+  "staleReasons": [],
+  "subjectCommit": "0123456789abcdef0123456789abcdef01234567",
+  "contractSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issuedAt": "2026-12-27T23:00:00.000Z",
+  "registrySha256": "cf58430f8ede4f59921c1495701a1180da31511b1538460beff0991a6cef91cc",
+  "verifyUrl": "https://designproof.example/verify/demo-self-attested-001",
+  "verifiedAt": "2026-12-27T23:00:00.000Z",
+  "errors": [],
+  "findings": [],
+  "gates": [
+    {
+      "id": "bench.suite-integrity",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.detection-recall",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.precision",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.control-fpr",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.tamper-tdr",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    },
+    {
+      "id": "bench.determinism",
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS",
+      "required": true
+    }
+  ],
+  "humanReview": null
+}
