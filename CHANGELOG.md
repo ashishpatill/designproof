@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-30 — Design engine & templates revamp (3 rounds)
+
+- **Round 1 — authored concepts for all 18 site kinds** (`43d8bc2`): `staged.ts` concept entries (`metaphor`, `rejects`, `visibleTests`, `phrase`) extended to every site kind; `render.ts` emits `<meta name="designproof-concept">`; new `concept-authoring.test.ts` enforces authored, distinct, label-independent concepts in spec and rendered HTML.
+- **Round 2 — ship only the CSS a preview can use** (`8b46fe7`): new `css-ship.ts` prunes unreachable rules per document (static markup plus runtime-added classes; craft-gate witness classes and dynamic attribute states always ship) and minifies structural whitespace; wired into `renderPreviewHtml`. Measured: stylesheet 236–243 KB → 36–51 KB, documents −51% to −74%, gzip −48% to −74%, 0 computed-style mismatches across 2 viewports × every element/pseudo-element × 18 templates. `css-ship.test.ts` adds a 9-test guard suite; suite at 496 tests.
+- **Round 3 — keyboard-operable FAQ disclosures** (`c21aa68`): FAQ items render as native `<details class="ds-faq-item" open>` with `<summary class="ds-faq-q">` around the question heading and an `aria-hidden` +/× toggle; CSS adds marker suppression, shared focus ring (with `summary` in the focusable selector), toggle rotation on `[open]` and a reduced-motion opt-out. `faq-disclosure.test.ts` adds 19 tests; Playwright verified Tab focus ring, Enter close, Space reopen, click toggle on clinic/press/keel; suite at 40 files / 515 tests, `tsc --noEmit` clean.
+- **Stack decision & docs**: added [`docs/features/design-engine.md`](./docs/features/design-engine.md) (pipeline, chosen TS→HTML stack with alternatives/trade-offs/migration impact, round measurements, verification table, honest gaps), linked from [`docs/FEATURE-MAP.md`](./docs/FEATURE-MAP.md) and registered in [`docs/manifest.json`](./docs/manifest.json).
+- Gates at branch head: `pnpm eval:gate` (28 gates, 0 budget violations), `pnpm eval:gate:phase3`, `pnpm verify:crease-scorecard`, `pnpm docs:check` all pass. No MCP catalog, `apps/web`, auth/billing or DesignBench threshold changes.
+
 ## 2026-12-30 — Auth + Neon DB hardening: full auth flow, account API & polished auth UX
 
 - **Server hardening:** `lib/neon-auth.ts` now validates env config (URL shape, cookie secret ≥32 chars), pins `SameSite=Lax`, and times out session lookups (`AbortSignal`, 5 s); `api/auth/[...all]` proxies through `lib/auth-proxy.ts` with `Cache-Control: no-store`, `Set-Cookie` preservation, foreign-Origin rejection on POST and generic 503s; `api/account` gains `PATCH {name}` and `DELETE {confirm:"DELETE", password}` with same-origin JSON checks, 4 KB cap, provider errors mapped without leaking internals, and forwarded session-clearing cookies.

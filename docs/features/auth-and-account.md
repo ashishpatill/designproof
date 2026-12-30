@@ -141,7 +141,7 @@ Commands run in the card worktree:
 
 - `pnpm -F @tell/web typecheck` — pass
 - `pnpm exec vitest run apps/web/src/lib/auth-helpers.test.ts apps/web/src/lib/neon-auth.test.ts apps/web/src/lib/auth-proxy.test.ts apps/web/src/lib/account-service.test.ts` — 51 tests pass
-- Full `pnpm test` — 119 test files passed, 1 skipped (1075 tests passed, 3 skipped)
+- Full `pnpm test` — 122 test files passed, 1 skipped (1108 tests passed, 3 skipped)
 - Headless Chromium flows against `next dev` with Playwright-routed
   `/api/auth/**` mocks: sign-up → verify → `/pricing`; unverified sign-in →
   verification resend; recover → reset → sign-in notice; Settings name update and

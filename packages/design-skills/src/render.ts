@@ -7,6 +7,7 @@
  */
 import { count, helmSessionTurns, loomLine, PRESS_SIGS, keelSessionTurns } from "./copy";
 import { renderCss } from "./css";
+import { pruneDocumentCss } from "./css-ship";
 import { careStageLabels, dossierPlate, horizonPlot, isReading, miniPageMatter, planFigures, stackDiagram, type FigurePlan } from "./figures";
 import {
   motionHasNarrative,
@@ -2476,10 +2477,13 @@ function renderFaq(section: SectionSpec): string {
       <div class="ds-faq">
         ${section.blocks
           .map(
-            (b) => `<div class="ds-faq-item">
-              <h3>${esc(b.title)}</h3>
+            (b) => `<details class="ds-faq-item" open>
+              <summary class="ds-faq-q">
+                <h3>${esc(b.title)}</h3>
+                <span class="ds-faq-toggle" aria-hidden="true">+</span>
+              </summary>
               <p>${esc(b.body)}</p>
-            </div>`,
+            </details>`,
           )
           .join("")}
       </div>
@@ -3215,7 +3219,9 @@ function scripts(spec: DesignSpec): string {
 
 /** Self-contained HTML document for iframe preview / static showcase. */
 export function renderPreviewHtml(spec: DesignSpec): string {
-  return pruneDeadFooterLinks(renderPreviewPage(spec));
+  // Post-process order matters: dead-link pruning edits anchors, then CSS shipping keeps
+  // only rules whose selectors can match this exact document (measured -70% payload).
+  return pruneDocumentCss(pruneDeadFooterLinks(renderPreviewPage(spec)));
 }
 
 /**
@@ -3290,6 +3296,7 @@ function renderPreviewPage(spec: DesignSpec): string {
 <title>${esc(spec.brief.productName)} — ${esc(spec.brief.tagline || spec.brief.audience)}</title>
 <meta name="description" content="${esc(pageDescription)}"/>
 <meta name="color-scheme" content="${spec.taste.colorMood === "dark-premium" ? "dark" : "light"}"/>
+${spec.concept ? `<meta name="designproof-concept" content="${esc(spec.concept.metaphor)}"/>` : ""}
 ${responsive ? `<meta name="tell-responsive-performance" content="webp-display-budgets;lazy-below-fold;run-media-site-after-photography"/>` : ""}
 ${spec.researchPlan ? `<meta name="tell-research-gate" content="${esc(spec.researchPlan.researchNodes.join(" → "))}"/>` : ""}
 ${motionMeta}

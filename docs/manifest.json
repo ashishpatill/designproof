@@ -611,6 +611,22 @@
       "lastVerified": "2026-12-30"
     },
     {
+      "path": "docs/features/design-engine.md",
+      "title": "Design engine and template library",
+      "purpose": "Canonical record for packages/design-skills generation: pipeline, tech-stack decision and rejected alternatives, 2026-12-30 revamp rounds (authored concepts, per-document CSS shipping, native FAQ disclosures) with measurements, verification gates and honest gaps.",
+      "audience": [
+        "maintainer",
+        "coding-agent",
+        "product"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "design engine pipeline and tech-stack decision",
+        "template concept, CSS shipping and disclosure behavior"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
       "path": "docs/research/2026-12-30-competitive-design-iteration-landscape.md",
       "title": "Competitive research: design-agent processing and iteration",
       "purpose": "Point-in-time survey of OpenDesign (repo + site) and adjacent design products/benchmarks: how they ground, critique, iterate, remember and verify designs; gap analysis against DesignProof 2.0.",
