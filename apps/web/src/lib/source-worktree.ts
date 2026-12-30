@@ -157,7 +157,7 @@ function gitApply(cwd: string, patch: string, args: string[]): Promise<void> {
 export async function applyPatchToWorkspace(jobId: string, patch: string): Promise<AppliedPatch> {
   const workspace = getJobWorkspace(jobId);
   const job = getJob(jobId);
-  if (!workspace || !job || !job.url) throw new Error("The repo must be running before Tell can prove a patch.");
+  if (!workspace || !job || !job.url) throw new Error("The repo must be running before DesignProof can prove a patch.");
   if (!patch.trim() || Buffer.byteLength(patch) > 1_000_000) throw new Error("The patch is empty or too large to apply safely.");
   if (registry.applied.has(jobId)) throw new Error("A proof patch is already applied. Keep it or revert it before trying another.");
 

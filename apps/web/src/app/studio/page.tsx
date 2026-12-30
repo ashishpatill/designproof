@@ -360,7 +360,7 @@ export default function StudioPage() {
     <ProductShell active="studio">
     <div className="min-h-screen bg-bg text-text" data-testid="studio-page">
       <div className="border-b border-border px-4 py-4 md:px-6">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">Tell Studio</p>
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">Studio</p>
         <h1 className="font-display text-xl font-semibold tracking-tight">Premium content-custom design</h1>
         <p className="mt-1 max-w-2xl text-sm text-secondary">
           Describe the product and taste. Specimens live on Showcase — Studio starts from your brief.
@@ -945,7 +945,7 @@ export default function StudioPage() {
                 <strong className="text-text">Sections:</strong> {result.spec.sections.map((s) => s.kind).join(", ")}
               </p>
               <p data-testid="meta-direction">
-                <strong className="text-text">Tell direction:</strong> {result.spec.tellDirectionId}
+                <strong className="text-text">Direction:</strong> {result.spec.tellDirectionId}
               </p>
               <p data-testid="meta-generation">
                 <strong className="text-text">Generation:</strong> {generation}

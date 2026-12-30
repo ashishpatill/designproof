@@ -8,9 +8,9 @@ import "./showcase.css";
 
 export const dynamic = "force-static";
 export const metadata = {
-  title: "Tell Specimens — Craft reels, not theme packs",
+  title: "DesignProof specimens — craft reels, not theme packs",
   description:
-    "Crease cricket and Baseline tennis matchday plus research-backed site kinds — filmstrip reels play on hover; the hero slowly tours best beats across specimens.",
+    "Crease cricket and Baseline tennis matchday plus research-backed site kinds — real pages you can open; the hero tours the strongest moment from each specimen.",
 };
 
 type FilmstripCell = {
@@ -95,22 +95,19 @@ export default function ShowcaseGalleryPage() {
           <div className="sx-stage-mast">
             <p className="sx-kicker">Craft reels · not theme packs</p>
             <h1 id="sx-hero-title" className="sx-display">
-              Tell Specimens
+              DesignProof specimens
             </h1>
             <p className="sx-lede">
-              Crease and Baseline lead the strip — cricket and tennis matchday with live spines. The
-              stage slowly tours the best craft beat from each offering; filmstrip cells stay still
-              until you hover.
+              Crease and Baseline open the strip — live cricket and tennis matchdays built outside
+              the template catalog. Each reel above tours the strongest moment from a specimen;
+              hover a cell below to preview it, or tap to open the full page.
             </p>
             <div className="sx-hero-actions">
-              <Link className="sx-nav-cta" href="/showcase/motion" prefetch={false}>
-                Crease motion loop
-              </Link>
-              <Link className="sx-btn-ghost" href="/baseline" prefetch={false}>
-                Open Baseline
+              <Link className="sx-nav-cta" href="/crease" prefetch={false}>
+                Open Crease
               </Link>
               <a className="sx-btn-ghost" href="#reels">
-                Browse the filmstrip
+                Browse all specimens
               </a>
             </div>
           </div>
@@ -140,8 +137,8 @@ export default function ShowcaseGalleryPage() {
           <div className="sx-index-head">
             <h2 id="sx-reels-title">The filmstrip</h2>
             <p>
-              {offerings.length} offerings · Crease + Baseline first · hover a cell to play its craft
-              reel. No autoplay in the strip.
+              {offerings.length} specimens. Hover a cell on desktop to preview its reel; on touch,
+              tap to open the page. Nothing autoplays in the strip.
             </p>
           </div>
 
@@ -203,8 +200,8 @@ export default function ShowcaseGalleryPage() {
 
         <footer className="sx-foot">
           <p>
-            Deepened by the recursive improve loop · hero tours many specimens; strip reels wait for
-            hover.
+            Every specimen above is a real page in this app — open one, or run your own through the
+            studio.
           </p>
         </footer>
       </div>

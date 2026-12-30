@@ -250,14 +250,14 @@ export function DesignControls({
               onSelect={(v) => setField("accentToken", v)}
             />
             <p className="tell-dc__more-note">
-              Hidden from the default bar. Shared with Studio — Tell palette only.
+              Hidden from the default bar. Shared with Studio — DesignProof palette only.
             </p>
           </div>
         ) : null}
       </div>
 
       {layout === "sidebar" ? (
-        <p className="tell-dc__footnote">Tell-owned SiteKind + taste codes — never third-party starters.</p>
+        <p className="tell-dc__footnote">DesignProof-owned SiteKind + taste codes — never third-party starters.</p>
       ) : null}
     </div>
   );

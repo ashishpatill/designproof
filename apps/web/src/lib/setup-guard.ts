@@ -6,7 +6,7 @@ export function repoSetupDisabledResponse(message?: string, status = 503) {
     {
       error:
         message ??
-        "GitHub repo setup is disabled in this deployment. Paste a live URL instead, or run Tell locally for clone-and-run.",
+        "GitHub repo setup is disabled in this deployment. Paste a live URL instead, or run DesignProof locally for clone-and-run.",
     },
     { status },
   );
@@ -23,7 +23,7 @@ export function assertRepoSetupEnabled(request?: Request) {
     );
   }
   if (token && request?.headers.get("x-tell-repo-setup-token") !== token) {
-    return repoSetupDisabledResponse("This repo setup endpoint requires the trusted Tell proxy.", 401);
+    return repoSetupDisabledResponse("This repo setup endpoint requires the trusted DesignProof proxy.", 401);
   }
   return null;
 }

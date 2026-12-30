@@ -59,14 +59,15 @@
 }
 
 .pr-cadence__btn[data-active="true"] {
-  background: rgb(var(--accent));
+  background: rgb(var(--text));
   color: rgb(var(--bg));
 }
 
 .pr-cadence-note {
-  margin: 0;
+  margin: 1.25rem 0 0;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
   color: rgb(var(--text-muted));
 }
 
@@ -194,9 +195,29 @@
 .pr-card__blurb {
   margin: 0;
   flex: 1;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
   font-size: 0.925rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: rgb(var(--text-secondary));
+}
+
+.pr-card__blurb li {
+  position: relative;
+  padding-left: 0.85rem;
+}
+
+.pr-card__blurb li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: rgb(var(--accent) / 0.75);
 }
 
 /* Buttons */
@@ -228,7 +249,7 @@
 .pr-btn--ghost {
   border: 1px solid rgb(var(--border));
   background: transparent;
-  color: rgb(var(--text-secondary));
+  color: rgb(var(--text));
 }
 
 .pr-btn--ghost:hover {

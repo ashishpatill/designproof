@@ -8,10 +8,10 @@ import type { DetectedPlan, SetupJob, SetupState } from "./setup-types";
 /**
  * Local-only convenience runner: given a GitHub URL, clone the repo, read its
  * README + package.json to figure out how to run it, install deps, start the
- * dev server, and surface the localhost URL Tell can capture.
+ * dev server, and surface the localhost URL DesignProof can capture.
  *
  * SECURITY: this executes arbitrary code from the cloned repo (install +
- * dev scripts). It is intended strictly for a developer running Tell on their
+ * dev scripts). It is intended strictly for a developer running DesignProof on their
  * own machine against repos they trust — never expose this route publicly.
  */
 
@@ -239,7 +239,7 @@ const PORT_FLAG_FRAMEWORKS = new Set(["Vite", "SvelteKit", "Astro", "Angular"]);
 
 /**
  * Build the full run invocation, forcing the app onto `port` so it never
- * collides with Tell (3000) or the fixture (3001).
+ * collides with DesignProof (3000) or the fixture (3001).
  */
 function buildRunArgs(pm: string, script: string, framework: string | null, port: number): string[] {
   const base = runScriptArgs(pm, script);
@@ -465,7 +465,7 @@ async function runPipeline(job: SetupJob, cloneUrl: string) {
     await fs.mkdir(baseDir, { recursive: true });
     const slug = job.repoLabel.replace(/[^\w.-]+/g, "-");
     const repoDir = path.join(baseDir, slug);
-    // Run the cloned app on a *free* port so it never collides with Tell (3000)
+    // Run the cloned app on a *free* port so it never collides with DesignProof (3000)
     // or the fixture (3001). We still parse the real URL from the server's stdout.
     const freePort = await findFreePort(4300);
     const env = augmentedEnv(freePort);

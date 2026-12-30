@@ -16,12 +16,12 @@ function captureErrorMessage(url: string, error: unknown, backend: "remote" | "l
     return `Live capture for ${url} needs a Playwright capture backend. Set TELL_CAPTURE_API_URL on Vercel and redeploy.`;
   }
   if (/ERR_CONNECTION_REFUSED|ECONNREFUSED/i.test(detail)) {
-    return `Tell could not reach ${url}. The dev server is not responding yet.`;
+    return `DesignProof could not reach ${url}. The dev server is not responding yet.`;
   }
   if (/Timeout|timed out|timeout/i.test(detail)) {
     return `Capture timed out while waiting for ${url}. The page may still be compiling or stuck loading.`;
   }
-  return `Capture failed for ${url}. Fix the URL or capture backend — Tell will not silently swap in the demo fixture.`;
+  return `Capture failed for ${url}. Fix the URL or capture backend — DesignProof will not silently swap in the demo fixture.`;
 }
 
 export async function POST(request: Request) {
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
           live: false,
           requestedUrl: "",
           capturedUrl: "",
-          error: "Paste a live URL (or choose Offline fixture). Tell will not invent a demo capture.",
+          error: "Paste a live URL (or choose Offline fixture). DesignProof will not invent a demo capture.",
         },
       },
       { status: 400 },

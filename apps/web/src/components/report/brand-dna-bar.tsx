@@ -23,7 +23,7 @@ export function BrandDnaBar({ dna, onLearn, onClear, live }: { dna: BrandDNA | n
             </p>
           ) : (
             <p className="mt-1 text-sm text-secondary">
-              No brand learned yet — Tell scores against the generic baseline. Capture a page whose look you trust, then remember it.
+              No brand learned yet — DesignProof scores against the generic baseline. Capture a page whose look you trust, then remember it.
             </p>
           )}
         </div>

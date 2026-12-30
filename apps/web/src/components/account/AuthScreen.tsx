@@ -6,18 +6,18 @@ import type { AuthView } from "@/lib/auth-redirect";
 const TRUST_POINTS = [
   {
     index: "01",
-    title: "Server-checked sessions",
-    body: "Hosted requests are authorised on our server, never by a browser toggle.",
+    title: "Your work follows you",
+    body: "Saved briefs, proofs and baselines stay with your account on every machine.",
   },
   {
     index: "02",
-    title: "Verified recovery",
-    body: "Single-use email codes protect password resets and account changes.",
+    title: "Plan and billing in one place",
+    body: "See what your plan covers, change it, or cancel without emailing anyone.",
   },
   {
     index: "03",
-    title: "Clean exit",
-    body: "Sign out ends the session; account deletion and updates live in Settings.",
+    title: "You stay in control",
+    body: "Export or delete your account from Settings whenever you want.",
   },
 ] as const;
 
@@ -33,15 +33,14 @@ export function AuthScreen({ view, destination }: { view: AuthView; destination:
                 .
               </span>
             </Link>
-            <p className="dp-auth-story__eyebrow">Member access</p>
+            <p className="dp-auth-story__eyebrow">Your account</p>
             <h2 className="dp-auth-story__title">
-              Your work,
-              <br />
-              kept in confidence.
+              One account,<br />
+              everything you made.
             </h2>
             <p className="dp-auth-story__lede">
-              One account for hosted generation, plan billing and security controls. Capture,
-              detect and reconcile stay open without an account.
+              Hosted generation, saved proofs and baselines, and your plan —
+              kept together, signed in once.
             </p>
           </div>
 
@@ -62,7 +61,7 @@ export function AuthScreen({ view, destination }: { view: AuthView; destination:
           <div className="dp-auth-story__foot">
             <Link href="/" className="dp-auth-story__back">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to DesignProof
+              Back to home
             </Link>
           </div>
         </aside>

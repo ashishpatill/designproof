@@ -21,7 +21,7 @@ export function OperationCurtain({
             <Loader2 className="h-4 w-4 animate-spin text-accent" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-mono text-sm text-text">{title || "Tell is working"}</p>
+            <p className="font-mono text-sm text-text">{title || "DesignProof is working"}</p>
             <p className="mt-1 text-sm text-secondary">{detail || "Please wait while the current operation finishes."}</p>
             {steps && steps.length > 0 ? (
               <ol className="mt-3 space-y-1.5" data-testid="create-site-steps">

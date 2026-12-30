@@ -1,7 +1,7 @@
 /**
  * Starter chips under the home composer prompt.
  *
- * Never show third-party product brands as templates on Tell — only Tell
+ * Never show third-party product brands as templates on DesignProof — only DesignProof
  * specimen / showcase catalog labels (listTemplates(), Northstar, Roundspool,
  * Crease, Baseline, …). See composer-brand-denylist.ts.
  *

@@ -1142,3 +1142,36 @@
 .sx-cell[data-pinned="crease"] .sx-kind {
   color: #1f5a48;
 }
+
+@media (max-width: 640px) {
+  .sx-shell > .sx-stage {
+    gap: 0.9rem;
+    padding: 1rem 1rem 1.25rem;
+  }
+  .sx-display {
+    font-size: clamp(2.35rem, 11vw, 3.1rem);
+    line-height: 0.98;
+  }
+  .sx-lede {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .sx-kicker {
+    font-size: 0.66rem;
+  }
+  .sx-stage-mast {
+    gap: 0.55rem;
+  }
+  .sx-hero-actions {
+    gap: 0.5rem;
+  }
+  .sx-hero-actions a {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+  .sx-plate-stage .sx-plate-frame {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -186,7 +186,7 @@ export function BeforeAfterSeam({
           <div className="max-w-md px-8">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">No capture yet</p>
             <h2 className="mt-3 font-display text-3xl text-text">Paste a URL and capture.</h2>
-            <p className="mt-3 text-secondary">Tell renders the real page here, then wipes to the reconciled restyle on the right.</p>
+            <p className="mt-3 text-secondary">DesignProof renders the real page here, then wipes to the reconciled restyle on the right.</p>
           </div>
         </div>
       )}

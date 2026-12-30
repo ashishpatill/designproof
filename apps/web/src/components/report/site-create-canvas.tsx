@@ -19,7 +19,7 @@ export function SiteCreateCanvas({
   if (creating && !result) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center p-8 text-sm text-secondary" data-testid="site-create-waiting">
-        Tell is composing the site — stay on this page until the preview lands.
+        DesignProof is composing the site — stay on this page until the preview lands.
       </div>
     );
   }

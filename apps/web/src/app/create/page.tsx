@@ -379,7 +379,7 @@ export default function HomePage() {
     showNotice({
       tone: "success",
       title: "Brand DNA saved",
-      message: `Tell now scores against ${dna.displayFont} / ${dna.bodyFont} · ${dna.accent}. Redesigns steer toward this brand.`,
+      message: `DesignProof now scores against ${dna.displayFont} / ${dna.bodyFont} · ${dna.accent}. Redesigns steer toward this brand.`,
     });
   }, [report, showNotice]);
 
@@ -455,7 +455,7 @@ export default function HomePage() {
           setSelectedId("");
           setCaptureState("idle");
           setDraftState("idle");
-          setDraftError(payload.meta?.error ?? `Tell could not capture ${target}.`);
+          setDraftError(payload.meta?.error ?? `DesignProof could not capture ${target}.`);
           const sid = sessionId || newSessionId();
           setSessionId(sid);
           const title = sessionTitleFromUrl(target);
@@ -469,7 +469,7 @@ export default function HomePage() {
             title: "Capture failed",
             message:
               payload.meta?.error ??
-              `Tell could not reach ${siteLabel(target)}. Fix the URL or capture backend — the demo fixture was not loaded.`,
+              `DesignProof could not reach ${siteLabel(target)}. Fix the URL or capture backend — the demo fixture was not loaded.`,
           });
           return;
         }
@@ -535,7 +535,7 @@ export default function HomePage() {
         showNotice({
           tone: "success",
           title: "Capture complete",
-          message: `Tell scanned ${siteLabel(liveReport.capture.url)} and found ${liveReport.score.total} findings.`,
+          message: `DesignProof scanned ${siteLabel(liveReport.capture.url)} and found ${liveReport.score.total} findings.`,
         });
       } catch {
         setCaptureNote(`Capture failed for ${siteLabel(target)}.`);
@@ -543,12 +543,12 @@ export default function HomePage() {
           live: false,
           requestedUrl: target,
           capturedUrl: "",
-          error: "Network error while contacting Tell's capture API.",
+          error: "Network error while contacting DesignProof's capture API.",
         });
         setReport(emptyReport);
         setSelectedId("");
         setCaptureState("idle");
-        setDraftError("Network error while contacting Tell's capture API.");
+        setDraftError("Network error while contacting DesignProof's capture API.");
         showNotice({
           tone: "error",
           title: "Capture failed",
@@ -768,7 +768,7 @@ export default function HomePage() {
         showNotice({
           tone: "success",
           title: "Site preview ready",
-          message: "Tell finished the create pass — review the preview. Capture a URL anytime to diagnose tells.",
+          message: "DesignProof finished the create pass — review the preview. Capture a URL anytime to diagnose tells.",
         });
       } catch (err) {
         clearCreateStepTimer();
@@ -951,7 +951,7 @@ export default function HomePage() {
         ? "Capturing rendered surface"
         : "";
   const operationDetail = creatingSite
-    ? siteCreateSteps[siteCreateStep] ?? "Tell is composing niche, research, skills, and preview…"
+    ? siteCreateSteps[siteCreateStep] ?? "DesignProof is composing niche, research, skills, and preview…"
     : setupStarting
     ? captureNote
     : setupJob && SETUP_ACTIVE_STATES.includes(setupJob.state)
@@ -1136,7 +1136,7 @@ export default function HomePage() {
       });
       setPatchSource("deterministic");
       setDraftState("ready");
-      setDraftError("Cursor-backed draft was unavailable, so Tell used the deterministic patch.");
+      setDraftError("Cursor-backed draft was unavailable, so DesignProof used the deterministic patch.");
     }
   }
 
@@ -1173,7 +1173,7 @@ export default function HomePage() {
         title: result.status === "passed" ? "Verified against rendered truth" : "Human review required",
         message: result.status === "passed"
           ? `The live recapture improved by ${Math.abs(result.proof.scoreDelta)} points with no focus regression.`
-          : "Tell kept the change isolated and surfaced the measured tradeoffs for review.",
+          : "DesignProof kept the change isolated and surfaced the measured tradeoffs for review.",
       });
     } catch (error) {
       setProofState("error");
@@ -1196,7 +1196,7 @@ export default function HomePage() {
       });
       const payload = await res.json();
       if (!res.ok) throw new Error(payload.error ?? "Could not revert the proof patch.");
-      if (!payload.reverted) throw new Error("Tell could not find an applied proof patch to revert.");
+      if (!payload.reverted) throw new Error("DesignProof could not find an applied proof patch to revert.");
       setProofResult(null);
       setProofState("idle");
       setProofError("");
@@ -1241,7 +1241,7 @@ export default function HomePage() {
     if (!proposal) return;
     const patch = proposal.files.map((file) => file.unifiedDiff).join("\n\n");
     const cursorHandoff = [
-      `Tell generated a UI fix for ${report.capture.url}.`,
+      `DesignProof generated a UI fix for ${report.capture.url}.`,
       "",
       "Apply this unified diff in the matching local repository, then run the app and verify the affected route visually.",
       sourceContext?.mode === "repo"
@@ -1589,7 +1589,7 @@ const showProofWorkflow = Boolean(proposal) || proofState !== "idle";
       {isRepo && !setupJob ? (
         <p className="flex items-center gap-2 font-mono text-meta text-secondary">
           <Github className="h-3.5 w-3.5 text-accent" />
-          Tell will clone this repo, read its README to find the run command, start it, and capture the localhost URL for you.
+          DesignProof will clone this repo, read its README to find the run command, start it, and capture the localhost URL for you.
         </p>
       ) : null}
 
@@ -1672,7 +1672,7 @@ const showProofWorkflow = Boolean(proposal) || proofState !== "idle";
                   ? captureMeta.error
                   : designBrief
                     ? siteCreateError ||
-                      "Submit a create brief on Home — Tell runs niche, research, and craft without the old Studio form."
+                      "Submit a create brief on Home — DesignProof runs niche, research, and craft without the old Studio form."
                     : "Paste a live URL and capture. The offline fixture loads only from Offline mode."}
               </p>
               {captureMeta?.error ? (

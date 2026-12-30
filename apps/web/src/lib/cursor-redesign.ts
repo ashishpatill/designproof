@@ -97,11 +97,11 @@ export async function proposeWithCursorAgent(
     const { Agent } = await importSdk("@cursor/sdk");
     const model = process.env.CURSOR_MODEL?.trim() || "composer-2.5";
     const prompt = [
-      "You are Tell's server-side redesign agent.",
+      "You are DesignProof's server-side redesign agent.",
       "Return JSON only. Do not edit files. Do not run tools. Do not include Markdown fences.",
       "Draft a unified diff against the supplied real project sources that materially improves the captured product.",
       "Rules:",
-      "- Keep Tell's deterministic reconciliation as the safety floor.",
+      "- Keep DesignProof's deterministic reconciliation as the safety floor.",
       "- Do not force global text colors over unknown backgrounds.",
       "- You may change TSX/JSX structure, hierarchy, copy, responsive layout, and interaction states when the direction calls for it.",
       "- A palette swap alone is not a redesign. Create a coherent product-level improvement while preserving existing behavior.",

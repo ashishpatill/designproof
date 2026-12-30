@@ -8,7 +8,7 @@ import type { ComposerMode, RecentSession } from "@/lib/recent-sessions";
 import { svgSessionThumb } from "@/lib/session-thumb";
 
 // Never show third-party product brands as templates/chips under the composer
-// (see composer-brand-denylist.ts). Starters must be Tell specimens only.
+// (see composer-brand-denylist.ts). Starters must be DesignProof specimens only.
 
 const MODES: { id: ComposerMode; label: string; icon: typeof PenLine }[] = [
   { id: "design", label: "Create a site", icon: PenLine },
@@ -63,8 +63,8 @@ export function EntryHome({
         </div>
         <h1 className="tell-home__title">What do you want to design?</h1>
         <p className="tell-home__sub">
-          Name the product story. Shape the surface with Tell-owned controls — never third-party brands.
-          Create a site from a brief — Tell matches niche, runs research routing, and shows a preview before you
+          Name the product story. Shape the surface with DesignProof's own controls — never third-party brands.
+          Create a site from a brief — DesignProof matches the niche, runs research routing, and shows a preview before you
           touch anything. Or paste a live URL to diagnose tells.
         </p>
       </div>
@@ -147,7 +147,7 @@ export function EntryHome({
 
       {mode === "design" ? (
         <p className="tell-home__controls-note">
-          v1 Design Controls — Tell-owned options only. No third-party starter brands.
+          v1 Design Controls — DesignProof's own options only. No third-party starter brands.
         </p>
       ) : null}
 

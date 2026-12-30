@@ -60,7 +60,7 @@ describe("composer brand denylist", () => {
     }
   });
 
-  it("keeps DesignControls option labels Tell-owned (no competitor brands)", () => {
+  it("keeps DesignControls option labels DesignProof-owned (no competitor brands)", () => {
     for (const label of allDesignControlLabels()) {
       expect(findDeniedComposerBrands(label), label).toEqual([]);
     }

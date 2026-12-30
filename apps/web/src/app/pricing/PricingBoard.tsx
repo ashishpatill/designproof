@@ -148,8 +148,6 @@ export function PricingBoard() {
         </button>
       </div>
 
-      <p className="pr-cadence-note">{PRICE_NOTE}</p>
-
       <ol className="pr-cards">
         {PLAN_LADDER.map((plan: PlanConfig) => {
           const price = cadence === "yearly" ? plan.prices.yearly : plan.prices.monthly;
@@ -243,7 +241,11 @@ export function PricingBoard() {
                 </p>
                 {savings ? <p className="pr-card__save">Save ${savings} a year</p> : null}
               </header>
-              <p className="pr-card__blurb">{plan.blurb}</p>
+              <ul className="pr-card__blurb">
+                {plan.blurb.split(" · ").map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
               {isCurrent && paidPlan ? (
                 <p className="pr-card__current-note">
                   You’re on {paidPlan === "studio" ? "Studio" : "Maker"}. Billing changes and
@@ -255,6 +257,8 @@ export function PricingBoard() {
           );
         })}
       </ol>
+
+      <p className="pr-cadence-note">{PRICE_NOTE}</p>
 
       <p className="pr-trust" data-testid="pricing-trust">
         Secure checkout by Dodo Payments · Cancel or change plan anytime in billing · Access

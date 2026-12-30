@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     if (!parsedReport.success) {
       return NextResponse.json(
         {
-          error: "Invalid or missing Tell report. Capture a page first, then draft a fix.",
+          error: "Invalid or missing DesignProof report. Capture a page first, then draft a fix.",
           details: parsedReport.error.flatten(),
         },
         { status: 400 },

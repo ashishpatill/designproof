@@ -1,5 +1,5 @@
 /**
- * Shared DesignControls catalogs — Tell-owned SiteKind + taste codes only.
+ * Shared DesignControls catalogs — DesignProof-owned SiteKind + taste codes only.
  * Maps friendly UI labels ↔ DesignBrief / TasteControls fields.
  * Never list third-party product brands as options.
  */
@@ -18,7 +18,7 @@ export type BusinessGoal = "leads" | "demos" | "trust" | "sales" | "activation";
 /** UI fidelity ladder — composer/session field; applied when building a brief. */
 export type DesignFidelity = "wire" | "craft" | "proof";
 
-/** Tell palette accent tokens (hex only — matches DesignBrief.brandAccent). */
+/** DesignProof palette accent tokens (hex only — matches DesignBrief.brandAccent). */
 export type AccentToken = "terracotta" | "ink" | "forest" | "ocean";
 
 export type DesignControlOption<T extends string = string> = {
@@ -47,7 +47,7 @@ export const ACCENT_HEX: Record<AccentToken, string> = {
   ocean: "#1F4B6E",
 };
 
-/** Curated Surfaces for home chip bar (Tell specimens / SiteKind only). */
+/** Curated Surfaces for home chip bar (DesignProof specimens / SiteKind only). */
 export const SURFACE_OPTIONS_COMPACT: readonly DesignControlOption<SiteKind>[] = [
   { value: "agent-harness", label: "Agent harness", hint: "harness · Tiller specimen" },
   { value: "control-plane-oss", label: "Control plane", hint: "keel · specimen" },

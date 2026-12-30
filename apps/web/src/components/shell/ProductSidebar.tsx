@@ -100,7 +100,7 @@ export function ProductSidebar({
   return (
     <nav
       className="tell-rail"
-      aria-label="Tell app"
+      aria-label="DesignProof app"
       data-testid="product-sidebar"
       data-expanded={open ? "true" : "false"}
       data-pinned={pinned ? "true" : "false"}
@@ -116,16 +116,16 @@ export function ProductSidebar({
       <Link
         href="/"
         className="tell-rail__brand"
-        aria-label="Tell home"
-        title="Tell"
+        aria-label="DesignProof home"
+        title="DesignProof"
         onClick={onHome}
       >
         <span className="tell-rail__mark" aria-hidden>
           ⊕
         </span>
         <span className="tell-rail__brand-text">
-          <span className="tell-rail__brand-name">Tell</span>
-          <span className="tell-rail__brand-meta">Proof</span>
+          <span className="tell-rail__brand-name">DesignProof</span>
+          <span className="tell-rail__brand-meta">Studio</span>
         </span>
       </Link>
 
