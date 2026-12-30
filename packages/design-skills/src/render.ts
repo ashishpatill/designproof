@@ -7,6 +7,7 @@
  */
 import { count, helmSessionTurns, loomLine, PRESS_SIGS, keelSessionTurns } from "./copy";
 import { renderCss } from "./css";
+import { pruneDocumentCss } from "./css-ship";
 import { careStageLabels, dossierPlate, horizonPlot, isReading, miniPageMatter, planFigures, stackDiagram, type FigurePlan } from "./figures";
 import {
   motionHasNarrative,
@@ -3215,7 +3216,9 @@ function scripts(spec: DesignSpec): string {
 
 /** Self-contained HTML document for iframe preview / static showcase. */
 export function renderPreviewHtml(spec: DesignSpec): string {
-  return pruneDeadFooterLinks(renderPreviewPage(spec));
+  // Post-process order matters: dead-link pruning edits anchors, then CSS shipping keeps
+  // only rules whose selectors can match this exact document (measured -70% payload).
+  return pruneDocumentCss(pruneDeadFooterLinks(renderPreviewPage(spec)));
 }
 
 /**
