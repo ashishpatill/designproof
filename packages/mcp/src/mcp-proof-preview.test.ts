@@ -82,6 +82,17 @@ describe("tell_proof_verify preview input", () => {
     expect(["review", "failed"]).toContain(result.status);
   });
 
+  it("optionally attaches a self-attested v1 receipt without changing the result", async () => {
+    const result = await handleProofVerify({ previewHtml: MINIMAL_PREVIEW, receipt: true });
+    expect(result.mode).toBe("preview");
+    expect(result.receipt).toBeDefined();
+    expect(result.receipt?.schemaVersion).toBe(1);
+    expect(result.receipt?.attestation).toBe("self-attested");
+    expect(result.receipt?.gates[0]?.id).toBe("proof.verify");
+    expect(["PASS", "FAIL", "PROVISIONAL"]).toContain(result.receipt?.verdict.status);
+    expect(result.receipt?.payloadHash).toMatch(/^[a-f0-9]{64}$/);
+  });
+
   it("rejects preview HTML that fails the transfer-bytes budget before capture", async () => {
     const fat = MINIMAL_PREVIEW.replace(
       "</body>",

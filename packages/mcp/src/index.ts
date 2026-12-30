@@ -194,6 +194,10 @@ server.tool(
     revertOnFail: z.boolean().optional(),
     screenshotDir: z.string().optional(),
     maxCritiqueRounds: z.number().int().min(1).max(3).optional(),
+    receipt: z
+      .boolean()
+      .optional()
+      .describe("Attach a self-attested v1 proof receipt (catalog stays 11; legacy result fields unchanged)."),
   },
   async ({
     url,
@@ -205,6 +209,7 @@ server.tool(
     revertOnFail,
     screenshotDir,
     maxCritiqueRounds,
+    receipt,
   }) => {
     const result = await handleProofVerify({
       url,
@@ -216,6 +221,7 @@ server.tool(
       revertOnFail,
       screenshotDir,
       maxCritiqueRounds,
+      receipt,
     });
     return asJson(result);
   },

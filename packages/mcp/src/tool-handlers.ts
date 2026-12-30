@@ -32,6 +32,7 @@ import {
   writeTrainingEvent,
 } from "@tell/design-skills/training-data-sink";
 import { OfflineRedesignGenerator } from "@tell/redesign";
+import { loadBundledRuleRegistry, sealReceipt, type ReceiptV1 } from "@tell/receipt";
 import {
   TellReport,
   type Finding,
@@ -210,6 +211,56 @@ export async function handleRedesign(
   return proposal;
 }
 
+/**
+ * Optional self-attested v1 receipt for tell_proof_verify. Detector findings
+ * from the legacy pipeline are not mapped to receipt findings (they are not in
+ * the pinned v2 rule registry); the proof gate carries the verdict honestly.
+ */
+function buildProofReceipt(
+  result: { status: "passed" | "review" | "failed"; proof?: { url?: string }; previewUrl?: string },
+): ReceiptV1 {
+  const registry = loadBundledRuleRegistry();
+  const gateStatus =
+    result.status === "passed" ? "PASS" : result.status === "failed" ? "FAIL" : "SKIPPED_UNVERIFIED";
+  return sealReceipt(
+    {
+      receiptId: `rcpt-mcp-${randomUUID()}`,
+      issuedAt: new Date().toISOString(),
+      verifier: { name: "mcp.tell_proof_verify", version: "0.1.0" },
+      subject: {
+        ...(result.proof?.url ?? result.previewUrl ? { url: result.proof?.url ?? result.previewUrl } : {}),
+      },
+      environment: {
+        node: process.version,
+        os: `${process.platform}-${process.arch}`,
+        ci: Boolean(process.env.CI && process.env.CI !== "false"),
+      },
+      gates: [
+        {
+          id: "proof.verify",
+          title: "tell_proof_verify gate",
+          required: true,
+          tier: "VERIFIED_PROOF",
+          status: gateStatus,
+        },
+      ],
+      findings: [],
+      unverifiedGaps:
+        gateStatus === "SKIPPED_UNVERIFIED"
+          ? [
+              {
+                gateId: "proof.verify",
+                area: "proof-review",
+                reason: "tell_proof_verify returned review (no verified pass/fail); receipt stays PROVISIONAL",
+              },
+            ]
+          : [],
+      artifacts: [],
+    },
+    registry,
+  );
+}
+
 /** tell_proof_verify — patch mode ({url, patch}) or preview mode ({previewHtml}). */
 export async function handleProofVerify(args: {
   url?: string;
@@ -222,7 +273,9 @@ export async function handleProofVerify(args: {
   revertOnFail?: boolean;
   screenshotDir?: string;
   maxCritiqueRounds?: number;
-}): Promise<Awaited<ReturnType<typeof verifyProofPatch>>> {
+  /** Attach a self-attested v1 receipt (does not change legacy result fields). */
+  receipt?: boolean;
+}): Promise<Awaited<ReturnType<typeof verifyProofPatch>> & { receipt?: ReceiptV1 }> {
   const projectRoot = args.projectRoot ?? process.cwd();
   const previewHtml = args.previewHtml?.trim() ?? "";
 
@@ -274,7 +327,8 @@ export async function handleProofVerify(args: {
       },
       { via: "mcp.tell_proof_verify", url: result.previewUrl ?? "preview://local", projectRoot },
     );
-    return { ...result, mode: "preview" as const };
+    const previewOut = { ...result, mode: "preview" as const };
+    return args.receipt ? { ...previewOut, receipt: buildProofReceipt(previewOut) } : previewOut;
   }
 
   const url = args.url?.trim() ?? "";
@@ -307,7 +361,8 @@ export async function handleProofVerify(args: {
     },
     { via: "mcp.tell_proof_verify", url, projectRoot },
   );
-  return { ...result, mode: "patch" as const };
+  const patchOut = { ...result, mode: "patch" as const };
+  return args.receipt ? { ...patchOut, receipt: buildProofReceipt(patchOut) } : patchOut;
 }
 
 /** tell_proof_revert — no training write (revert only). */

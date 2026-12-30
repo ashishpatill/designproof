@@ -15,6 +15,7 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@tell/core": "workspace:*",
     "@tell/design-skills": "workspace:*",
+    "@tell/receipt": "workspace:*",
     "@tell/redesign": "workspace:*",
     "@tell/schema": "workspace:*",
     "@tell/taste": "workspace:*",
