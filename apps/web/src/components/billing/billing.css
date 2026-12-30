@@ -35,7 +35,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.55rem;
-  padding: 0.5rem 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.95rem;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -55,13 +56,14 @@
 }
 
 .billing-btn--secondary {
-  border: 1px solid rgb(var(--accent));
+  border: 1px solid rgb(var(--border));
   background: transparent;
-  color: rgb(var(--accent));
+  color: rgb(var(--text));
 }
 
 .billing-btn--secondary:hover {
-  background: rgb(var(--accent) / 0.12);
+  border-color: rgb(var(--text-muted));
+  background: rgb(var(--text) / 0.05);
 }
 
 .billing-btn--ghost {
@@ -237,14 +239,17 @@
 
 /* Settings → Plan section */
 
+.billing-plan__tier {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgb(var(--text-muted));
+  white-space: nowrap;
+}
+
 .billing-plan {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1rem;
-  border: 1px solid rgb(var(--border));
-  border-radius: 0.75rem;
-  background: rgb(var(--surface) / 0.6);
+  gap: 0.55rem;
 }
 
 .billing-plan__head {
@@ -256,69 +261,166 @@
 
 .billing-plan__title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.25rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
   color: rgb(var(--text));
 }
 
 .billing-plan__body {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: rgb(var(--text-secondary));
+}
+
+.billing-plan__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: rgb(var(--text-secondary));
+}
+
+.billing-plan__meta > span {
+  white-space: nowrap;
+}
+
+.billing-plan__meta-reset {
+  color: rgb(var(--text-muted));
+}
+
+.billing-plan__state,
+.billing-plan__unavailable {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 2px solid rgb(var(--border));
+  border-radius: 0.4rem;
+  background: rgb(var(--text) / 0.04);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgb(var(--text-secondary));
+}
+
+.billing-plan__state--warn {
+  border-left-color: rgb(var(--drift));
+  background: rgb(var(--drift) / 0.09);
+  color: rgb(var(--text));
+}
+
+.billing-plan__unavailable {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .billing-plan__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.billing-plan__tip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid rgb(var(--border));
-}
-
-.billing-plan__tip-copy {
-  margin: 0;
-  font-size: 0.8rem;
-  color: rgb(var(--text-muted));
-}
-
-.billing-plan__usage {
-  margin: 0;
-  font-size: 0.8rem;
-  color: rgb(var(--text-secondary));
-}
-
-.billing-plan__state {
-  margin: 0;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid rgb(var(--border));
-  border-radius: var(--radius-card);
-  background: rgb(var(--bg));
-  color: rgb(var(--text-secondary));
-  font-size: 0.8rem;
-  line-height: 1.45;
-}
-
-.billing-plan__state--warn {
-  border-color: rgb(var(--drift));
-  color: rgb(var(--text));
+  margin-top: 0.35rem;
 }
 
 .billing-plan__note {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: rgb(var(--text-muted));
 }
 
-/* Shared checkout status line */
+.billing-plan__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem 1rem;
+  margin-top: 0.15rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 0.78rem;
+  color: rgb(var(--text-muted));
+}
+
+.billing-plan__foot .billing-link {
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.billing-plan__foot-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+
+.billing-plan__tip-copy {
+  font-size: 0.78rem;
+  color: rgb(var(--text-muted));
+}
+
+.billing-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  color: rgb(var(--text-secondary));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--text-muted));
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.billing-link:hover {
+  color: rgb(var(--text));
+  text-decoration-color: currentColor;
+}
+
+.billing-link:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.billing-link:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 640px) {
+  .billing-plan__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .billing-plan__actions .billing-btn {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .billing-plan__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .billing-link {
+    min-height: 2.5rem;
+  }
+}
 
 .billing-status {
   margin: 0;

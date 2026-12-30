@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, Check } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
@@ -29,7 +30,7 @@ type LoadState = "loading" | "ready" | "unavailable";
  * the session and origin server-side. No optimistic claims: if the plan cannot
  * be resolved we say so instead of rendering "Free".
  */
-export function AccountPanel() {
+export function AccountPanel({ children }: { children?: ReactNode } = {}) {
   const titleId = useId();
   const deleteErrorId = useId();
   const [reloadKey, setReloadKey] = useState(0);
@@ -284,12 +285,6 @@ export function AccountPanel() {
   if (state === "loading") {
     return (
       <div className="dp-account-panel" aria-live="polite" aria-busy="true">
-        <div className="dp-account-panel__head">
-          <p className="dp-account-panel__eyebrow">Account</p>
-          <h3 id={titleId} className="dp-account-panel__title">
-            Account
-          </h3>
-        </div>
         <div className="dp-account-skeleton" aria-hidden="true">
           <span />
           <span />
@@ -305,10 +300,6 @@ export function AccountPanel() {
   if (state === "unavailable") {
     return (
       <div className="dp-account-panel" role="alert">
-        <div className="dp-account-panel__head">
-          <p className="dp-account-panel__eyebrow">Account</p>
-          <h3 className="dp-account-panel__title">Account</h3>
-        </div>
         <p className="dp-account-panel__copy">Account information is unavailable right now. Try again.</p>
         <div className="dp-account-actions">
           <button
@@ -319,6 +310,7 @@ export function AccountPanel() {
             Try again
           </button>
         </div>
+        {children}
       </div>
     );
   }
@@ -326,42 +318,109 @@ export function AccountPanel() {
   if (!signedIn) {
     return (
       <div className="dp-account-panel">
-        <div className="dp-account-panel__head">
-          <p className="dp-account-panel__eyebrow">Account</p>
-          <h3 className="dp-account-panel__title">Your account</h3>
-        </div>
         <p className="dp-account-panel__copy">
-          Sign in to see your plan, manage your profile and control your session.
+          Sign in to see your plan, update your profile and manage your sessions.
         </p>
         <div className="dp-account-actions">
           <Link href="/auth/sign-in" className="dp-account-btn dp-account-btn--primary">
             Sign in or create an account
           </Link>
         </div>
+        {children}
       </div>
     );
   }
 
   return (
     <div className="dp-account-panel" aria-labelledby={titleId}>
-      <div className="dp-account-panel__head">
-        <div>
-          <p className="dp-account-panel__eyebrow">Account</p>
-          <h3 id={titleId} className="dp-account-panel__title">
-            Account
+      <div className="dp-account-identity">
+        <div className="dp-account-identity__text">
+          <h3 id={titleId} className="dp-account-identity__name">
+            {displayName || email || "Signed in"}
           </h3>
+          {email ? <p className="dp-account-identity__email">{email}</p> : null}
         </div>
-        <button
-          type="button"
-          className="dp-account-btn dp-account-btn--ghost"
-          disabled={signingOut || deleting}
-          onClick={() => {
-            void signOut();
-          }}
-        >
-          {signingOut ? "Signing out…" : "Sign out"}
-        </button>
+        <div className="dp-account-identity__actions">
+          {!editingName ? (
+            <button
+              type="button"
+              className="dp-account-btn dp-account-btn--ghost"
+              disabled={deleting}
+              onClick={() => {
+                setEditingName(true);
+                setNameDraft(displayName);
+                setNameError("");
+                setNameNotice("");
+              }}
+            >
+              Edit name
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="dp-account-btn dp-account-btn--ghost"
+            disabled={signingOut || deleting}
+            onClick={() => {
+              void signOut();
+            }}
+          >
+            {signingOut ? "Signing out…" : "Sign out"}
+          </button>
+        </div>
       </div>
+
+      {editingName ? (
+        <form className="dp-account-form" onSubmit={saveName} noValidate>
+          <label htmlFor="dp-account-name" className="dp-account-field-label">
+            Display name
+          </label>
+          <div className="dp-account-inline-form">
+            <input
+              ref={nameInputRef}
+              id="dp-account-name"
+              name="name"
+              type="text"
+              className="dp-account-input"
+              autoComplete="name"
+              value={nameDraft}
+              disabled={savingName}
+              onChange={(event) => {
+                setNameDraft(event.target.value);
+                if (nameError) setNameError("");
+              }}
+              aria-invalid={nameError ? true : undefined}
+              aria-describedby={nameError ? "dp-account-name-error" : undefined}
+            />
+            <button type="submit" className="dp-account-btn dp-account-btn--primary" disabled={savingName}>
+              {savingName ? "Saving…" : "Save"}
+            </button>
+            <button
+              type="button"
+              className="dp-account-btn dp-account-btn--ghost"
+              disabled={savingName}
+              onClick={() => {
+                setEditingName(false);
+                setNameDraft(displayName);
+                setNameError("");
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+          {nameError ? (
+            <p id="dp-account-name-error" className="dp-account-error" role="alert">
+              {nameError}
+            </p>
+          ) : null}
+        </form>
+      ) : null}
+
+      {nameNotice ? (
+        <p className="dp-account-success" role="status">
+          <Check className="h-4 w-4" aria-hidden="true" />
+          {nameNotice}
+        </p>
+      ) : null}
 
       {actionError ? (
         <p className="dp-account-inline-error" role="alert">
@@ -389,95 +448,6 @@ export function AccountPanel() {
           </div>
         </section>
       )}
-
-      <section className="dp-account-section" aria-labelledby="dp-account-profile-title">
-        <h4 id="dp-account-profile-title" className="dp-account-section__title">
-          Profile
-        </h4>
-
-        <div className="dp-account-row">
-          <div>
-            <p className="dp-account-field-label">Display name</p>
-            <p className="dp-account-field-value">{displayName || "Not set"}</p>
-          </div>
-          {!editingName ? (
-            <button
-              type="button"
-              className="dp-account-btn dp-account-btn--ghost"
-              disabled={deleting}
-              onClick={() => {
-                setEditingName(true);
-                setNameDraft(displayName);
-                setNameError("");
-                setNameNotice("");
-              }}
-            >
-              Edit name
-            </button>
-          ) : null}
-        </div>
-
-        {editingName ? (
-          <form className="dp-account-form" onSubmit={saveName} noValidate>
-            <label htmlFor="dp-account-name" className="dp-account-field-label">
-              Display name
-            </label>
-            <div className="dp-account-inline-form">
-              <input
-                ref={nameInputRef}
-                id="dp-account-name"
-                name="name"
-                type="text"
-                className="dp-account-input"
-                autoComplete="name"
-                value={nameDraft}
-                disabled={savingName}
-                onChange={(event) => {
-                  setNameDraft(event.target.value);
-                  if (nameError) setNameError("");
-                }}
-                aria-invalid={nameError ? true : undefined}
-                aria-describedby={nameError ? "dp-account-name-error" : undefined}
-              />
-              <button type="submit" className="dp-account-btn dp-account-btn--primary" disabled={savingName}>
-                {savingName ? "Saving…" : "Save"}
-              </button>
-              <button
-                type="button"
-                className="dp-account-btn dp-account-btn--ghost"
-                disabled={savingName}
-                onClick={() => {
-                  setEditingName(false);
-                  setNameDraft(displayName);
-                  setNameError("");
-                }}
-              >
-                Cancel
-              </button>
-            </div>
-            {nameError ? (
-              <p id="dp-account-name-error" className="dp-account-error" role="alert">
-                {nameError}
-              </p>
-            ) : null}
-          </form>
-        ) : null}
-
-        {nameNotice ? (
-          <p className="dp-account-success" role="status">
-            <Check className="h-4 w-4" aria-hidden="true" />
-            {nameNotice}
-          </p>
-        ) : null}
-
-        <div className="dp-account-row">
-          <div>
-            <p className="dp-account-field-label">Email</p>
-            <p className="dp-account-field-value">{email || "Not provided by your auth provider"}</p>
-          </div>
-          {email ? <span className="dp-account-badge">Sign-in email</span> : null}
-        </div>
-      </section>
 
       <section className="dp-account-section" aria-labelledby="dp-account-password-title">
         <div className="dp-account-section__head">
@@ -590,6 +560,8 @@ export function AccountPanel() {
           </p>
         ) : null}
       </section>
+
+{children}
 
       <section className="dp-account-danger" aria-labelledby="dp-account-danger-title">
         <div className="dp-account-danger__head">

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronDown, X } from "lucide-react";
 import { ByokConfig, clearByok, loadByok, saveByok, byokHeaders } from "@/lib/byok";
 import {
   formatCaptureHealth,
@@ -18,6 +18,33 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
   const [testMessage, setTestMessage] = useState("");
   const [captureHealth, setCaptureHealth] = useState<CaptureHealthPayload | null>(null);
   const [captureHealthState, setCaptureHealthState] = useState<"idle" | "loading" | "error">("idle");
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollDown, setCanScrollDown] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const el = bodyRef.current;
+    if (!el) return;
+    const update = () => {
+      setCanScrollDown(el.scrollHeight - el.scrollTop - el.clientHeight > 24);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const timer = window.setInterval(update, 400);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.clearInterval(timer);
+    };
+  }, [open]);
+
+  const scrollDown = () => {
+    const el = bodyRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ top: Math.round(el.clientHeight * 0.78), behavior: reduce ? "auto" : "smooth" });
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -106,16 +133,16 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
       >
         <div className="tell-dialog__head">
           <div>
-            <h2 id={titleId} className="font-display text-2xl text-text">
+            <h2 id={titleId} className="tell-dialog__title">
               Settings
             </h2>
-            <p className="mt-1 text-sm text-secondary">
-              Plan and keys for this browser. Capture, detect, and reconcile need none.
+            <p className="tell-dialog__sub">
+              Your plan and profile, plus optional keys kept only in this browser.
             </p>
           </div>
           <button
             type="button"
-            className="tell-rail__btn"
+            className="tell-dialog__close"
             aria-label="Close settings"
             onClick={onClose}
           >
@@ -123,104 +150,114 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
           </button>
         </div>
 
-        <AccountPanel />
+        <div className="tell-dialog__body" ref={bodyRef}>
+          <AccountPanel>
+            <section className="tell-dialog__section" aria-labelledby="tell-settings-keys-title">
+            <div className="tell-dialog__section-head">
+              <h3 id="tell-settings-keys-title" className="tell-dialog__section-title">
+                Keys &amp; integrations
+              </h3>
+              <p className="tell-dialog__section-copy">
+                Bring your own keys for richer taste verdicts and patch drafts. They stay in this
+                browser; capture and diagnosis work without them.
+              </p>
+            </div>
 
-        <div className="mt-6 mb-2">
-          <h3 className="font-display text-lg text-text">Keys &amp; integrations</h3>
-          <p className="mt-1 text-sm text-secondary">
-            Bring your own keys. Stored only in this browser. Capture, detect, and reconcile need none.
-          </p>
+            <label className="tell-dialog__label" htmlFor="tell-byok-gemini">
+              <span>Gemini API key</span>
+              <input
+                id="tell-byok-gemini"
+                type="password"
+                autoComplete="off"
+                spellCheck={false}
+                value={config.geminiApiKey ?? ""}
+                onChange={(e) => setConfig((c) => ({ ...c, geminiApiKey: e.target.value }))}
+                placeholder="AIza… (optional)"
+              />
+            </label>
+
+            <label className="tell-dialog__label" htmlFor="tell-byok-cursor">
+              <span>Cursor API key</span>
+              <input
+                id="tell-byok-cursor"
+                type="password"
+                autoComplete="off"
+                spellCheck={false}
+                value={config.cursorApiKey ?? ""}
+                onChange={(e) => setConfig((c) => ({ ...c, cursorApiKey: e.target.value }))}
+                placeholder="cursor_… (optional)"
+              />
+            </label>
+
+            <div className="tell-dialog__actions">
+              <button
+                type="button"
+                onClick={save}
+                className="tell-dialog__btn tell-dialog__btn--primary"
+              >
+                {saved ? "Saved" : "Save keys"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  void testVoice();
+                }}
+                disabled={testState === "testing"}
+                className="tell-dialog__btn"
+              >
+                {testState === "testing" ? "Testing…" : "Test voice"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  clearByok();
+                  setConfig({});
+                  setSaved(false);
+                }}
+                className="tell-dialog__linkbtn"
+              >
+                Clear keys
+              </button>
+            </div>
+            {testMessage ? (
+              <p
+                className="tell-dialog__msg"
+                data-error={testState === "error" ? "true" : "false"}
+              >
+                {testMessage}
+              </p>
+            ) : null}
+            <p
+              className="tell-dialog__status"
+              data-ok={captureOk ? "true" : "false"}
+              data-loading={captureHealthState === "loading" ? "true" : "false"}
+              role="status"
+              aria-live="polite"
+            >
+              {captureLine}
+            </p>
+            <details className="tell-dialog__notes">
+              <summary>How keys are handled</summary>
+              <p className="tell-dialog__note">
+              Live capture uses server Playwright (or <code>TELL_CAPTURE_API_URL</code>). Browser
+              settings do not override that URL.
+            </p>
+            <p className="tell-dialog__note tell-dialog__note--boxed">
+              Deterministic core (capture → fingerprint → detect → reconcile) makes zero LLM calls.
+              Missing Gemini or Cursor keys fall back to local parsers — not a live-capture
+              substitute. Offline fixture is opt-in only.
+            </p>
+            </details>
+            </section>
+          </AccountPanel>
         </div>
-
-        <label htmlFor="tell-byok-gemini">
-          Gemini API key
-          <input
-            id="tell-byok-gemini"
-            type="password"
-            autoComplete="off"
-            spellCheck={false}
-            value={config.geminiApiKey ?? ""}
-            onChange={(e) => setConfig((c) => ({ ...c, geminiApiKey: e.target.value }))}
-            placeholder="Optional — taste & voice refinement"
-          />
-        </label>
-
-        <label htmlFor="tell-byok-cursor">
-          Cursor API key
-          <input
-            id="tell-byok-cursor"
-            type="password"
-            autoComplete="off"
-            spellCheck={false}
-            value={config.cursorApiKey ?? ""}
-            onChange={(e) => setConfig((c) => ({ ...c, cursorApiKey: e.target.value }))}
-            placeholder="Optional — richer patch drafts"
-          />
-        </label>
-
-        <p
-          className={`mt-4 rounded-md border px-3 py-2 font-mono text-meta ${
-            captureOk
-              ? "border-ok/30 bg-ok/10 text-secondary"
-              : captureHealthState === "loading"
-                ? "border-border bg-bg/40 text-muted"
-                : "border-drift/30 bg-drift/10 text-secondary"
-          }`}
-          role="status"
-          aria-live="polite"
-        >
-          {captureLine}
-        </p>
-        <p className="mt-2 font-mono text-meta text-muted">
-          Live capture uses server Playwright (or{" "}
-          <code className="text-secondary">TELL_CAPTURE_API_URL</code>). Browser settings do not override
-          that URL.
-        </p>
-
-        <p className="mt-4 rounded-md border border-border bg-bg/40 px-3 py-2 font-mono text-meta text-secondary">
-          Deterministic core (capture → fingerprint → detect → reconcile) makes zero LLM calls. Missing
-          Gemini or Cursor keys fall back to local parsers — not a live-capture substitute. Offline fixture
-          is opt-in only.
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={save}
-            className="rounded-md bg-accent px-3 py-2 font-semibold text-white transition hover:bg-accent-hover"
-          >
-            {saved ? "Saved" : "Save keys"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              void testVoice();
-            }}
-            disabled={testState === "testing"}
-            className="rounded-md border border-border px-3 py-2 text-secondary transition hover:text-text disabled:opacity-60"
-          >
-            {testState === "testing" ? "Testing…" : "Test voice"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              clearByok();
-              setConfig({});
-              setSaved(false);
-            }}
-            className="rounded-md border border-border px-3 py-2 text-secondary transition hover:text-text"
-          >
-            Clear
-          </button>
-        </div>
-        {testMessage ? (
-          <p
-            className={`mt-3 font-mono text-meta ${
-              testState === "error" ? "text-drift" : "text-secondary"
-            }`}
-          >
-            {testMessage}
-          </p>
+        {canScrollDown ? (
+          <div className="tell-dialog__morebar">
+            <button type="button" className="tell-dialog__more" onClick={scrollDown}>
+              More below
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         ) : null}
       </div>
     </div>

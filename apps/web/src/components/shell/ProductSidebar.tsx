@@ -21,6 +21,11 @@ export type ProductNavId = "home" | "showcase" | "studio" | "pricing";
 const COLLAPSE_DELAY_MS = 320;
 const PIN_KEY = "tell:rail-pinned";
 
+/** Below 700px the rail is a fixed bottom tab bar; hover/focus must not expand it. */
+function isCompactTabBar() {
+  return typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches;
+}
+
 /**
  * Single app chrome: left sidebar only.
  * Collapses to icons when idle; expands on hover / focus / pin.
@@ -55,7 +60,7 @@ export function ProductSidebar({
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(PIN_KEY);
-      if (stored === "1") {
+      if (stored === "1" && !isCompactTabBar()) {
         setPinned(true);
         setExpanded(true);
       }
@@ -72,13 +77,14 @@ export function ProductSidebar({
   }, []);
 
   const openRail = useCallback(() => {
+    if (isCompactTabBar()) return;
     clearLeave();
     setExpanded(true);
   }, [clearLeave]);
 
   const scheduleClose = useCallback(() => {
     clearLeave();
-    if (pinned) return;
+    if (pinned || isCompactTabBar()) return;
     leaveTimer.current = setTimeout(() => setExpanded(false), COLLAPSE_DELAY_MS);
   }, [clearLeave, pinned]);
 

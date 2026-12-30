@@ -6,9 +6,6 @@ import {
   FREE_CAPS,
   PLAN_CTA_LABELS,
   PLAN_LADDER,
-  TIP_AMOUNT_USD,
-  TIP_CTA_LABEL,
-  TIP_PRODUCT_ID,
   productIdFor,
   type Cadence,
 } from "@/lib/billing/plans";
@@ -18,7 +15,7 @@ import {
   type BillingSnapshot,
 } from "@/lib/billing/billing-events";
 import { openBillingPortal, startCheckout } from "@/lib/billing/start-checkout";
-import { PlanChip, type PlanChipState } from "./PlanChip";
+import type { PlanChipState } from "./PlanChip";
 import "./billing.css";
 
 function planName(plan: "free" | "maker" | "studio"): string {
@@ -31,10 +28,21 @@ function priceLine(plan: "free" | "maker" | "studio"): string {
   const monthly = config.prices.monthly;
   const yearly = config.prices.yearly;
   if (typeof monthly === "number" && typeof yearly === "number") {
-    return `$${monthly}/month or $${yearly}/year`;
+    return `$${monthly}/mo or $${yearly}/yr`;
   }
-  if (typeof monthly === "number") return monthly === 0 ? "$0" : `$${monthly}/month`;
+  if (typeof monthly === "number") return monthly === 0 ? "$0" : `$${monthly}/mo`;
   return "";
+}
+
+function formatDay(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso.slice(0, 10);
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 /**
@@ -58,6 +66,7 @@ export function SettingsPlanSection({
   const [snapshotUnavailable, setSnapshotUnavailable] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [, startTransition] = useTransition();
 
   const signedIn = Boolean(planState?.plan);
@@ -88,7 +97,7 @@ export function SettingsPlanSection({
       controller.abort();
       window.removeEventListener(BILLING_REFRESH_EVENT, onRefresh);
     };
-  }, [signedIn]);
+  }, [signedIn, refreshKey]);
 
   const begin = (id: string, productId?: string) => {
     if (!productId) {
@@ -129,17 +138,28 @@ export function SettingsPlanSection({
 
   const paid = plan === "maker" || plan === "studio";
   const statusValue = snapshot?.status ?? "active";
-  const periodEnd = snapshot?.periodEnd ? snapshot.periodEnd.slice(0, 10) : null;
+  const periodEnd = snapshot?.periodEnd ? formatDay(snapshot.periodEnd) : null;
   const paymentIssue =
     paid && (statusValue === "past_due" || statusValue === "paused" || statusValue === "on_hold");
   const cancelled = paid && statusValue === "cancelled";
 
-  const price = priceLine(plan);
-  const bodyLine =
-    plan === "free"
-      ? `Free · hosted flash · ${FREE_CAPS.generationsPerUserPerDay} generations/day · resets ${FREE_CAPS.resetLabel}`
-      : `${planName(plan)} · ${price}${snapshot?.cycle ? ` · billed ${snapshot.cycle}` : ""}`;
+  // The headline states the billed amount only — the chip beside "Plan"
+  // already names the tier, so repeating "Maker" three times is noise.
+  const planConfig = PLAN_LADDER.find((entry) => entry.id === plan);
+  const cycle =
+    snapshot?.cycle === "yearly" || snapshot?.cycle === "monthly" ? snapshot.cycle : null;
+  let bodyLine: string;
+  if (plan === "free") {
+    bodyLine = `${FREE_CAPS.generationsPerUserPerDay} hosted generations a day`;
+  } else if (planConfig && cycle && typeof planConfig.prices[cycle] === "number") {
+    const amount = planConfig.prices[cycle] as number;
+    bodyLine = cycle === "yearly" ? `$${amount} a year` : `$${amount} a month`;
+  } else {
+    bodyLine = priceLine(plan) || planName(plan);
+  }
 
+  // Renewal is calm metadata; only a real payment/cancel state earns a callout.
+  let renewalLine: string | null = null;
   let stateLine: string | null = null;
   if (paymentIssue) {
     stateLine = periodEnd
@@ -150,18 +170,18 @@ export function SettingsPlanSection({
       ? `Cancelled — ${planName(plan)} stays active through ${periodEnd}. Reactivate in billing if you want to keep it.`
       : "Cancelled — your plan has ended. You can restart any plan from the pricing page.";
   } else if (paid && periodEnd) {
-    stateLine = `${planName(plan)} renews on ${periodEnd}.`;
+    renewalLine = `Renews ${periodEnd}`;
   }
 
+  const metered = plan === "free" || (snapshot ? snapshot.dailyCap < 100_000 : false);
   const usageLine = snapshot
-    ? plan === "free"
-      ? `${snapshot.usedToday} of ${snapshot.dailyCap} hosted flash generations used today · resets ${FREE_CAPS.resetLabel}`
-      : snapshot.dailyCap < 100_000
-        ? `${snapshot.usedToday} of ${snapshot.dailyCap} generations used today · resets ${FREE_CAPS.resetLabel}`
-        : `${snapshot.usedToday} generated today · higher daily pool · resets ${FREE_CAPS.resetLabel}`
+    ? `${snapshot.usedToday.toLocaleString("en-US")} of ${snapshot.dailyCap.toLocaleString("en-US")} generations today`
     : loading
       ? "Checking your plan with the entitlement service…"
       : null;
+  const resetLine = snapshot && metered ? `Resets ${FREE_CAPS.resetLabel}` : null;
+
+  const showPortal = Boolean(snapshot?.hasBillingAccount) || paid;
 
   return (
     <section
@@ -174,15 +194,30 @@ export function SettingsPlanSection({
         <h3 id="billing-plan-title" className="billing-plan__title">
           Plan
         </h3>
-        {planState ? <PlanChip state={chipState} /> : null}
+        {planState ? (
+          <span className="billing-plan__tier">
+            {planName(plan)}
+            {chipState.period ? ` · ${chipState.period}` : ""}
+          </span>
+        ) : null}
       </div>
 
       <p className="billing-plan__body">{bodyLine}</p>
 
-      {usageLine ? (
-        <p className="billing-plan__usage" data-testid="settings-plan-usage" role="status">
-          {usageLine}
-        </p>
+      {renewalLine || usageLine ? (
+        <div className="billing-plan__meta">
+          {renewalLine ? (
+            <span data-testid="settings-plan-state" role="status">
+              {renewalLine}
+            </span>
+          ) : null}
+          {usageLine ? (
+            <span data-testid="settings-plan-usage" role="status">
+              {usageLine}
+              {resetLine ? <span className="billing-plan__meta-reset"> · {resetLine}</span> : null}
+            </span>
+          ) : null}
+        </div>
       ) : null}
 
       {stateLine ? (
@@ -196,9 +231,19 @@ export function SettingsPlanSection({
       ) : null}
 
       {!snapshot && snapshotUnavailable && !loading ? (
-        <p className="billing-plan__state" role="status" data-testid="settings-plan-unavailable">
-          Live billing details are temporarily unavailable. We’re showing the plan from your
-          account, not inventing usage or a renewal date — try opening Settings again shortly.
+        <p className="billing-plan__unavailable" role="status" data-testid="settings-plan-unavailable">
+          <span>
+            Live billing details are unavailable right now. Showing your plan from account data —
+            no usage or renewal date is invented.
+          </span>
+          <button
+            type="button"
+            className="billing-link"
+            data-testid="settings-plan-retry"
+            onClick={() => setRefreshKey((value) => value + 1)}
+          >
+            Retry
+          </button>
         </p>
       ) : null}
 
@@ -207,7 +252,7 @@ export function SettingsPlanSection({
           <>
             <button
               type="button"
-              className="billing-btn billing-btn--primary"
+              className="billing-btn billing-btn--secondary"
               data-testid="settings-plan-cta-maker"
               disabled={busy !== null}
               onClick={() => begin("maker", productIdFor("maker", cadence))}
@@ -229,7 +274,7 @@ export function SettingsPlanSection({
         {plan === "maker" ? (
           <button
             type="button"
-            className="billing-btn billing-btn--primary"
+            className="billing-btn billing-btn--secondary"
             data-testid="settings-plan-cta-studio"
             disabled={busy !== null}
             onClick={() => begin("studio", productIdFor("studio", cadence))}
@@ -238,10 +283,10 @@ export function SettingsPlanSection({
           </button>
         ) : null}
 
-        {snapshot?.hasBillingAccount || paid ? (
+        {showPortal ? (
           <button
             type="button"
-            className="billing-btn billing-btn--secondary"
+            className="billing-btn billing-btn--ghost"
             data-testid="settings-plan-manage"
             disabled={busy !== null}
             onClick={manageBilling}
@@ -249,29 +294,6 @@ export function SettingsPlanSection({
             {busy === "portal" ? "Opening…" : "Manage billing"}
           </button>
         ) : null}
-
-        <Link className="billing-btn billing-btn--ghost" href="/pricing">
-          Compare plans
-        </Link>
-      </div>
-
-      {plan === "studio" ? (
-        <p className="billing-plan__note">You’re on Studio — our highest plan.</p>
-      ) : null}
-
-      <div className="billing-plan__tip">
-        <p className="billing-plan__tip-copy">
-          Tip ${TIP_AMOUNT_USD} — gratitude only, no extra capacity.
-        </p>
-        <button
-          type="button"
-          className="billing-btn billing-btn--ghost"
-          data-testid="settings-plan-cta-tip"
-          disabled={busy !== null}
-          onClick={() => begin("tip", TIP_PRODUCT_ID)}
-        >
-          {busy === "tip" ? "Opening…" : TIP_CTA_LABEL}
-        </button>
       </div>
 
       {status ? (
@@ -279,6 +301,12 @@ export function SettingsPlanSection({
           {status}
         </p>
       ) : null}
+
+      <div className="billing-plan__foot">
+        <Link className="billing-link" href="/pricing">
+          Compare all plans and pricing
+        </Link>
+      </div>
     </section>
   );
 }
