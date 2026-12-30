@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": "1",
+  "packId": "accent-pack",
+  "name": "Accent saturation pack (example)",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Example third-party rule pack: flags oversaturated high-contrast accents. Data only; no code execution.",
+  "permissions": {
+    "fsScope": "none",
+    "network": false,
+    "exec": false,
+    "maxRules": 10
+  },
+  "rules": [
+    {
+      "ruleId": "XP-ACCENTPACK-001",
+      "title": "Oversaturated high-contrast accent",
+      "summary": "Accent saturation is at or above 0.80 while contrast ratio is at or above 4.5.",
+      "severity": "P2",
+      "tier": "VERIFIED_PROOF",
+      "predicate": {
+        "op": "all",
+        "children": [
+          { "op": "fact-gte", "fact": "accent.saturation", "value": 0.8 },
+          { "op": "fact-gte", "fact": "contrast.ratio", "value": 4.5 }
+        ]
+      },
+      "locatorFact": "selector",
+      "remediation": "Use a calmer accent drawn from the project token palette.",
+      "admission": {
+        "positives": ["broken-a", "broken-b"],
+        "decoys": ["clean-a"]
+      }
+    }
+  ],
+  "signature": null
+}

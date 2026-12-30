@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "paths": {
+      "@tell/schema": ["../schema/src"],
+      "@tell/receipt": ["../receipt/src"],
+      "@tell/trust": ["../trust/src"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}
