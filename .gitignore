@@ -58,6 +58,17 @@ research/shots/
 # Local motion verification clips (binaries) — regenerate via pnpm record:template-motion
 docs/media/motion-clips/
 
+# Design Data Foundry — local-only episodes, sync state, training artifacts (never git)
+.designproof/
+artifacts/
+training/artifacts/
+fixtures/**/outbox/
+*.local.jsonl
+
+# Python caches from external training scripts
+__pycache__/
+*.pyc
+
 # Throwaway probes written during a research loop to answer one question.
 # Anything worth keeping graduates into scripts/design-research/.
 scripts/tmp/
