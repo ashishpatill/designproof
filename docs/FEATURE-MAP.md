@@ -1,6 +1,6 @@
 # Feature map
 
-Updated 2026-12-27. Status legend: **Shipped** (code in this checkout, tested) ·
+Updated 2026-12-30. Status legend: **Shipped** (code in this checkout, tested) ·
 **Local working-tree validation** (Phase 0–5 landed locally with fixture-scale eval
 gates, uncommitted) · **WIP** · **Planned** (in the 2.0 Plan of Record, not built) ·
 **External** (requires user-provided infrastructure, not executed or claimed).
@@ -19,6 +19,7 @@ Back: [`README.md`](./README.md) (index) · [`VISION.md`](./VISION.md) · [`GOVE
 | Showcase / specimens | WIP | `apps/web/src/app/showcase/`, `packages/design-skills/src/templates.ts` | `apps/web`, `packages/design-skills` | In-repo `/showcase/*` specimens (Crease, Baseline, Northstar, etc.); keep labels honest. |
 | Site craft / domain research / matchday | Shipped (polish parked) | `packages/design-skills`, `.cursor/rules/tell-domain-research.mdc` | `packages/design-skills`, `apps/web/src/app/*` | Crease and Baseline shipped; domain research and craft nodes auto-execute. |
 | Deploy | Shipped | [`DEPLOY.md`](./DEPLOY.md), [`DEPLOY-VULTR.md`](./DEPLOY-VULTR.md) | `apps/web/vercel.json`, `Dockerfile`, `render.yaml`, `railway.toml`, `scripts/vultr` | UI on Vercel; Playwright capture on a separate host; GitHub setup runner local-only (`TELL_DISABLE_REPO_SETUP=1`). |
+| Auth & account (Neon Managed Auth) | Local verification (live E2E pending env) | [`features/auth-and-account.md`](./features/auth-and-account.md) | `apps/web/src/lib/{neon-auth,auth-*,account-service}.ts`, `apps/web/src/app/api/{auth,account}`, `apps/web/src/components/account`, `apps/web/middleware.ts` | Full sign-up/sign-in/verify/recover/reset/sign-out, account read/name update/password change/deletion, origin checks, no-store and mocked tests; live Neon Auth + email + DB E2E needs configured env. |
 
 ## 2. DesignProof 2.0 — Phase 0–5 (local working-tree validation)
 

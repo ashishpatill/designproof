@@ -269,7 +269,7 @@ Free tier may spin down after idle — first request after sleep is slow (~30–
 | `BLOB_READ_WRITE_TOKEN` | — | Optional Vercel Blob fallback for share links |
 | `TELL_PREVIEW_URL` | — | GitHub repo variable for PR preview diagnosis CI |
 | `NEON_AUTH_BASE_URL` | — | Neon Auth base URL (Console → Auth) for hosted sign-in; with `NEON_AUTH_COOKIE_SECRET` (32+ chars) enables `/api/auth/*` and the `/studio` gate |
-| `NEON_AUTH_COOKIE_SECRET` | — | Cookie signing secret for Neon Auth sessions |
+| `NEON_AUTH_COOKIE_SECRET` | — | Cookie signing secret for Neon Auth sessions (32+ chars). Console also needs email/password + verification/reset email delivery and delete-user enabled — see [auth live smoke](features/auth-and-account.md#live-neon-auth-smoke-checklist) |
 | `DODO_ENVIRONMENT` | `test` | Billing mode. Production must set `live`; anything else is test mode (test keys, test products, test.dodopayments.com) |
 | `DODO_DESIGNPROOF_LIVE_API_KEY` | — | Dodo LIVE API key for `/api/billing/checkout` in production |
 | `DODO_DESIGNPROOF_TEST_API_KEY` | — | Dodo TEST API key for test-mode checkout runs |

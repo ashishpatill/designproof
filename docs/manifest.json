@@ -480,6 +480,24 @@
       "lastVerified": "2026-12-30"
     },
     {
+      "path": "docs/features/auth-and-account.md",
+      "title": "Auth & account (Neon Managed Auth)",
+      "purpose": "Auth/account architecture, API contracts, security checklist, UX/accessibility state matrix, local verification and live Neon smoke checklist.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "operator",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [
+        "auth-and-account-flow",
+        "account-api",
+        "auth-live-smoke-checklist"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
       "path": "docs/features/training-data-mcp-sink.md",
       "title": "Training-data / MCP sink",
       "purpose": "Feature deep-dive with code areas, status labels and honest limits.",

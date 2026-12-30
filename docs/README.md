@@ -130,6 +130,9 @@ executed or claimed). Phases 0–5 of DesignProof 2.0 are **committed on `master
   Phase 5 team sync, RBAC/SSO, metering, audit, flags, local API stub.
 - [`features/rule-packs-sdk.md`](./features/rule-packs-sdk.md) — Phase 5 third-party
   rule-pack protocol and secure loader.
+- [`features/auth-and-account.md`](./features/auth-and-account.md) — Neon Managed
+  Auth flow, account API, security checklist, auth UX/accessibility and live smoke
+  checklist.
 
 ### Specs, guides and programmes
 
