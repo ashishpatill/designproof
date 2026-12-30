@@ -1,21 +1,15 @@
-import { NextResponse } from "next/server";
-import { getEntitlementExecutor, resolveUserPlan } from "@/lib/entitlements";
-import { getSessionFromRequest } from "@/lib/neon-auth";
+import { handleAccountDelete, handleAccountGet, handleAccountPatch } from "@/lib/account-service";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
-  const session = await getSessionFromRequest(request);
-  if (!session) return NextResponse.json({ signedIn: false }, { status: 401 });
+export function GET(request: Request) {
+  return handleAccountGet(request);
+}
 
-  try {
-    const executor = getEntitlementExecutor();
-    if (executor) {
-      const entitlement = await resolveUserPlan(executor, session.userId);
-      return NextResponse.json({ signedIn: true, plan: entitlement.plan });
-    }
-  } catch {
-    // A missing plan must never be displayed as Free for a paid user.
-  }
-  return NextResponse.json({ signedIn: true, plan: null }, { status: 503 });
+export function PATCH(request: Request) {
+  return handleAccountPatch(request);
+}
+
+export function DELETE(request: Request) {
+  return handleAccountDelete(request);
 }

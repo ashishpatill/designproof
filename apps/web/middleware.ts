@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createNeonAuth } from "@neondatabase/auth/next/server";
-import { neonAuthConfigured } from "@/lib/neon-auth";
+import { neonAuthConfig } from "@/lib/neon-auth";
 
 /**
  * Neon Auth middleware for Next.js 14. Hosted generation endpoints themselves
@@ -9,13 +9,21 @@ import { neonAuthConfigured } from "@/lib/neon-auth";
  * sign-in: BYOK capture flows must stay usable signed-out.
  */
 export function middleware(request: NextRequest) {
-  if (neonAuthConfigured()) {
+  const config = neonAuthConfig();
+  if (!config) return NextResponse.next();
+  try {
     return createNeonAuth({
-      baseUrl: process.env.NEON_AUTH_BASE_URL!.trim(),
-      cookies: { secret: process.env.NEON_AUTH_COOKIE_SECRET!.trim() },
+      baseUrl: config.baseUrl,
+      cookies: config.cookies,
     }).middleware({})(request);
+  } catch (error) {
+    // Session refresh failure must not brick studio/showcase; in-route gates
+    // still enforce auth on every hosted operation.
+    console.error("[auth] middleware session refresh failed", {
+      name: error instanceof Error ? error.name : "unknown",
+    });
+    return NextResponse.next();
   }
-  return NextResponse.next();
 }
 
 export const config = {
