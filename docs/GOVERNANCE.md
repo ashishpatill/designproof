@@ -1,6 +1,6 @@
 # DesignProof — Governance, Standing Rules & Work Instructions
 
-Status: active tracked contract (2026-12-27, aligned with DesignProof 2.0 Plan of Record).
+Status: active tracked contract (2026-12-30, aligned with DesignProof 2.0 Plan of Record; Git baseline and autonomous workflow recorded).
 
 Maintainer machines also have local (gitignored) agent-instruction files at the repo root — `INSTRUCTIONS.md`, `RULES.md`, `DESIGN.md`, `AGENTS.md`, `CLAUDE.md`. This file is the tracked source for the same rules and process; keep root local files in sync when you change it.
 
@@ -16,7 +16,7 @@ Maintainer machines also have local (gitignored) agent-instruction files at the 
 4. **DesignProof's own UI design contract:** [`01_DESIGN_SYSTEM.md`](./01_DESIGN_SYSTEM.md) and [`../design-tokens.json`](../design-tokens.json).
 5. **Shipped feature truth (code is authority for what exists today):** `packages/schema/src/install-info.ts` (`MCP_TOOL_NAMES`), `packages/mcp/src/registered-tools.ts`, `packages/core/src/detectors/tells-registry.ts`, [`FEATURE-MAP.md`](./FEATURE-MAP.md), [`TOOLS-AND-SKILLS.md`](./TOOLS-AND-SKILLS.md).
 
-**Hard honesty rule:** DesignProof 2.0 capabilities count as shipped only where code landed and the phase exit gate passed. As of 2026-12-27, **Phases 0–5 are locally validated in the working tree with fixture-scale evidence and are uncommitted** (see [VISION.md](./VISION.md#8-current-state--what-is-shipped-vs-validated-vs-planned-vs-external) and the [phase records](./plans/README.md)). **Hosted/external infrastructure is user-provided and not executed here:** public domain, hosted leaderboard/submission intake, verify record store, catalogue/team service, IdP/DB/billing, live GitHub/GitLab CI, Sigstore/OIDC network verification, live Backblaze B2 upload + catalog, GPU/LLM adapter training + human preference audits, human design studies, native simulator runs, MCP Apps host. Never describe a planned package, CLI verb, MCP tool, detector rule, model adapter or data store as implemented until its code lands and its phase exit gate passes. Local receipts and stage receipts stay self-attested unless a trusted replay signature is verified externally (Phase 5 ships the protocol, not live CI); the MCP catalog stays **11 tools** (Phases 2–5 are CLI-only; `tell_stage` is not registered).
+**Hard honesty rule:** DesignProof 2.0 capabilities count as shipped only where code landed and the phase exit gate passed. As of 2026-12-27, **Phases 0–5 are locally validated with fixture-scale evidence and committed on `master` (Git baseline 2026-12-30)** (see [VISION.md](./VISION.md#8-current-state--what-is-shipped-vs-validated-vs-planned-vs-external) and the [phase records](./plans/README.md)). **Hosted/external infrastructure is user-provided and not executed here:** public domain, hosted leaderboard/submission intake, verify record store, catalogue/team service, IdP/DB/billing, live GitHub/GitLab CI, Sigstore/OIDC network verification, live Backblaze B2 upload + catalog, GPU/LLM adapter training + human preference audits, human design studies, native simulator runs, MCP Apps host. Never describe a planned package, CLI verb, MCP tool, detector rule, model adapter or data store as implemented until its code lands and its phase exit gate passes. Local receipts and stage receipts stay self-attested unless a trusted replay signature is verified externally (Phase 5 ships the protocol, not live CI); the MCP catalog stays **11 tools** (Phases 2–5 are CLI-only; `tell_stage` is not registered).
 
 ---
 
@@ -122,3 +122,14 @@ Strict TypeScript (`noUncheckedIndexedAccess`); keep Vitest tests near the packa
 3. Local gates green (`pnpm test`, schema build, web typecheck; UI dogfood/contrast/proof when UI changes).
 4. Offline fixture fallback intact; MCP catalog drift checks updated whenever catalog changes.
 5. Docs updated (`CHANGELOG.md` prepend, `FEATURE-MAP.md`, `TOOLS-AND-SKILLS.md`, `GOVERNANCE.md` / `AGENT-GUIDE.md` when workflow changes) and links verified. Never commit unrelated uncommitted work.
+
+## 8. Autonomous Git workflow
+
+DesignProof agents work in autonomous loops; the Git history must stay reviewable, pushed and recoverable while they do. The Phase 0–5 implementation, docs consolidation and agent-first docs baseline landed on `master` on 2026-12-30; all subsequent work follows this workflow.
+
+- **Commit semantic, small, coherent commits frequently** (multiple per hour of work; never wait to accumulate hundreds of uncommitted files). Use Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`, `test(scope): ...`, `chore(scope): ...`) and stage explicit paths so each commit is coherent and self-describing.
+- **Push to `origin` frequently** (`git push`) after coherent commits so `master` on `origin` matches local work and survives machine loss. Never leave days of work only in the working tree.
+- **Use short-lived feature branches** named `feat/…`, `fix/…`, `docs/…`, `test/…`, or `chore/…` for feature work, branched from the latest `origin/master`. Use optional **Git worktrees** (`git worktree add ../<name> -b <branch> origin/master`) for parallel features so concurrent agents do not share one working tree.
+- **Before merging:** fetch and **rebase on the latest `origin/master`**, run the local gates (`pnpm docs:check`, `pnpm test`, `pnpm -F @tell/schema build`, `pnpm -F @tell/web typecheck`, `pnpm typecheck`; never gate on GitHub Actions), merge cleanly, and **delete the merged local and remote branches** (`git branch -d <branch>`; `git push origin --delete <branch>`).
+- **Never force-push shared branches.** No secrets, `.env*` files, training JSONL, personal absolute paths or ignored local root docs (`AGENTS.md`, `CLAUDE.md`, `INSTRUCTIONS.md`, `RULES.md`, `DESIGN.md`) in commits. Include source fixtures/docs/assets required by tests; never commit generated `dist/`, `.next/`, `coverage/` or local caches.
+- **Preserve unrelated WIP.** Do not use `git reset --hard` or `git clean` to reconcile; stage only your own paths, never rewrite or discard another agent's uncommitted work, and fix only genuine breakages caused by your commit ordering.
