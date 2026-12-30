@@ -509,3 +509,16 @@ export type UserDesignProfile = z.infer<typeof UserDesignProfile>;
 export * from "./install-info";
 export * from "./platform-compat";
 export * from "./resolve-intent";
+// ── DesignProof 2.0 Phase 0 foundations (additive; no v1 schema changed) ──
+export * from "./epistemic";
+export * from "./receipt-v1";
+export * from "./creative";
+export * from "./eval-manifest";
+// ── DesignProof 2.0 Phase 2 — stateful assurance (additive) ──
+export * from "./phase2";
+// ── DesignProof 2.0 Phase 3 — Adaptive Creative Loop, memory, kit, grammars ──
+export * from "./phase3";
+// ── DesignProof 2.0 Phase 4 — Design Data Foundry, Skill Intelligence, ablation ──
+export * from "./phase4";
+// ── DesignProof 2.0 Phase 5 — DesignBench, trusted network, team/sdk ──
+export * from "./phase5";
