@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ep_harbor_supply_holdout",
+  "createdAt": "2026-12-10T10:00:00.000Z",
+  "workspaceId": "ws_fixture",
+  "project": {
+    "hash": "1cf38d99be10ba83ae5a7c2a92c56769f2672ff9eb4d8fd05315f25d9039980a",
+    "kind": "commerce",
+    "framework": "next",
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  "consent": {
+    "workspaceId": "ws_fixture",
+    "training": true,
+    "scope": "anonymized",
+    "policyVersion": "consent-v1"
+  },
+  "requirements": {
+    "graph": {
+      "schemaVersion": 1,
+      "id": "graph_ep_harbor_supply_holdout",
+      "createdAt": "2026-12-10T10:00:00.000Z",
+      "brief": "Supplier storefront for reef-safe packaging with case pricing, minimum order clarity and checkout confidence.",
+      "nodes": [
+        {
+          "id": "req_goal",
+          "kind": "goal",
+          "title": "Deliver harbor experience",
+          "statement": "The harbor surface serves its primary goal with a named acceptance criterion.",
+          "status": "decided",
+          "priority": "must",
+          "source": "user",
+          "acceptanceCriterion": "Primary goal is visible in the first viewport."
+        },
+        {
+          "id": "req_page",
+          "kind": "page",
+          "title": "harbor primary page",
+          "statement": "Primary route renders the core content for the brief.",
+          "status": "decided",
+          "priority": "must",
+          "source": "repo_fact",
+          "acceptanceCriterion": "Route responds with the main content."
+        },
+        {
+          "id": "req_contrast",
+          "kind": "component",
+          "title": "Resolve contrast on the primary surface",
+          "statement": "The harbor surface resolves contrast in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "contrast gate passes in proof."
+        },
+        {
+          "id": "req_empty_state",
+          "kind": "component",
+          "title": "Resolve empty-state on the primary surface",
+          "statement": "The harbor surface resolves empty-state in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "empty-state gate passes in proof."
+        }
+      ],
+      "edges": [
+        {
+          "from": "req_goal",
+          "to": "req_page",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_contrast",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_empty_state",
+          "kind": "contains"
+        }
+      ],
+      "questions": [],
+      "questionBudget": {
+        "maxPerTurn": 3
+      }
+    },
+    "questions": [
+      {
+        "id": "q_density",
+        "question": "Which information density should lead?",
+        "options": [
+          "Compact",
+          "Roomy"
+        ],
+        "chosen": "Compact",
+        "why": "Operators scan dense surfaces."
+      }
+    ]
+  },
+  "contract": {
+    "designMdSha256": "a358ed361107772b278f6d53dff38c26e284a3867a4a98161084f9f741beda23",
+    "tokensSha256": "42530f30d7a0a61e305adb6d71d850f4e20464f2ef8587146b00cb75c1352c9e",
+    "contractHash": "35c2f4fdd8700608adae378b7f3c409dfc84411930afe3a7f53afa31eab80472"
+  },
+  "loop": {
+    "rlm": {
+      "depth": 1,
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "root",
+          "tokens": 560,
+          "costUsd": 0.06
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "id": "cand_selected",
+        "thesis": "Lead with a task-first harbor layout tied to the brief's primary goal.",
+        "selected": true,
+        "critique": {
+          "summary": "Strongest requirement coverage with distinct silhouette.",
+          "strengths": [
+            "Requirement coverage",
+            "Distinctive structure"
+          ],
+          "weaknesses": [
+            "Needs careful empty states"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.92
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.87
+            }
+          ]
+        }
+      },
+      {
+        "id": "cand_editorial",
+        "thesis": "Editorial column layout with large type and marginal notes for harbor.",
+        "selected": false,
+        "critique": {
+          "summary": "Distinctive but weaker operational scan.",
+          "strengths": [
+            "Distinctive typography"
+          ],
+          "weaknesses": [
+            "Slower scan on dense data"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.84
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.9
+            }
+          ]
+        },
+        "rejectedReason": "Lower task density for the primary operator flow."
+      },
+      {
+        "id": "cand_generic",
+        "thesis": "Centered hero with three rounded feature cards.",
+        "selected": false,
+        "critique": {
+          "summary": "Interchangeable with stock SaaS landing pages.",
+          "strengths": [
+            "Familiar"
+          ],
+          "weaknesses": [
+            "Generic silhouette",
+            "No requirement trace"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": false,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.61
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.28
+            }
+          ]
+        },
+        "rejectedReason": "Generic template silhouette that fails the anti-rut distance check."
+      }
+    ],
+    "finalistIds": [
+      "cand_selected",
+      "cand_editorial"
+    ],
+    "chosenCandidateId": "cand_selected",
+    "build": [
+      {
+        "node": "req_contrast",
+        "attempts": 1,
+        "patch": {
+          "summary": "Fix contrast in harbor resolve contrast on the primary surface",
+          "sha256": "95978099e31445eba0e1a89550828c647053264ceaa62e0f2d7fa14315ad281f"
+        },
+        "outcome": "pass",
+        "proofDelta": {
+          "gatesPassed": 1,
+          "gatesFailed": 0,
+          "findingsDelta": -1,
+          "resolvedDefects": [
+            {
+              "category": "contrast",
+              "action": "fix:contrast"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "FAIL",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.95
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 1
+        }
+      },
+      {
+        "node": "req_empty_state",
+        "attempts": 1,
+        "patch": {
+          "summary": "Fix empty-state in harbor resolve empty-state on the primary surface",
+          "sha256": "95978099e31445eba0e1a89550828c647053264ceaa62e0f2d7fa14315ad281f"
+        },
+        "outcome": "pass",
+        "proofDelta": {
+          "gatesPassed": 1,
+          "gatesFailed": 0,
+          "findingsDelta": -1,
+          "resolvedDefects": [
+            {
+              "category": "empty-state",
+              "action": "fix:empty-state"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "FAIL",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.9
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 1
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "receiptId": "rcpt_ep_harbor_supply_holdout",
+    "verdict": "PASS",
+    "gates": {
+      "contrast": "PASS",
+      "empty_state": "PASS",
+      "error_state": "PASS",
+      "focus_visible": "PASS",
+      "overflow": "PASS",
+      "form_label": "PASS",
+      "requirement_coverage": "PASS"
+    },
+    "requirementCoverage": 1,
+    "unverifiedGaps": [],
+    "receiptSha256": "6ae96f8d94a8071414930d508a3c9c23f22a2347a947b2da0b2da9b1309936b2",
+    "registryVersion": "rules.v2.phase2.v1",
+    "contractSnapshotSha256": "35c2f4fdd8700608adae378b7f3c409dfc84411930afe3a7f53afa31eab80472",
+    "exceptionCount": 0,
+    "artifactHashes": [
+      {
+        "kind": "screenshot",
+        "sha256": "ff2b1996ea98ba9e24831e96603da6a49d7d26336c51f27579015be81840fb46"
+      }
+    ]
+  },
+  "outcome": {
+    "userAccepted": true,
+    "edits": [
+      {
+        "summary": "Adjusted microcopy in the empty state",
+        "sha256": "504cca6f2e7a54cb15a65c351613a17fdb8ee8683c3226145e0c2ae4997b43bf"
+      }
+    ],
+    "rejections": [
+      {
+        "candidateId": "cand_editorial",
+        "reason": "Task density too low"
+      },
+      {
+        "candidateId": "cand_generic",
+        "reason": "Generic silhouette"
+      }
+    ],
+    "iterationsToGreen": 2,
+    "costUsd": 0.42,
+    "humanReview": {
+      "reviewed": true,
+      "exemplary": true,
+      "reviewer": "fixture-reviewer",
+      "reviewedAt": "2026-12-10T10:00:00.000Z",
+      "notes": "Clean proof loop and distinct thesis."
+    }
+  },
+  "provenance": {
+    "source": "cli",
+    "models": [
+      "fixture-model"
+    ],
+    "promptVersions": [
+      "planner.v3",
+      "critic.v2"
+    ],
+    "registryVersion": "rules.v2.phase2.v1",
+    "seeds": [
+      "seed-ep_harbor_supply_holdout"
+    ],
+    "licenses": [
+      {
+        "id": "license-fixture-self",
+        "spdx": "LicenseRef-DesignProof-Fixture",
+        "sourceSha256": "d1c0ae9afe02b857c862f48e43cdc27bcd7a43abf87805a31fffdf19aa97a61b",
+        "attribution": "DesignProof synthetic fixture workspace output",
+        "allowsTraining": true
+      }
+    ],
+    "consentPolicyVersion": "consent-v1",
+    "dataFoundryVersion": "foundry-v1"
+  },
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "uri": "artifacts/ep_harbor_supply_holdout-tile-sheet.txt",
+      "sha256": "ff2b1996ea98ba9e24831e96603da6a49d7d26336c51f27579015be81840fb46",
+      "bytes": 132
+    }
+  ],
+  "redaction": {
+    "schemaVersion": 1,
+    "rulesetVersion": "redact-v1",
+    "applied": true,
+    "clean": true,
+    "residualCount": 0,
+    "findings": [],
+    "originalSha256": "b8b1fcd562a890838d2edd070dc5e7dc0ca310950d536ee3e3b173fa7655a8a4",
+    "redactedSha256": "b8b1fcd562a890838d2edd070dc5e7dc0ca310950d536ee3e3b173fa7655a8a4",
+    "at": "2026-12-10T10:00:00.000Z"
+  },
+  "holdout": {
+    "locked": true,
+    "reason": "Frozen holdout project harbor-supply"
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ep_field_trace_good",
+  "createdAt": "2026-12-02T09:00:00.000Z",
+  "workspaceId": "ws_fixture",
+  "project": {
+    "hash": "653f0eb0614402d91926a30ea5dbd43b7c6902389989bb1a0a7e2b58d28ee168",
+    "kind": "editorial",
+    "framework": "next",
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  "consent": {
+    "workspaceId": "ws_fixture",
+    "training": true,
+    "scope": "anonymized",
+    "policyVersion": "consent-v1"
+  },
+  "requirements": {
+    "graph": {
+      "schemaVersion": 1,
+      "id": "graph_ep_field_trace_good",
+      "createdAt": "2026-12-02T09:00:00.000Z",
+      "brief": "Field notes site for carbon removal buyers comparing suppliers. Launch contact: [REDACTED_EMAIL], [REDACTED_PHONE], workspace /home/[REDACTED_USER]/client-secret. Keep a calm research tone.",
+      "nodes": [
+        {
+          "id": "req_goal",
+          "kind": "goal",
+          "title": "Deliver field experience",
+          "statement": "The field surface serves its primary goal with a named acceptance criterion.",
+          "status": "decided",
+          "priority": "must",
+          "source": "user",
+          "acceptanceCriterion": "Primary goal is visible in the first viewport."
+        },
+        {
+          "id": "req_page",
+          "kind": "page",
+          "title": "field primary page",
+          "statement": "Primary route renders the core content for the brief.",
+          "status": "decided",
+          "priority": "must",
+          "source": "repo_fact",
+          "acceptanceCriterion": "Route responds with the main content."
+        },
+        {
+          "id": "req_empty_state",
+          "kind": "component",
+          "title": "Resolve empty-state on the primary surface",
+          "statement": "The field surface resolves empty-state in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "empty-state gate passes in proof."
+        },
+        {
+          "id": "req_error_state",
+          "kind": "component",
+          "title": "Resolve error-state on the primary surface",
+          "statement": "The field surface resolves error-state in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "error-state gate passes in proof."
+        }
+      ],
+      "edges": [
+        {
+          "from": "req_goal",
+          "to": "req_page",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_empty_state",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_error_state",
+          "kind": "contains"
+        }
+      ],
+      "questions": [],
+      "questionBudget": {
+        "maxPerTurn": 3
+      }
+    },
+    "questions": [
+      {
+        "id": "q_density",
+        "question": "Which information density should lead?",
+        "options": [
+          "Compact",
+          "Roomy"
+        ],
+        "chosen": "Compact",
+        "why": "Operators scan dense surfaces."
+      }
+    ]
+  },
+  "contract": {
+    "designMdSha256": "07e62738739769af39728008d9ef07c61fa8ae6d1fdc1ecf18bda625548aecd1",
+    "tokensSha256": "88de8ebe79e55815a2e68fcfa7e2bd903c76c5cef940057689f29d31efe7cac2",
+    "contractHash": "f1f36ed8b769e7f95501bc210b387821d612bff8235c757c2db8eacb2a60c8ba"
+  },
+  "loop": {
+    "rlm": {
+      "depth": 1,
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "root",
+          "tokens": 560,
+          "costUsd": 0.06
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "id": "cand_selected",
+        "thesis": "Lead with a task-first field layout tied to the brief's primary goal.",
+        "selected": true,
+        "critique": {
+          "summary": "Strongest requirement coverage with distinct silhouette.",
+          "strengths": [
+            "Requirement coverage",
+            "Distinctive structure"
+          ],
+          "weaknesses": [
+            "Needs careful empty states"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.92
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.87
+            }
+          ]
+        }
+      },
+      {
+        "id": "cand_editorial",
+        "thesis": "Editorial column layout with large type and marginal notes for field.",
+        "selected": false,
+        "critique": {
+          "summary": "Distinctive but weaker operational scan.",
+          "strengths": [
+            "Distinctive typography"
+          ],
+          "weaknesses": [
+            "Slower scan on dense data"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.84
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.9
+            }
+          ]
+        },
+        "rejectedReason": "Lower task density for the primary operator flow."
+      },
+      {
+        "id": "cand_generic",
+        "thesis": "Centered hero with three rounded feature cards.",
+        "selected": false,
+        "critique": {
+          "summary": "Interchangeable with stock SaaS landing pages.",
+          "strengths": [
+            "Familiar"
+          ],
+          "weaknesses": [
+            "Generic silhouette",
+            "No requirement trace"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": false,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.61
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.28
+            }
+          ]
+        },
+        "rejectedReason": "Generic template silhouette that fails the anti-rut distance check."
+      }
+    ],
+    "finalistIds": [
+      "cand_selected",
+      "cand_editorial"
+    ],
+    "chosenCandidateId": "cand_selected",
+    "build": [
+      {
+        "node": "req_empty_state",
+        "attempts": 1,
+        "patch": {
+          "summary": "Fix empty-state in field resolve empty-state on the primary surface",
+          "sha256": "0918f86a7747cc361d564bc762436993cdda20478357605dd81e3d16e0f843c2"
+        },
+        "outcome": "pass",
+        "proofDelta": {
+          "gatesPassed": 1,
+          "gatesFailed": 0,
+          "findingsDelta": -1,
+          "resolvedDefects": [
+            {
+              "category": "empty-state",
+              "action": "fix:empty-state"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "FAIL",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.95
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 1
+        }
+      },
+      {
+        "node": "req_error_state",
+        "attempts": 1,
+        "patch": {
+          "summary": "Fix error-state in field resolve error-state on the primary surface",
+          "sha256": "0918f86a7747cc361d564bc762436993cdda20478357605dd81e3d16e0f843c2"
+        },
+        "outcome": "pass",
+        "proofDelta": {
+          "gatesPassed": 1,
+          "gatesFailed": 0,
+          "findingsDelta": -1,
+          "resolvedDefects": [
+            {
+              "category": "error-state",
+              "action": "fix:error-state"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "FAIL",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.9
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 1
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "receiptId": "rcpt_ep_field_trace_good",
+    "verdict": "PASS",
+    "gates": {
+      "contrast": "PASS",
+      "empty_state": "PASS",
+      "error_state": "PASS",
+      "focus_visible": "PASS",
+      "overflow": "PASS",
+      "form_label": "PASS",
+      "requirement_coverage": "PASS"
+    },
+    "requirementCoverage": 1,
+    "unverifiedGaps": [],
+    "receiptSha256": "53eccf4e69002be99ba73a7c1457dc7d512e597798bd50d2328cc75185fec5a3",
+    "registryVersion": "rules.v2.phase2.v1",
+    "contractSnapshotSha256": "f1f36ed8b769e7f95501bc210b387821d612bff8235c757c2db8eacb2a60c8ba",
+    "exceptionCount": 0,
+    "artifactHashes": [
+      {
+        "kind": "screenshot",
+        "sha256": "1735b19f39b47b30270556f9d5a62ccd73a53dc8ecf7505623511db85f971a5a"
+      }
+    ]
+  },
+  "outcome": {
+    "userAccepted": true,
+    "edits": [
+      {
+        "summary": "Adjusted microcopy in the empty state",
+        "sha256": "e78b739c1c867607d90dda6cdcf7717954aea4d608937774f8a73e63b6403789"
+      }
+    ],
+    "rejections": [
+      {
+        "candidateId": "cand_editorial",
+        "reason": "Task density too low"
+      },
+      {
+        "candidateId": "cand_generic",
+        "reason": "Generic silhouette"
+      }
+    ],
+    "iterationsToGreen": 2,
+    "costUsd": 0.42,
+    "humanReview": {
+      "reviewed": true,
+      "exemplary": false,
+      "reviewer": "fixture-reviewer",
+      "reviewedAt": "2026-12-02T09:00:00.000Z",
+      "notes": "Accepted with minor optional polish noted."
+    }
+  },
+  "provenance": {
+    "source": "cli",
+    "models": [
+      "fixture-model"
+    ],
+    "promptVersions": [
+      "planner.v3",
+      "critic.v2"
+    ],
+    "registryVersion": "rules.v2.phase2.v1",
+    "seeds": [
+      "seed-ep_field_trace_good"
+    ],
+    "licenses": [
+      {
+        "id": "license-fixture-self",
+        "spdx": "LicenseRef-DesignProof-Fixture",
+        "sourceSha256": "d1c0ae9afe02b857c862f48e43cdc27bcd7a43abf87805a31fffdf19aa97a61b",
+        "attribution": "DesignProof synthetic fixture workspace output",
+        "allowsTraining": true
+      }
+    ],
+    "consentPolicyVersion": "consent-v1",
+    "dataFoundryVersion": "foundry-v1"
+  },
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "uri": "artifacts/ep_field_trace_good-tile-sheet.txt",
+      "sha256": "1735b19f39b47b30270556f9d5a62ccd73a53dc8ecf7505623511db85f971a5a",
+      "bytes": 127
+    }
+  ],
+  "redaction": {
+    "schemaVersion": 1,
+    "rulesetVersion": "redact-v1",
+    "applied": true,
+    "clean": true,
+    "residualCount": 0,
+    "findings": [
+      {
+        "ruleId": "REDACT-HOME-PATH-001",
+        "category": "home-path",
+        "count": 1
+      },
+      {
+        "ruleId": "REDACT-MAIL-001",
+        "category": "email",
+        "count": 1
+      },
+      {
+        "ruleId": "REDACT-PHONE-001",
+        "category": "phone",
+        "count": 1
+      }
+    ],
+    "originalSha256": "e98519c1d5b9722a71bbc47206ece9a99db826643079e6149afd18bcea1ef691",
+    "redactedSha256": "d2395e39e244d8e59ead5b218e4fccb776a9db086ebc9be93a15ca9ddc7147f7",
+    "at": "2026-12-02T09:00:00.000Z"
+  }
+}

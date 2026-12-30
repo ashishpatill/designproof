@@ -1,0 +1,8 @@
+{
+  "rows": 8,
+  "trainingRows": 8,
+  "rejectedRows": 0,
+  "incidents": [],
+  "clean": true,
+  "rewardFormula": "clamp01(0.4 * requirementCoverage + 0.4 * gatesPassedRatio + 0.2 * userAccepted - 0.15 * min(exceptionCount, 1) - 0.05 * max(0, budgetUnits - 4) / 4)"
+}

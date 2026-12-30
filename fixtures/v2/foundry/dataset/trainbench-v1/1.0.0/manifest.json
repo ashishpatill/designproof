@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "trainbench-v1",
+  "version": "1.0.0",
+  "createdAt": "2026-12-27T00:00:00.000Z",
+  "builderVersion": "foundry-dataset-v1",
+  "splits": [
+    {
+      "name": "train",
+      "tier": "silver",
+      "path": "trainbench-v1/1.0.0/train.jsonl",
+      "rows": 3,
+      "sha256": "0165db72fe492130a8e11337549b0863d590e4a4dd1ca7ed6052925f9416b7e2",
+      "episodeIds": [
+        "ep_agent_deck_good",
+        "ep_field_trace_good",
+        "ep_northwind_ops_good"
+      ]
+    },
+    {
+      "name": "validation",
+      "tier": "silver",
+      "path": "trainbench-v1/1.0.0/validation.jsonl",
+      "rows": 1,
+      "sha256": "6fbdaa1f6d4de5dc8712263e08b2e43200d58bc0901420177f95f3ccf7351e6d",
+      "episodeIds": [
+        "ep_ledger_room_good"
+      ]
+    },
+    {
+      "name": "holdout",
+      "tier": "holdout",
+      "path": "trainbench-v1/1.0.0/holdout.jsonl",
+      "rows": 3,
+      "sha256": "3cf1902b0253afc785b7ae0b7d1b220fbd1327cad30c7509b7b6055eb1ba7767",
+      "episodeIds": [
+        "ep_gatehouse_holdout",
+        "ep_harbor_supply_holdout",
+        "ep_quiet_press_holdout"
+      ]
+    }
+  ],
+  "totals": {
+    "episodes": 15,
+    "train": 3,
+    "validation": 1,
+    "holdout": 3,
+    "silver": 2,
+    "gold": 2,
+    "holdoutEpisodes": 3,
+    "drops": {
+      "duplicate": 1,
+      "consent": 0,
+      "license": 0,
+      "receipt": 6,
+      "redaction": 0,
+      "leakage": 0,
+      "tombstoned": 1
+    }
+  },
+  "lineage": {
+    "sourceManifestSha256": "1b39a06eba0254b1d04fd4bb07e7274a73ae81a3b173a022c7575485b66d7add",
+    "episodes": [
+      {
+        "episodeId": "ep_agent_deck_good",
+        "sha256": "28f508faee2ba411c6aae4b67df0c87c69c60af96c1922cb7de1034c4a26e238",
+        "tier": "gold",
+        "projectHash": "b1007a29588abd980a5e72f046422efaec34fbe45aca74f91eb22b3fe1ae0ddf",
+        "split": "train"
+      },
+      {
+        "episodeId": "ep_field_trace_good",
+        "sha256": "d075d9dcd624e78a3f9521768684c38265867203d2c032eeb127d8266a4d5506",
+        "tier": "silver",
+        "projectHash": "653f0eb0614402d91926a30ea5dbd43b7c6902389989bb1a0a7e2b58d28ee168",
+        "split": "train"
+      },
+      {
+        "episodeId": "ep_gatehouse_holdout",
+        "sha256": "649d3b644b528109cca2645e56aeceb72012534cd2e74ee4822a4d929704f5a4",
+        "tier": "holdout",
+        "projectHash": "91765e1ab42d6d5bf08a3efc060baac9742dd799cad398314fadca5f03082cce",
+        "split": "holdout"
+      },
+      {
+        "episodeId": "ep_harbor_supply_holdout",
+        "sha256": "2f0f5fb4d380bf510816d7474924c841093a96d5e3554f9f6adf1f465ad8d9f6",
+        "tier": "holdout",
+        "projectHash": "1cf38d99be10ba83ae5a7c2a92c56769f2672ff9eb4d8fd05315f25d9039980a",
+        "split": "holdout"
+      },
+      {
+        "episodeId": "ep_ledger_room_good",
+        "sha256": "abcbaa604915720e2b2c913c0c748f81f325b39b41e6912d388d918a30c4420b",
+        "tier": "silver",
+        "projectHash": "c5839980979bc33953fa6543d28d2f221e22e14cbabe88abbcabe925b8e03390",
+        "split": "validation"
+      },
+      {
+        "episodeId": "ep_northwind_ops_good",
+        "sha256": "b0403a42cd603ccf86b879357c67a957058d4ce8557f251bba570d57602a1156",
+        "tier": "gold",
+        "projectHash": "a7867d46708bab8d1ffa92378431cdb17e0e7c19b4f530ceb237c7ac0becb863",
+        "split": "train"
+      },
+      {
+        "episodeId": "ep_quiet_press_holdout",
+        "sha256": "71e6eb1907e6c46d13e7b8320b1b57e899a092a7999b5b5074ee67d5150c8338",
+        "tier": "holdout",
+        "projectHash": "991322a674ad30108b66f62cbfe6f64aa3a60b17c8d55f7cc17c2dbf8d0169bd",
+        "split": "holdout"
+      }
+    ]
+  },
+  "consent": {
+    "policyVersion": "consent-v1",
+    "allConsented": true,
+    "redacted": true
+  },
+  "licenseLedger": [
+    {
+      "id": "license-fixture-self",
+      "spdx": "LicenseRef-DesignProof-Fixture",
+      "sourceSha256": "d1c0ae9afe02b857c862f48e43cdc27bcd7a43abf87805a31fffdf19aa97a61b",
+      "attribution": "DesignProof synthetic fixture workspace output",
+      "allowsTraining": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "consent_checked",
+      "passed": true,
+      "detail": "7 included episodes all carry episode + workspace training consent"
+    },
+    {
+      "id": "redaction_verified",
+      "passed": true,
+      "detail": "every included episode has a clean, hash-matching redaction report"
+    },
+    {
+      "id": "dedupe_hash_similarity",
+      "passed": true,
+      "detail": "hash + token Jaccard >= 0.85 dedupe; dropped 1 duplicate(s)"
+    },
+    {
+      "id": "project_time_leakage",
+      "passed": true,
+      "detail": "holdout projects=3; holdout rows=3; train/validation overlap=0; train=3; validation=1"
+    },
+    {
+      "id": "license_ledger",
+      "passed": true,
+      "detail": "1 unique license entries; all allow training"
+    },
+    {
+      "id": "diversity",
+      "passed": true,
+      "detail": "projects=7 kinds=5 topKindShare=0.286 topProjectShare=0.143"
+    },
+    {
+      "id": "tombstones_applied",
+      "passed": true,
+      "detail": "1 tombstoned episode(s) excluded before tiering"
+    },
+    {
+      "id": "provenance_complete",
+      "passed": true,
+      "detail": "every included episode has registry, foundry and consent policy versions"
+    },
+    {
+      "id": "splits_nonempty",
+      "passed": true,
+      "detail": "train=3; validation=1; holdout=3"
+    }
+  ],
+  "dataCard": {
+    "path": "trainbench-v1/1.0.0/data-card.md",
+    "sha256": "da6da7c8184197fc7bba3a72d57ea3f8aceaf28c029bed7fb87ca960b54270c1"
+  },
+  "discounts": {
+    "silverDeduped": 1,
+    "goldDeduped": 0,
+    "holdoutLeakageExcluded": 0
+  }
+}

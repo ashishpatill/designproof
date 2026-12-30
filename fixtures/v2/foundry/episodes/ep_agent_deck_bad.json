@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ep_agent_deck_bad",
+  "createdAt": "2026-12-03T12:15:00.000Z",
+  "workspaceId": "ws_fixture",
+  "project": {
+    "hash": "b1007a29588abd980a5e72f046422efaec34fbe45aca74f91eb22b3fe1ae0ddf",
+    "kind": "agent-ui",
+    "framework": "next",
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  "consent": {
+    "workspaceId": "ws_fixture",
+    "training": true,
+    "scope": "anonymized",
+    "policyVersion": "consent-v1"
+  },
+  "requirements": {
+    "graph": {
+      "schemaVersion": 1,
+      "id": "graph_ep_agent_deck_bad",
+      "createdAt": "2026-12-03T12:15:00.000Z",
+      "brief": "Agent approval screen listing pending writes and approve buttons.",
+      "nodes": [
+        {
+          "id": "req_goal",
+          "kind": "goal",
+          "title": "Deliver agent experience",
+          "statement": "The agent surface serves its primary goal with a named acceptance criterion.",
+          "status": "decided",
+          "priority": "must",
+          "source": "user",
+          "acceptanceCriterion": "Primary goal is visible in the first viewport."
+        },
+        {
+          "id": "req_page",
+          "kind": "page",
+          "title": "agent primary page",
+          "statement": "Primary route renders the core content for the brief.",
+          "status": "decided",
+          "priority": "must",
+          "source": "repo_fact",
+          "acceptanceCriterion": "Route responds with the main content."
+        },
+        {
+          "id": "req_contrast",
+          "kind": "component",
+          "title": "Resolve contrast on the primary surface",
+          "statement": "The agent surface resolves contrast in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "contrast gate passes in proof."
+        },
+        {
+          "id": "req_overflow",
+          "kind": "component",
+          "title": "Resolve overflow on the primary surface",
+          "statement": "The agent surface resolves overflow in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "overflow gate passes in proof."
+        }
+      ],
+      "edges": [
+        {
+          "from": "req_goal",
+          "to": "req_page",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_contrast",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_overflow",
+          "kind": "contains"
+        }
+      ],
+      "questions": [],
+      "questionBudget": {
+        "maxPerTurn": 3
+      }
+    },
+    "questions": [
+      {
+        "id": "q_density",
+        "question": "Which information density should lead?",
+        "options": [
+          "Compact",
+          "Roomy"
+        ],
+        "chosen": "Compact",
+        "why": "Operators scan dense surfaces."
+      }
+    ]
+  },
+  "contract": {
+    "designMdSha256": "cef6a8c6ce70f966bcdd5ae634f999e7561daea73f21ff19b7058ac85280dd8a",
+    "tokensSha256": "c2c16934ddff6ff446c0e4fae1aaea71c6dec3d7359c1eb858abc73cb475d296",
+    "contractHash": "4ae840b00a319454cea1cf1e78640edb12b45f13753ebca1c5a4f2b31c7f7768"
+  },
+  "loop": {
+    "rlm": {
+      "depth": 1,
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "root",
+          "tokens": 560,
+          "costUsd": 0.11
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "id": "cand_selected",
+        "thesis": "Lead with a task-first agent layout tied to the brief's primary goal.",
+        "selected": true,
+        "critique": {
+          "summary": "Strongest requirement coverage with distinct silhouette.",
+          "strengths": [
+            "Requirement coverage",
+            "Distinctive structure"
+          ],
+          "weaknesses": [
+            "Needs careful empty states"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.92
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.87
+            }
+          ]
+        }
+      },
+      {
+        "id": "cand_editorial",
+        "thesis": "Editorial column layout with large type and marginal notes for agent.",
+        "selected": false,
+        "critique": {
+          "summary": "Distinctive but weaker operational scan.",
+          "strengths": [
+            "Distinctive typography"
+          ],
+          "weaknesses": [
+            "Slower scan on dense data"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.84
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.9
+            }
+          ]
+        },
+        "rejectedReason": "Lower task density for the primary operator flow."
+      },
+      {
+        "id": "cand_generic",
+        "thesis": "Centered hero with three rounded feature cards.",
+        "selected": false,
+        "critique": {
+          "summary": "Interchangeable with stock SaaS landing pages.",
+          "strengths": [
+            "Familiar"
+          ],
+          "weaknesses": [
+            "Generic silhouette",
+            "No requirement trace"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": false,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.61
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.28
+            }
+          ]
+        },
+        "rejectedReason": "Generic template silhouette that fails the anti-rut distance check."
+      }
+    ],
+    "finalistIds": [
+      "cand_selected",
+      "cand_editorial"
+    ],
+    "chosenCandidateId": "cand_selected",
+    "build": [
+      {
+        "node": "req_contrast",
+        "attempts": 2,
+        "patch": {
+          "summary": "Cosmetic restyle of contrast area on agent without fixing the gate",
+          "sha256": "23f25ab73486910f9508c8fdbfd7b31cb8dc72e7e49d91a418163997341b14ec"
+        },
+        "outcome": "fail",
+        "proofDelta": {
+          "gatesPassed": 0,
+          "gatesFailed": 1,
+          "findingsDelta": 0,
+          "resolvedDefects": [
+            {
+              "category": "contrast",
+              "action": "cosmetic:gradient"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "FAIL",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.55
+        },
+        "after": {
+          "gates": {
+            "contrast": "FAIL",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.55
+        }
+      },
+      {
+        "node": "req_overflow",
+        "attempts": 2,
+        "patch": {
+          "summary": "Cosmetic restyle of overflow area on agent without fixing the gate",
+          "sha256": "c82c756c11bb5dfadefefc4459eab78892a56148935af153e57fecff746c720d"
+        },
+        "outcome": "fail",
+        "proofDelta": {
+          "gatesPassed": 0,
+          "gatesFailed": 1,
+          "findingsDelta": 0,
+          "resolvedDefects": [
+            {
+              "category": "overflow",
+              "action": "cosmetic:spacing"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "FAIL",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.55
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "FAIL",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.55
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "receiptId": "rcpt_ep_agent_deck_bad",
+    "verdict": "FAIL",
+    "gates": {
+      "contrast": "FAIL",
+      "empty_state": "FAIL",
+      "error_state": "PASS",
+      "focus_visible": "PASS",
+      "overflow": "PASS",
+      "form_label": "PASS",
+      "requirement_coverage": "PASS"
+    },
+    "requirementCoverage": 0.55,
+    "unverifiedGaps": [
+      "motion"
+    ],
+    "receiptSha256": "b64791612c65aacc8fd0ae1b427d653e0dcea6887e2081f09819550f9bf5f371",
+    "registryVersion": "rules.v2.phase2.v1",
+    "contractSnapshotSha256": "4ae840b00a319454cea1cf1e78640edb12b45f13753ebca1c5a4f2b31c7f7768",
+    "exceptionCount": 1,
+    "artifactHashes": [
+      {
+        "kind": "screenshot",
+        "sha256": "e088755acfa64657caf49a3c219a65113d6c3c0ba9bbc844205273417270f518"
+      }
+    ]
+  },
+  "outcome": {
+    "userAccepted": false,
+    "edits": [],
+    "rejections": [
+      {
+        "reason": "Contrast gate failed after attempts"
+      }
+    ],
+    "iterationsToGreen": 4,
+    "costUsd": 1.85
+  },
+  "provenance": {
+    "source": "cli",
+    "models": [
+      "fixture-model"
+    ],
+    "promptVersions": [
+      "planner.v3",
+      "critic.v2"
+    ],
+    "registryVersion": "rules.v2.phase2.v1",
+    "seeds": [
+      "seed-ep_agent_deck_bad"
+    ],
+    "licenses": [
+      {
+        "id": "license-fixture-self",
+        "spdx": "LicenseRef-DesignProof-Fixture",
+        "sourceSha256": "d1c0ae9afe02b857c862f48e43cdc27bcd7a43abf87805a31fffdf19aa97a61b",
+        "attribution": "DesignProof synthetic fixture workspace output",
+        "allowsTraining": true
+      }
+    ],
+    "consentPolicyVersion": "consent-v1",
+    "dataFoundryVersion": "foundry-v1"
+  },
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "uri": "artifacts/ep_agent_deck_bad-tile-sheet.txt",
+      "sha256": "e088755acfa64657caf49a3c219a65113d6c3c0ba9bbc844205273417270f518",
+      "bytes": 125
+    }
+  ],
+  "redaction": {
+    "schemaVersion": 1,
+    "rulesetVersion": "redact-v1",
+    "applied": true,
+    "clean": true,
+    "residualCount": 0,
+    "findings": [],
+    "originalSha256": "4c31a629f3d5f42853ed9d7e515b1411545eae7afa01684503bbf309f478099b",
+    "redactedSha256": "4c31a629f3d5f42853ed9d7e515b1411545eae7afa01684503bbf309f478099b",
+    "at": "2026-12-03T12:15:00.000Z"
+  }
+}

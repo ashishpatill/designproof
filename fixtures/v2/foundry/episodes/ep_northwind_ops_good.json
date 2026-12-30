@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ep_northwind_ops_good",
+  "createdAt": "2026-12-01T10:00:00.000Z",
+  "workspaceId": "ws_fixture",
+  "project": {
+    "hash": "a7867d46708bab8d1ffa92378431cdb17e0e7c19b4f530ceb237c7ac0becb863",
+    "kind": "dashboard",
+    "framework": "next",
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  "consent": {
+    "workspaceId": "ws_fixture",
+    "training": true,
+    "scope": "anonymized",
+    "policyVersion": "consent-v1"
+  },
+  "requirements": {
+    "graph": {
+      "schemaVersion": 1,
+      "id": "graph_ep_northwind_ops_good",
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "brief": "Operations dashboard for warehouse supervisors watching dock throughput, cold-chain alerts and shift handover in one command surface.",
+      "nodes": [
+        {
+          "id": "req_goal",
+          "kind": "goal",
+          "title": "Deliver north experience",
+          "statement": "The north surface serves its primary goal with a named acceptance criterion.",
+          "status": "decided",
+          "priority": "must",
+          "source": "user",
+          "acceptanceCriterion": "Primary goal is visible in the first viewport."
+        },
+        {
+          "id": "req_page",
+          "kind": "page",
+          "title": "north primary page",
+          "statement": "Primary route renders the core content for the brief.",
+          "status": "decided",
+          "priority": "must",
+          "source": "repo_fact",
+          "acceptanceCriterion": "Route responds with the main content."
+        },
+        {
+          "id": "req_contrast",
+          "kind": "component",
+          "title": "Resolve contrast on the primary surface",
+          "statement": "The north surface resolves contrast in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "contrast gate passes in proof."
+        },
+        {
+          "id": "req_focus_visible",
+          "kind": "component",
+          "title": "Resolve focus-visible on the primary surface",
+          "statement": "The north surface resolves focus-visible in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "focus-visible gate passes in proof."
+        }
+      ],
+      "edges": [
+        {
+          "from": "req_goal",
+          "to": "req_page",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_contrast",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_focus_visible",
+          "kind": "contains"
+        }
+      ],
+      "questions": [],
+      "questionBudget": {
+        "maxPerTurn": 3
+      }
+    },
+    "questions": [
+      {
+        "id": "q_density",
+        "question": "Which information density should lead?",
+        "options": [
+          "Compact",
+          "Roomy"
+        ],
+        "chosen": "Compact",
+        "why": "Operators scan dense surfaces."
+      }
+    ]
+  },
+  "contract": {
+    "designMdSha256": "694b75a01fa51d9453d31e00fec4757529d80073dbfaa2727b11187cd689f2cf",
+    "tokensSha256": "22880037c6ae2c395bf719ea2c9fe801ca2677146a338ad14e76dde59444f823",
+    "contractHash": "73cdfac461a26fa99b2469fa15e0c2880b30f393193ca37bcc9e0345cc58b64d"
+  },
+  "loop": {
+    "rlm": {
+      "depth": 1,
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "root",
+          "tokens": 560,
+          "costUsd": 0.06
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "id": "cand_selected",
+        "thesis": "Lead with a task-first north layout tied to the brief's primary goal.",
+        "selected": true,
+        "critique": {
+          "summary": "Strongest requirement coverage with distinct silhouette.",
+          "strengths": [
+            "Requirement coverage",
+            "Distinctive structure"
+          ],
+          "weaknesses": [
+            "Needs careful empty states"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.92
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.87
+            }
+          ]
+        }
+      },
+      {
+        "id": "cand_editorial",
+        "thesis": "Editorial column layout with large type and marginal notes for north.",
+        "selected": false,
+        "critique": {
+          "summary": "Distinctive but weaker operational scan.",
+          "strengths": [
+            "Distinctive typography"
+          ],
+          "weaknesses": [
+            "Slower scan on dense data"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.84
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.9
+            }
+          ]
+        },
+        "rejectedReason": "Lower task density for the primary operator flow."
+      },
+      {
+        "id": "cand_generic",
+        "thesis": "Centered hero with three rounded feature cards.",
+        "selected": false,
+        "critique": {
+          "summary": "Interchangeable with stock SaaS landing pages.",
+          "strengths": [
+            "Familiar"
+          ],
+          "weaknesses": [
+            "Generic silhouette",
+            "No requirement trace"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": false,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.61
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.28
+            }
+          ]
+        },
+        "rejectedReason": "Generic template silhouette that fails the anti-rut distance check."
+      }
+    ],
+    "finalistIds": [
+      "cand_selected",
+      "cand_editorial"
+    ],
+    "chosenCandidateId": "cand_selected",
+    "build": [
+      {
+        "node": "req_contrast",
+        "attempts": 1,
+        "patch": {
+          "summary": "Fix contrast in north resolve contrast on the primary surface",
+          "sha256": "3bd3fe58f3b87af0b47585c5daa71aa31a8f8a0e6d4b24a5554d2943a886130d"
+        },
+        "outcome": "pass",
+        "proofDelta": {
+          "gatesPassed": 1,
+          "gatesFailed": 0,
+          "findingsDelta": -1,
+          "resolvedDefects": [
+            {
+              "category": "contrast",
+              "action": "fix:contrast"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "FAIL",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.95
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 1
+        }
+      },
+      {
+        "node": "req_focus_visible",
+        "attempts": 1,
+        "patch": {
+          "summary": "Fix focus-visible in north resolve focus-visible on the primary surface",
+          "sha256": "3bd3fe58f3b87af0b47585c5daa71aa31a8f8a0e6d4b24a5554d2943a886130d"
+        },
+        "outcome": "pass",
+        "proofDelta": {
+          "gatesPassed": 1,
+          "gatesFailed": 0,
+          "findingsDelta": -1,
+          "resolvedDefects": [
+            {
+              "category": "focus-visible",
+              "action": "fix:focus-visible"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "FAIL",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.9
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "PASS",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 1
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "receiptId": "rcpt_ep_northwind_ops_good",
+    "verdict": "PASS",
+    "gates": {
+      "contrast": "PASS",
+      "empty_state": "PASS",
+      "error_state": "PASS",
+      "focus_visible": "PASS",
+      "overflow": "PASS",
+      "form_label": "PASS",
+      "requirement_coverage": "PASS"
+    },
+    "requirementCoverage": 1,
+    "unverifiedGaps": [],
+    "receiptSha256": "efeb63b62dcf53bebfdeb55438d86e7160a516767a4ef574e3eea9c151efda6c",
+    "registryVersion": "rules.v2.phase2.v1",
+    "contractSnapshotSha256": "73cdfac461a26fa99b2469fa15e0c2880b30f393193ca37bcc9e0345cc58b64d",
+    "exceptionCount": 0,
+    "artifactHashes": [
+      {
+        "kind": "screenshot",
+        "sha256": "de86b3dfd63b941b3c734cb016b61fa913887b3f41bba48797a1257573a387b9"
+      }
+    ]
+  },
+  "outcome": {
+    "userAccepted": true,
+    "edits": [
+      {
+        "summary": "Adjusted microcopy in the empty state",
+        "sha256": "c048d41a799770834cfe63d13a6d17ffb69b2606361a06af7cac1feea0afaf37"
+      }
+    ],
+    "rejections": [
+      {
+        "candidateId": "cand_editorial",
+        "reason": "Task density too low"
+      },
+      {
+        "candidateId": "cand_generic",
+        "reason": "Generic silhouette"
+      }
+    ],
+    "iterationsToGreen": 2,
+    "costUsd": 0.42,
+    "humanReview": {
+      "reviewed": true,
+      "exemplary": true,
+      "reviewer": "fixture-reviewer",
+      "reviewedAt": "2026-12-01T10:00:00.000Z",
+      "notes": "Clean proof loop and distinct thesis."
+    }
+  },
+  "provenance": {
+    "source": "cli",
+    "models": [
+      "fixture-model"
+    ],
+    "promptVersions": [
+      "planner.v3",
+      "critic.v2"
+    ],
+    "registryVersion": "rules.v2.phase2.v1",
+    "seeds": [
+      "seed-ep_northwind_ops_good"
+    ],
+    "licenses": [
+      {
+        "id": "license-fixture-self",
+        "spdx": "LicenseRef-DesignProof-Fixture",
+        "sourceSha256": "d1c0ae9afe02b857c862f48e43cdc27bcd7a43abf87805a31fffdf19aa97a61b",
+        "attribution": "DesignProof synthetic fixture workspace output",
+        "allowsTraining": true
+      }
+    ],
+    "consentPolicyVersion": "consent-v1",
+    "dataFoundryVersion": "foundry-v1"
+  },
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "uri": "artifacts/ep_northwind_ops_good-tile-sheet.txt",
+      "sha256": "de86b3dfd63b941b3c734cb016b61fa913887b3f41bba48797a1257573a387b9",
+      "bytes": 129
+    }
+  ],
+  "redaction": {
+    "schemaVersion": 1,
+    "rulesetVersion": "redact-v1",
+    "applied": true,
+    "clean": true,
+    "residualCount": 0,
+    "findings": [],
+    "originalSha256": "3fb6db866bed5903d5be40830e1117c921f27fa209f41115a7548839f131d876",
+    "redactedSha256": "3fb6db866bed5903d5be40830e1117c921f27fa209f41115a7548839f131d876",
+    "at": "2026-12-01T10:00:00.000Z"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "syntheticFixture": true,
+  "sources": [
+    {
+      "id": "contrast-audit-kit",
+      "name": "Contrast Audit Kit",
+      "repo": "fixture://designproof/skills/contrast-audit-kit",
+      "commit": "0000000",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "attribution": "Synthetic fixture skill authored for DesignProof tests (not third-party)",
+      "licenseVerified": true,
+      "body": "A synthetic skill that walks through checking color pairs for readability, comparing ratios against WCAG thresholds, and reporting which palette tokens fail in each theme. It recommends fixing the palette token rather than tweaking individual text styles.",
+      "fetchedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "id": "empty-state-playbook",
+      "name": "Empty State Playbook",
+      "repo": "fixture://designproof/skills/empty-state-playbook",
+      "commit": "0000000",
+      "path": "SKILL.md",
+      "license": "Apache-2.0",
+      "attribution": "Synthetic fixture skill authored for DesignProof tests (not third-party)",
+      "licenseVerified": true,
+      "body": "A synthetic skill describing how to design loading, empty, error and permission states for data surfaces. It suggests sketching each state at the contract viewports and listing evidence for every state before sign-off.",
+      "fetchedAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "id": "agent-approval-lens",
+      "name": "Agent Approval Lens",
+      "repo": "fixture://designproof/skills/agent-approval-lens",
+      "commit": "0000000",
+      "path": "SKILL.md",
+      "license": "BSD-3-Clause",
+      "attribution": "Synthetic fixture skill authored for DesignProof tests (not third-party)",
+      "licenseVerified": true,
+      "body": "A synthetic skill focused on approval surfaces for coding assistants: show the tool intent and diff first, separate approve from reject, and keep a visible record of what the human confirmed.",
+      "fetchedAt": "2026-12-27T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "designproof-foundry-ablation-v1",
+  "learner": "linear-softmax-policy-head-v1",
+  "arms": [
+    {
+      "arm": "base",
+      "trainingRows": 0,
+      "cases": 10,
+      "proofPassRate": 0,
+      "requirementCoverage": 0,
+      "simulatedPreferenceRate": 0.5,
+      "iterationsToGreen": 3,
+      "costUnits": 3
+    },
+    {
+      "arm": "generic-trained",
+      "trainingRows": 11,
+      "cases": 10,
+      "proofPassRate": 0,
+      "requirementCoverage": 0,
+      "simulatedPreferenceRate": 0.5,
+      "iterationsToGreen": 3,
+      "costUnits": 3
+    },
+    {
+      "arm": "designproof-trained",
+      "trainingRows": 11,
+      "cases": 10,
+      "proofPassRate": 1,
+      "requirementCoverage": 1,
+      "simulatedPreferenceRate": 1,
+      "iterationsToGreen": 1,
+      "costUnits": 1
+    }
+  ],
+  "deltas": {
+    "designproofVsBase": {
+      "proofPassDelta": 1,
+      "requirementCoverageDelta": 1,
+      "simulatedPreferenceDelta": 0.5,
+      "iterationsDelta": -2,
+      "costDelta": -2
+    },
+    "designproofVsGeneric": {
+      "proofPassDelta": 1,
+      "requirementCoverageDelta": 1,
+      "simulatedPreferenceDelta": 0.5,
+      "iterationsDelta": -2,
+      "costDelta": -2
+    }
+  },
+  "gates": [
+    {
+      "id": "heldout_projects_disjoint",
+      "passed": true,
+      "detail": "training episodes=6; holdout episodes=6; id overlap=0; project overlap=0"
+    },
+    {
+      "id": "matched_training_rows",
+      "passed": true,
+      "detail": "designproof rows=11; generic rows=11"
+    },
+    {
+      "id": "heldout_cases_present",
+      "passed": true,
+      "detail": "10 frozen holdout cases across 3 projects"
+    },
+    {
+      "id": "proof_pass_advantage",
+      "passed": true,
+      "detail": "proofPassRate base=0 generic=0 designproof=1"
+    },
+    {
+      "id": "simulated_preference_advantage",
+      "passed": true,
+      "detail": "preference base=0.5 generic=0.5 designproof=1"
+    },
+    {
+      "id": "cost_not_worse",
+      "passed": true,
+      "detail": "iterations base=3 designproof=1; cost base=3 designproof=1"
+    },
+    {
+      "id": "honesty_markers_present",
+      "passed": true,
+      "detail": "deterministic linear policy head on synthetic fixtures; no LLM/PEFT adapter trained here; preference is simulated; GPU execution is an explicit remaining step"
+    }
+  ],
+  "claimAllowed": true,
+  "trainingData": {
+    "designproofRows": 11,
+    "genericRows": 11,
+    "trainingEpisodeIds": [
+      "ep_agent_deck_good",
+      "ep_field_trace_good",
+      "ep_ledger_room_good",
+      "ep_ledger_room_retired",
+      "ep_northwind_ops_copy",
+      "ep_northwind_ops_good"
+    ],
+    "holdoutEpisodeIds": [
+      "ep_gatehouse_bad",
+      "ep_gatehouse_holdout",
+      "ep_harbor_supply_bad",
+      "ep_harbor_supply_holdout",
+      "ep_quiet_press_bad",
+      "ep_quiet_press_holdout"
+    ],
+    "overlap": []
+  },
+  "honesty": {
+    "kind": "deterministic-linear-policy-head-v1",
+    "humanPreference": "simulated-deterministic-rubric-not-human-study",
+    "llmAdapterTrained": false,
+    "externalGpuStepRequired": true
+  }
+}

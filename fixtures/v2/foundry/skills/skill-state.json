@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "schemaVersion": 1,
+      "id": "skill_agent-approval-lens",
+      "sourceId": "agent-approval-lens",
+      "name": "Agent Approval Lens",
+      "license": "BSD-3-Clause",
+      "status": "trials_pending",
+      "scan": {
+        "schemaVersion": 1,
+        "verdict": "clean",
+        "findings": [],
+        "sandbox": {
+          "network": false,
+          "exec": false,
+          "filesystem": "none",
+          "rawScriptExecution": false,
+          "maxBytes": 32768
+        },
+        "rawBodySha256": "372d098e99e703943a531e3a360974d4135154f69e5e43d9ed8fd65acbce5d96",
+        "bytes": 191
+      },
+      "sourceSha256": "372d098e99e703943a531e3a360974d4135154f69e5e43d9ed8fd65acbce5d96",
+      "rawBodyStored": false,
+      "mapping": {
+        "sourceSkillId": "agent-approval-lens",
+        "designProofNode": "probe.agent-ui",
+        "capability": "agent-ui approval grammar",
+        "nativeInstruction": "In agent surfaces, show tool intent, scope and diff before any destructive action, keep approve and reject visually and ergonomically distinct, and never auto-approve from a bare keystroke.",
+        "nativeSha256": "0f2363607a522b289a335080017dd87831f5fe672576c1d5143f5f2cc99ca1f1",
+        "maxNgramOverlap": 0,
+        "maxVerbatimRun": 2,
+        "attribution": "Synthetic fixture skill authored for DesignProof tests (not third-party)",
+        "reexpression": "designproof-native"
+      },
+      "version": "0.1.0",
+      "createdAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "skill_contrast-audit-kit",
+      "sourceId": "contrast-audit-kit",
+      "name": "Contrast Audit Kit",
+      "license": "MIT",
+      "status": "promoted",
+      "scan": {
+        "schemaVersion": 1,
+        "verdict": "clean",
+        "findings": [],
+        "sandbox": {
+          "network": false,
+          "exec": false,
+          "filesystem": "none",
+          "rawScriptExecution": false,
+          "maxBytes": 32768
+        },
+        "rawBodySha256": "61a788640cb8fa751a779efa7382c1ec73447aabb2151030e334b12185efe24d",
+        "bytes": 255
+      },
+      "sourceSha256": "61a788640cb8fa751a779efa7382c1ec73447aabb2151030e334b12185efe24d",
+      "rawBodyStored": false,
+      "mapping": {
+        "sourceSkillId": "contrast-audit-kit",
+        "designProofNode": "scan.contrast",
+        "capability": "contrast auditing",
+        "nativeInstruction": "Audit every text and background token pair per theme, record ratio failures against the contrast gate, and fix the token instead of the symptom.",
+        "nativeSha256": "1ae1deeb74e5b99ce71e5b57b8467afb6577c112b387a941bd2e92c26b61eddb",
+        "maxNgramOverlap": 0,
+        "maxVerbatimRun": 1,
+        "attribution": "Synthetic fixture skill authored for DesignProof tests (not third-party)",
+        "reexpression": "designproof-native"
+      },
+      "version": "0.1.0",
+      "createdAt": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "skill_empty-state-playbook",
+      "sourceId": "empty-state-playbook",
+      "name": "Empty State Playbook",
+      "license": "Apache-2.0",
+      "status": "promoted",
+      "scan": {
+        "schemaVersion": 1,
+        "verdict": "clean",
+        "findings": [],
+        "sandbox": {
+          "network": false,
+          "exec": false,
+          "filesystem": "none",
+          "rawScriptExecution": false,
+          "maxBytes": 32768
+        },
+        "rawBodySha256": "dfa1c11e0178d1623e5bbea65485ec244d1a7deabee4352f27d2303053862dc8",
+        "bytes": 218
+      },
+      "sourceSha256": "dfa1c11e0178d1623e5bbea65485ec244d1a7deabee4352f27d2303053862dc8",
+      "rawBodyStored": false,
+      "mapping": {
+        "sourceSkillId": "empty-state-playbook",
+        "designProofNode": "probe.state-matrix",
+        "capability": "state matrix coverage",
+        "nativeInstruction": "Exercise loading, empty, error, partial, success and permission states at the contract viewports; a state without evidence is reported as not verified, never assumed.",
+        "nativeSha256": "b0c460185a241421bfc1a29cfbbd3e8229330c43cadba8af639dc77310d0eb9e",
+        "maxNgramOverlap": 0.05,
+        "maxVerbatimRun": 4,
+        "attribution": "Synthetic fixture skill authored for DesignProof tests (not third-party)",
+        "reexpression": "designproof-native"
+      },
+      "version": "0.1.0",
+      "createdAt": "2026-12-27T00:00:00.000Z"
+    }
+  ],
+  "versions": [
+    {
+      "skillId": "skill_contrast-audit-kit",
+      "version": "0.1.0",
+      "contentSha256": "1ae1deeb74e5b99ce71e5b57b8467afb6577c112b387a941bd2e92c26b61eddb",
+      "status": "rolled_back",
+      "trialId": "trial_contrast_v010",
+      "promotedAt": "2026-12-27T00:00:00.000Z",
+      "approvedBy": "fixture-human-reviewer"
+    },
+    {
+      "skillId": "skill_contrast-audit-kit",
+      "version": "0.2.0",
+      "contentSha256": "1ae1deeb74e5b99ce71e5b57b8467afb6577c112b387a941bd2e92c26b61eddb",
+      "status": "rolled_back",
+      "trialId": "trial_contrast_v020",
+      "promotedAt": "2026-12-27T00:00:00.000Z",
+      "approvedBy": "fixture-human-reviewer",
+      "rollbackTo": "0.1.0"
+    },
+    {
+      "skillId": "skill_contrast-audit-kit",
+      "version": "0.1.0",
+      "contentSha256": "1ae1deeb74e5b99ce71e5b57b8467afb6577c112b387a941bd2e92c26b61eddb",
+      "status": "promoted",
+      "trialId": "trial_contrast_v010",
+      "promotedAt": "2026-12-27T00:00:00.000Z",
+      "approvedBy": "fixture-human-reviewer"
+    },
+    {
+      "skillId": "skill_empty-state-playbook",
+      "version": "0.1.0",
+      "contentSha256": "b0c460185a241421bfc1a29cfbbd3e8229330c43cadba8af639dc77310d0eb9e",
+      "status": "promoted",
+      "trialId": "trial_emptystate_v010",
+      "promotedAt": "2026-12-27T00:00:00.000Z",
+      "approvedBy": "fixture-human-reviewer"
+    }
+  ],
+  "trials": {
+    "trial_contrast_v010": {
+      "schemaVersion": 1,
+      "trialId": "trial_contrast_v010",
+      "skillId": "skill_contrast-audit-kit",
+      "candidateVersion": "0.1.0",
+      "fixtureSetId": "designbench-phase3-briefs-v1",
+      "cases": [
+        {
+          "caseId": "trial:agent-console",
+          "briefId": "agent-console",
+          "baselinePassed": false,
+          "candidatePassed": false,
+          "regressions": [],
+          "improvements": []
+        },
+        {
+          "caseId": "trial:field-notes",
+          "briefId": "field-notes",
+          "baselinePassed": true,
+          "candidatePassed": true,
+          "regressions": [],
+          "improvements": []
+        },
+        {
+          "caseId": "trial:ops-console",
+          "briefId": "ops-console",
+          "baselinePassed": false,
+          "candidatePassed": true,
+          "regressions": [],
+          "improvements": [
+            "trial:ops-console:gained:scan.contrast"
+          ]
+        }
+      ],
+      "baselinePassRate": 0.333333,
+      "candidatePassRate": 0.666667,
+      "improvement": 0.333334,
+      "regressions": 0,
+      "passed": true,
+      "humanApproval": {
+        "required": true,
+        "approved": true,
+        "approvedBy": "fixture-human-reviewer",
+        "approvedAt": "2026-12-27T00:00:00.000Z"
+      },
+      "decision": "promote",
+      "rollback": {
+        "rollbackAvailable": true
+      }
+    },
+    "trial_contrast_v020": {
+      "schemaVersion": 1,
+      "trialId": "trial_contrast_v020",
+      "skillId": "skill_contrast-audit-kit",
+      "candidateVersion": "0.2.0",
+      "fixtureSetId": "designbench-phase3-briefs-v1",
+      "cases": [
+        {
+          "caseId": "trial:agent-console",
+          "briefId": "agent-console",
+          "baselinePassed": false,
+          "candidatePassed": false,
+          "regressions": [],
+          "improvements": []
+        },
+        {
+          "caseId": "trial:field-notes",
+          "briefId": "field-notes",
+          "baselinePassed": true,
+          "candidatePassed": true,
+          "regressions": [],
+          "improvements": []
+        },
+        {
+          "caseId": "trial:ops-console",
+          "briefId": "ops-console",
+          "baselinePassed": false,
+          "candidatePassed": true,
+          "regressions": [],
+          "improvements": [
+            "trial:ops-console:gained:scan.contrast"
+          ]
+        }
+      ],
+      "baselinePassRate": 0.333333,
+      "candidatePassRate": 0.666667,
+      "improvement": 0.333334,
+      "regressions": 0,
+      "passed": true,
+      "humanApproval": {
+        "required": true,
+        "approved": true,
+        "approvedBy": "fixture-human-reviewer",
+        "approvedAt": "2026-12-27T00:00:00.000Z"
+      },
+      "decision": "promote",
+      "rollback": {
+        "rollbackAvailable": true
+      }
+    },
+    "trial_emptystate_v010": {
+      "schemaVersion": 1,
+      "trialId": "trial_emptystate_v010",
+      "skillId": "skill_empty-state-playbook",
+      "candidateVersion": "0.1.0",
+      "fixtureSetId": "designbench-phase3-briefs-v1",
+      "cases": [
+        {
+          "caseId": "trial:agent-console",
+          "briefId": "agent-console",
+          "baselinePassed": false,
+          "candidatePassed": true,
+          "regressions": [],
+          "improvements": [
+            "trial:agent-console:gained:probe.state-matrix"
+          ]
+        },
+        {
+          "caseId": "trial:field-notes",
+          "briefId": "field-notes",
+          "baselinePassed": true,
+          "candidatePassed": true,
+          "regressions": [],
+          "improvements": []
+        },
+        {
+          "caseId": "trial:ops-console",
+          "briefId": "ops-console",
+          "baselinePassed": false,
+          "candidatePassed": false,
+          "regressions": [],
+          "improvements": []
+        }
+      ],
+      "baselinePassRate": 0.333333,
+      "candidatePassRate": 0.666667,
+      "improvement": 0.333334,
+      "regressions": 0,
+      "passed": true,
+      "humanApproval": {
+        "required": true,
+        "approved": true,
+        "approvedBy": "fixture-human-reviewer",
+        "approvedAt": "2026-12-27T00:00:00.000Z"
+      },
+      "decision": "promote",
+      "rollback": {
+        "rollbackAvailable": true
+      }
+    },
+    "trial_agentapproval_v010": {
+      "schemaVersion": 1,
+      "trialId": "trial_agentapproval_v010",
+      "skillId": "skill_agent-approval-lens",
+      "candidateVersion": "0.1.0",
+      "fixtureSetId": "designbench-phase3-briefs-v1",
+      "cases": [
+        {
+          "caseId": "trial:agent-console",
+          "briefId": "agent-console",
+          "baselinePassed": false,
+          "candidatePassed": false,
+          "regressions": [],
+          "improvements": []
+        },
+        {
+          "caseId": "trial:field-notes",
+          "briefId": "field-notes",
+          "baselinePassed": true,
+          "candidatePassed": true,
+          "regressions": [],
+          "improvements": []
+        },
+        {
+          "caseId": "trial:ops-console",
+          "briefId": "ops-console",
+          "baselinePassed": false,
+          "candidatePassed": false,
+          "regressions": [],
+          "improvements": []
+        }
+      ],
+      "baselinePassRate": 0.333333,
+      "candidatePassRate": 0.333333,
+      "improvement": 0,
+      "regressions": 0,
+      "passed": false,
+      "humanApproval": {
+        "required": true,
+        "approved": false
+      },
+      "decision": "hold",
+      "rollback": {
+        "rollbackAvailable": true
+      }
+    }
+  }
+}

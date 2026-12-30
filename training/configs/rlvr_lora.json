@@ -1,0 +1,26 @@
+{
+  "task": "rlvr",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "pin-to-a-commit-sha-on-the-gpu-host",
+  "seed": 42,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "train": {
+    "epochs": 1,
+    "learning_rate": 0.0001,
+    "group_size": 4,
+    "max_new_tokens": 192,
+    "temperature": 0.8
+  },
+  "data_dir": "fixtures/v2/foundry",
+  "train": "training/rlvr/rlvr.train.jsonl",
+  "validation": "training/rlvr/rlvr.validation.jsonl",
+  "audit": "training/rlvr/rlvr-audit.json",
+  "episodes": "training/episodes/redacted-all.jsonl",
+  "verifier": "training/scripts/verify_rlvr_reward.mjs",
+  "output_dir": "artifacts/rlvr"
+}

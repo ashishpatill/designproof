@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ep_quiet_press_bad",
+  "createdAt": "2026-12-11T10:30:00.000Z",
+  "workspaceId": "ws_fixture",
+  "project": {
+    "hash": "991322a674ad30108b66f62cbfe6f64aa3a60b17c8d55f7cc17c2dbf8d0169bd",
+    "kind": "editorial",
+    "framework": "next",
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  "consent": {
+    "workspaceId": "ws_fixture",
+    "training": true,
+    "scope": "anonymized",
+    "policyVersion": "consent-v1"
+  },
+  "requirements": {
+    "graph": {
+      "schemaVersion": 1,
+      "id": "graph_ep_quiet_press_bad",
+      "createdAt": "2026-12-11T10:30:00.000Z",
+      "brief": "Essay archive landing page with subscription call to action.",
+      "nodes": [
+        {
+          "id": "req_goal",
+          "kind": "goal",
+          "title": "Deliver quiet experience",
+          "statement": "The quiet surface serves its primary goal with a named acceptance criterion.",
+          "status": "decided",
+          "priority": "must",
+          "source": "user",
+          "acceptanceCriterion": "Primary goal is visible in the first viewport."
+        },
+        {
+          "id": "req_page",
+          "kind": "page",
+          "title": "quiet primary page",
+          "statement": "Primary route renders the core content for the brief.",
+          "status": "decided",
+          "priority": "must",
+          "source": "repo_fact",
+          "acceptanceCriterion": "Route responds with the main content."
+        },
+        {
+          "id": "req_error_state",
+          "kind": "component",
+          "title": "Resolve error-state on the primary surface",
+          "statement": "The quiet surface resolves error-state in every required state.",
+          "status": "decided",
+          "priority": "must",
+          "parentId": "req_page",
+          "source": "user",
+          "acceptanceCriterion": "error-state gate passes in proof."
+        }
+      ],
+      "edges": [
+        {
+          "from": "req_goal",
+          "to": "req_page",
+          "kind": "contains"
+        },
+        {
+          "from": "req_page",
+          "to": "req_error_state",
+          "kind": "contains"
+        }
+      ],
+      "questions": [],
+      "questionBudget": {
+        "maxPerTurn": 3
+      }
+    },
+    "questions": [
+      {
+        "id": "q_density",
+        "question": "Which information density should lead?",
+        "options": [
+          "Compact",
+          "Roomy"
+        ],
+        "chosen": "Compact",
+        "why": "Operators scan dense surfaces."
+      }
+    ]
+  },
+  "contract": {
+    "designMdSha256": "a524b738124f66b4a22175af4952e7ea4b0fe52a66b7510998814d3242b8bcf2",
+    "tokensSha256": "4a816d41017e5e6937f470cf03d75a6031fe3f9d5f29c6d0581e4e547c8fd8e5",
+    "contractHash": "2baa8784dc984b38ddb66a92fa18ab2dd209df33c6842ef9d218a3ec464df87f"
+  },
+  "loop": {
+    "rlm": {
+      "depth": 1,
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "root",
+          "tokens": 470,
+          "costUsd": 0.11
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "id": "cand_selected",
+        "thesis": "Lead with a task-first quiet layout tied to the brief's primary goal.",
+        "selected": true,
+        "critique": {
+          "summary": "Strongest requirement coverage with distinct silhouette.",
+          "strengths": [
+            "Requirement coverage",
+            "Distinctive structure"
+          ],
+          "weaknesses": [
+            "Needs careful empty states"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.92
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.87
+            }
+          ]
+        }
+      },
+      {
+        "id": "cand_editorial",
+        "thesis": "Editorial column layout with large type and marginal notes for quiet.",
+        "selected": false,
+        "critique": {
+          "summary": "Distinctive but weaker operational scan.",
+          "strengths": [
+            "Distinctive typography"
+          ],
+          "weaknesses": [
+            "Slower scan on dense data"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": true,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.84
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.9
+            }
+          ]
+        },
+        "rejectedReason": "Lower task density for the primary operator flow."
+      },
+      {
+        "id": "cand_generic",
+        "thesis": "Centered hero with three rounded feature cards.",
+        "selected": false,
+        "critique": {
+          "summary": "Interchangeable with stock SaaS landing pages.",
+          "strengths": [
+            "Familiar"
+          ],
+          "weaknesses": [
+            "Generic silhouette",
+            "No requirement trace"
+          ]
+        },
+        "verifierPrecheck": {
+          "passed": false,
+          "dimensions": [
+            {
+              "name": "requirement_coverage",
+              "score": 0.61
+            },
+            {
+              "name": "distinctiveness",
+              "score": 0.28
+            }
+          ]
+        },
+        "rejectedReason": "Generic template silhouette that fails the anti-rut distance check."
+      }
+    ],
+    "finalistIds": [
+      "cand_selected",
+      "cand_editorial"
+    ],
+    "chosenCandidateId": "cand_selected",
+    "build": [
+      {
+        "node": "req_error_state",
+        "attempts": 2,
+        "patch": {
+          "summary": "Cosmetic restyle of error-state area on quiet without fixing the gate",
+          "sha256": "58c5abfce2a3c65544993bcee036538489871c518970853b5353809f961adee4"
+        },
+        "outcome": "fail",
+        "proofDelta": {
+          "gatesPassed": 0,
+          "gatesFailed": 1,
+          "findingsDelta": 0,
+          "resolvedDefects": [
+            {
+              "category": "error-state",
+              "action": "cosmetic:gradient"
+            }
+          ]
+        },
+        "before": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "FAIL",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.55
+        },
+        "after": {
+          "gates": {
+            "contrast": "PASS",
+            "empty_state": "PASS",
+            "error_state": "FAIL",
+            "focus_visible": "PASS",
+            "overflow": "PASS",
+            "form_label": "PASS",
+            "requirement_coverage": "PASS"
+          },
+          "requirementCoverage": 0.55
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "receiptId": "rcpt_ep_quiet_press_bad",
+    "verdict": "FAIL",
+    "gates": {
+      "contrast": "FAIL",
+      "empty_state": "FAIL",
+      "error_state": "PASS",
+      "focus_visible": "PASS",
+      "overflow": "PASS",
+      "form_label": "PASS",
+      "requirement_coverage": "PASS"
+    },
+    "requirementCoverage": 0.55,
+    "unverifiedGaps": [
+      "motion"
+    ],
+    "receiptSha256": "fe6993e87cf5ad9bac3c4e6d32350a356e79205e9454d2b475c29ff28262ee27",
+    "registryVersion": "rules.v2.phase2.v1",
+    "contractSnapshotSha256": "2baa8784dc984b38ddb66a92fa18ab2dd209df33c6842ef9d218a3ec464df87f",
+    "exceptionCount": 1,
+    "artifactHashes": [
+      {
+        "kind": "screenshot",
+        "sha256": "e1ff5de37ab36c346213261f99b1740fb74d906889d51543c812bd405d23e21a"
+      }
+    ]
+  },
+  "outcome": {
+    "userAccepted": false,
+    "edits": [],
+    "rejections": [
+      {
+        "reason": "Contrast gate failed after attempts"
+      }
+    ],
+    "iterationsToGreen": 3,
+    "costUsd": 1.85
+  },
+  "provenance": {
+    "source": "cli",
+    "models": [
+      "fixture-model"
+    ],
+    "promptVersions": [
+      "planner.v3",
+      "critic.v2"
+    ],
+    "registryVersion": "rules.v2.phase2.v1",
+    "seeds": [
+      "seed-ep_quiet_press_bad"
+    ],
+    "licenses": [
+      {
+        "id": "license-fixture-self",
+        "spdx": "LicenseRef-DesignProof-Fixture",
+        "sourceSha256": "d1c0ae9afe02b857c862f48e43cdc27bcd7a43abf87805a31fffdf19aa97a61b",
+        "attribution": "DesignProof synthetic fixture workspace output",
+        "allowsTraining": true
+      }
+    ],
+    "consentPolicyVersion": "consent-v1",
+    "dataFoundryVersion": "foundry-v1"
+  },
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "uri": "artifacts/ep_quiet_press_bad-tile-sheet.txt",
+      "sha256": "e1ff5de37ab36c346213261f99b1740fb74d906889d51543c812bd405d23e21a",
+      "bytes": 126
+    }
+  ],
+  "redaction": {
+    "schemaVersion": 1,
+    "rulesetVersion": "redact-v1",
+    "applied": true,
+    "clean": true,
+    "residualCount": 0,
+    "findings": [],
+    "originalSha256": "a48e4c71d4d172a36c849b0915398fb0a0504bb7569ac13b4c98b08d8b2d665d",
+    "redactedSha256": "a48e4c71d4d172a36c849b0915398fb0a0504bb7569ac13b4c98b08d8b2d665d",
+    "at": "2026-12-11T10:30:00.000Z"
+  },
+  "holdout": {
+    "locked": true,
+    "reason": "Frozen holdout project quiet-press"
+  }
+}

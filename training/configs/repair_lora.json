@@ -1,0 +1,23 @@
+{
+  "task": "repair",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "pin-to-a-commit-sha-on-the-gpu-host",
+  "seed": 42,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "train": {
+    "epochs": 3,
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "max_length": 1536,
+    "weight_decay": 0.01
+  },
+  "data_dir": "fixtures/v2/foundry",
+  "train": "training/repair/repair-sft.train.jsonl",
+  "validation": "training/repair/repair-sft.validation.jsonl",
+  "output_dir": "artifacts/repair"
+}

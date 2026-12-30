@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "episodeId": "ep_field_trace_good",
+      "findings": [
+        {
+          "ruleId": "REDACT-HOME-PATH-001",
+          "category": "home-path",
+          "count": 1
+        },
+        {
+          "ruleId": "REDACT-MAIL-001",
+          "category": "email",
+          "count": 1
+        },
+        {
+          "ruleId": "REDACT-PHONE-001",
+          "category": "phone",
+          "count": 1
+        }
+      ],
+      "clean": true,
+      "residualCount": 0
+    }
+  ]
+}

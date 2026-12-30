@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "foundry-reward-linear-v1",
+  "kind": "linear-pairwise-logistic",
+  "featureNames": [
+    "verdict_pass",
+    "requirement_coverage",
+    "gates_pass_ratio",
+    "user_accepted",
+    "human_exemplary",
+    "resolved_actions",
+    "verified_action_ratio",
+    "iterations_to_green",
+    "cost_usd",
+    "exception_count",
+    "unverified_gap_count",
+    "rejected_candidate_count",
+    "rejection_count",
+    "artifact_count",
+    "artifact_hash_coverage",
+    "build_attempts",
+    "total_candidates"
+  ],
+  "weights": [
+    0.428298,
+    0.192734,
+    0.122371,
+    0.428298,
+    4.431062,
+    0,
+    0.428298,
+    0.856595,
+    0.612466,
+    0.428298,
+    0.428298,
+    0,
+    -0.428298,
+    0,
+    0,
+    0.856595,
+    0
+  ],
+  "bias": 0,
+  "trainedOn": {
+    "datasetId": "trainbench-v1@1.0.0",
+    "trainPairs": 4,
+    "testPairs": 3,
+    "trainEpisodeIds": [
+      "ep_agent_deck_bad",
+      "ep_agent_deck_good",
+      "ep_northwind_ops_bad",
+      "ep_northwind_ops_copy",
+      "ep_northwind_ops_good"
+    ],
+    "testEpisodeIds": [
+      "ep_gatehouse_bad",
+      "ep_gatehouse_holdout",
+      "ep_harbor_supply_bad",
+      "ep_harbor_supply_holdout",
+      "ep_quiet_press_bad",
+      "ep_quiet_press_holdout"
+    ]
+  },
+  "metrics": {
+    "trainAccuracy": 1,
+    "holdoutAccuracy": 1,
+    "randomBaselineAccuracy": 0.515625,
+    "randomSeeds": 64,
+    "margin": 8.283901
+  },
+  "deterministic": true
+}
