@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "registryId": "designproof-rules-phase2",
+  "registryVersion": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "rules": [
+    {
+      "ruleId": "DP-STATE-002",
+      "title": "Interactive control lacks a visual delta for hover, focus-visible, active or disabled state",
+      "summary": "Interactive controls need computed-style deltas for hover, focus-visible, active and disabled states.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Computed-style delta over a fixed property set (background-color, color, border-color, box-shadow, outline, transform, opacity, filter, text-decoration). Transitions are neutralised before sampling; a cursor-only change is not a visual delta.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "state-broken/desktop-1280#hover-missing",
+          "state-broken/desktop-1280#focus-visible-missing"
+        ],
+        "decoys": [
+          "state-clean/desktop-1280#controls-styled"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-STATE-003",
+      "title": "Async route lacks a visible loading, empty or error state under mocked latency/empty/error responses",
+      "summary": "Async routes need visible loading, empty and error states under mocked route responses.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "A state is present when a visible element carries [data-state=loading|empty|error] or aria-busy=true (loading) / role=alert (error) with non-empty text. Loading is sampled 150 ms into an 800 ms mocked response.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "state-broken/desktop-1280#loading-missing",
+          "state-broken/desktop-1280#empty-missing"
+        ],
+        "decoys": [
+          "state-clean/desktop-1280#async-states"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-STATE-004",
+      "title": "Form validation does not expose a visible error and aria-invalid state",
+      "summary": "Invalid form submissions must show a visible error and set aria-invalid=true.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Requires both a visible error message associated with the field and aria-invalid=true after submitting an invalid value; native browser bubbles are not accepted as the only evidence.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "state-broken/desktop-1280#visible-error-missing",
+          "state-broken/desktop-1280#aria-invalid-missing"
+        ],
+        "decoys": [
+          "state-clean/desktop-1280#validation-state"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-STATE-005",
+      "title": "Long-content state overflows or clips its container",
+      "summary": "Long-content injection must not overflow or clip [data-long-target] containers.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Only [data-long-target] elements are sampled after long content is injected; scrollWidth > clientWidth + 1 or scrollHeight > clientHeight + 1 with hidden/clip overflow is a finding; wrapping containers are exempt.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "state-broken/desktop-1280#long-card-overflow",
+          "state-broken/desktop-1280#long-note-overflow"
+        ],
+        "decoys": [
+          "state-clean/desktop-1280#long-content-wraps"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-STATE-006",
+      "title": "Environment adaptation fails (horizontal overflow, RTL overflow, no dark-scheme response)",
+      "summary": "Environment adaptation must avoid overflow at reflow/RTL/zoom and respond to dark scheme.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Overflow tolerance is 1 CSS px at each environment viewport. Dark-scheme adaptation fails only when both light and dark environments ran and computed body background and color are byte-identical.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "state-broken/reflow-320#horizontal-overflow",
+          "state-broken/dark#no-color-scheme-adaptation"
+        ],
+        "decoys": [
+          "state-clean/reflow-320#responsive-layout",
+          "state-clean/dark#dark-scheme"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-001",
+      "title": "Streaming shifts layout outside the active message bubble or moves the composer",
+      "summary": "Streaming must not shift layout outside the active message bubble or move the composer.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Geometry sampled on [data-dp-stable] elements (composer always included) before and during streaming; >1 CSS px displacement outside [data-dp-stream-target] fails. Sub-pixel / 1px rounding is tolerated.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#sidebar-shift",
+          "agent-broken#composer-shift"
+        ],
+        "decoys": [
+          "agent-clean#stable-layout"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-002",
+      "title": "Auto-scroll lock cannot be escaped by wheel-up or keyboard during streaming",
+      "summary": "Users must be able to scroll away from bottom during streaming with wheel or keyboard.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Escape requires a user-initiated scroll of at least 24 CSS px that stays off the bottom while streaming continues (one more token tick). forced scroll-to-bottom or preventDefault on wheel fails.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#wheel-up-lock",
+          "agent-broken#keyboard-lock"
+        ],
+        "decoys": [
+          "agent-clean#scroll-escape"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-003",
+      "title": "Stop control is cosmetic: stream does not stop within 300 ms",
+      "summary": "Stop controls and Escape must stop stream DOM mutations within 300 ms.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Stop button activation and Escape are tested separately. DOM text in [data-dp-stream-target] must have no mutation later than 300 ms after the trigger; if streaming never starts the scenario is SKIPPED_UNVERIFIED.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#stop-button-ignored",
+          "agent-broken#escape-ignored"
+        ],
+        "decoys": [
+          "agent-clean#interruptible-stop"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-004",
+      "title": "Destructive approval gate lacks scope/diff preview, separated actions or fails bare-Enter safety",
+      "summary": "Destructive approvals need scope/diff previews, separated actions and no bare-Enter approval.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Approval requires a visible scope field, a visible diff preview, distinct Approve and Reject controls, and no approval transition on a bare Enter keypress outside the approve button.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#scope-preview-missing",
+          "agent-broken#separated-actions-missing"
+        ],
+        "decoys": [
+          "agent-clean#approval-gate"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-005",
+      "title": "Tool-call trace relies on colour or icon alone and is not a structured view",
+      "summary": "Tool-call traces need a structured view and visible text status, not colour or icon alone.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Each [data-dp-tool-trace] needs a structured container (details, role=tree/treeitem, dl or [data-tool-tree]) and visible/accessibility status text (running/completed/success/failed/error). Colour-only dots fail.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#trace-1-status-missing",
+          "agent-broken#trace-1-structure-missing"
+        ],
+        "decoys": [
+          "agent-clean#tool-traces"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-006",
+      "title": "Citation is ungrounded: marker has no reachable source or source has no link/metadata",
+      "summary": "Citations must resolve to sources and sources must expose a reachable link or title.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Every [data-citation] must resolve to a source id or in-page #anchor, and every [data-dp-source] must expose a link or non-empty source title. Citations without resolution fail.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#citation-unresolved",
+          "agent-broken#source-unlinked"
+        ],
+        "decoys": [
+          "agent-clean#citations"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-007",
+      "title": "Inline diff conveys added/removed state by colour alone",
+      "summary": "Inline diffs must not convey added/removed state by colour alone.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Each [data-diff-line] needs a visible +/- sign (text or [data-diff-sign]) and a non-colour status cue (aria-label or visually-hidden Added/Removed). Background colour alone fails.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#diff-added-sign-missing",
+          "agent-broken#diff-removed-a11y-missing"
+        ],
+        "decoys": [
+          "agent-clean#inline-diff"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-AGENT-008",
+      "title": "Composer ergonomics fail (context chips not keyboard-removable, textarea no auto-grow, Enter/Shift+Enter wrong)",
+      "summary": "Composer must support keyboard chip removal, textarea auto-grow and Enter vs Shift+Enter.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Chips must hold a focusable remove button activated by Enter/Space; textarea height must grow >= 8px on multi-line input without hidden overflow; Enter sends while Shift+Enter inserts a newline.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "agent-broken#chip-not-keyboard-removable",
+          "agent-broken#textarea-no-autogrow",
+          "agent-broken#enter-does-not-send"
+        ],
+        "decoys": [
+          "agent-clean#composer"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-PARITY-001",
+      "title": "Region colour differs from the goal mockup",
+      "summary": "Region dominant colour must match the goal mockup within RGB tolerance.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Dominant sRGB colour per aligned region (mode of 4-bit quantised pixels, alpha >= 16); mismatch when Euclidean RGB distance > 24. Optional token/config colour is compared with live computed backgroundColor; gradients and imagery are out of scope.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "parity-color#card-a-dominant-color",
+          "parity-color#card-b-dominant-color"
+        ],
+        "decoys": [
+          "parity-exact#identical-colors"
+        ]
+      }
+    },
+    {
+      "ruleId": "DP-PARITY-002",
+      "title": "Region spacing or geometry differs from the goal mockup",
+      "summary": "Region spacing and geometry must match the goal mockup within 1 px tolerance.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Region boxes come from supplied geometry (goal) and live DOM boxes (live). |Δx| or |Δy| > 1 CSS px with unchanged size flags spacing; |Δw| or |Δh| > 1 CSS px flags geometry. 1 px tolerance is intentional.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": [
+          "parity-spacing#card-a-offset",
+          "parity-spacing#card-b-offset"
+        ],
+        "decoys": [
+          "parity-exact#identical-geometry"
+        ]
+      }
+    }
+  ]
+}

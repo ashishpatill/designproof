@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "rcpt-phase0-sample-001",
+  "issuedAt": "2026-12-27T00:00:00.000Z",
+  "attestation": "self-attested",
+  "verifier": {
+    "name": "designproof-receipt-skeleton",
+    "version": "0.1.0"
+  },
+  "subject": {},
+  "environment": {
+    "node": ">=20",
+    "os": "linux",
+    "ci": false
+  },
+  "registry": {
+    "registryId": "designproof-fixture-skeleton",
+    "registryVersion": "0.1.0-fixture",
+    "sha256": "031a9901093e130516e13d3e3764be93167dfbc9e8b0884ace62458c6561ac68"
+  },
+  "gates": [
+    {
+      "id": "contrast",
+      "title": "Composited text contrast",
+      "required": true,
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS"
+    },
+    {
+      "id": "reduced-motion",
+      "title": "Reduced-motion fallback",
+      "required": true,
+      "tier": "VERIFIED_PROOF",
+      "status": "PASS"
+    }
+  ],
+  "findings": [
+    {
+      "ruleId": "DP-CONTRAST-001",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "outcome": "pass",
+      "locator": "route:/hero h1",
+      "predicate": "composited contrast >= 4.5:1"
+    },
+    {
+      "ruleId": "DP-TASTE-003",
+      "tier": "TASTE_JUDGMENT",
+      "severity": "ADVISORY",
+      "outcome": "pass",
+      "locator": "route:/hero",
+      "predicate": "warm paper tones within user preference"
+    }
+  ],
+  "counts": {
+    "verified": 1,
+    "provisional": 0,
+    "taste": 1
+  },
+  "verdict": {
+    "status": "PASS",
+    "caps": [
+      "SELF_ATTESTED_LOCAL_ONLY"
+    ]
+  },
+  "unverifiedGaps": [],
+  "artifacts": [
+    {
+      "id": "shot-home",
+      "kind": "screenshot",
+      "path": "artifacts/home.png",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 2048
+    }
+  ],
+  "payloadHash": "e088133121ed7067adcf5b99d9860acf3e6b52b9a19ad7af5e0491379dae2775"
+}

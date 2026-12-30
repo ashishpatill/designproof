@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "registryId": "designproof-rules",
+  "registryVersion": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "rules": [
+    {
+      "ruleId": "DP-COLOR-001",
+      "title": "Raw hex colour literal",
+      "summary": "Hex colours outside token files bypass the contract palette.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "url(#id) references and token-file declarations are never raw hex.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#brand-hex", "broken/app.js#client-color-string"],
+        "decoys": ["state-decoy/decoy.css#url-fragment"]
+      }
+    },
+    {
+      "ruleId": "DP-TOKEN-001",
+      "title": "Semantic custom property flattened to a literal",
+      "summary": "Semantic CSS custom properties must alias primitives, not flatten to literals.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Token-file declarations and var()/theme() aliases are not flattening.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#primary-flattened", "broken/styles.css#radius-card-flattened"],
+        "decoys": ["clean/tokens.css#raw-primitives"]
+      }
+    },
+    {
+      "ruleId": "DP-TOKEN-002",
+      "title": "Arbitrary token bypass (inline style / arbitrary value)",
+      "summary": "Arbitrary Tailwind values and inline style props bypass contract tokens.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Static class names that map to declared tokens are not bypasses.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/component.tsx#arbitrary-padding", "broken/component.tsx#inline-style"],
+        "decoys": ["state-decoy/decoy.tsx#plain-class"]
+      }
+    },
+    {
+      "ruleId": "DP-TOKEN-003",
+      "title": "Undeclared token reference",
+      "summary": "var(--x) references a token absent from the contract declaration set.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Only checked when a contract token set is supplied; declared names win.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#color-missing", "broken/styles.css#color-unknown"],
+        "decoys": ["clean/styles.css#declared-tokens"]
+      }
+    },
+    {
+      "ruleId": "DP-SCALE-001",
+      "title": "Spacing off the declared scale",
+      "summary": "Literal spacing values outside the contract spacing scale.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "var()/calc() values and declared scale steps are exempt.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#gap-7", "broken/styles.css#padding-13"],
+        "decoys": ["clean/styles.css#var-spacing"]
+      }
+    },
+    {
+      "ruleId": "DP-SCALE-002",
+      "title": "Radius off the declared scale",
+      "summary": "Literal border-radius values outside the contract radius scale.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "0, pill radii (>=9999px) and var()/calc() values are exempt.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#radius-11", "broken/styles.css#radius-13"],
+        "decoys": ["unconventional/styles.css#square-corners"]
+      }
+    },
+    {
+      "ruleId": "DP-MOTION-001",
+      "title": "Layout-thrashing transition or animation",
+      "summary": "Transitions or keyframes animating layout properties (width/height/top/…).",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Compositor-friendly transform/opacity motion is exempt.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#transition-width", "broken/styles.css#keyframes-grow"],
+        "decoys": ["clean/styles.css#background-transition"]
+      }
+    },
+    {
+      "ruleId": "DP-MOTION-002",
+      "title": "Motion without a reduced-motion guard",
+      "summary": "A file declares transitions/animations while the project has no prefers-reduced-motion guard.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "A project-wide prefers-reduced-motion media query suppresses the rule.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#no-reduced-motion", "broken/extra.css#no-reduced-motion"],
+        "decoys": ["clean/styles.css#reduced-motion-media"]
+      }
+    },
+    {
+      "ruleId": "DP-LAYOUT-001",
+      "title": "Scrollable modal without overscroll containment",
+      "summary": "Modal/dialog scroll containers must declare overscroll-behavior: contain|none.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Containment on the same rule or a modal-like selector is required.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#modal-overscroll", "broken/styles.css#dialog-overscroll"],
+        "decoys": ["clean/styles.css#no-scroll-modal"]
+      }
+    },
+    {
+      "ruleId": "DP-STATE-001",
+      "title": "Interactive control styled without state hooks",
+      "summary": "Bare button/.btn/.button rules with no hover/focus/disabled selectors.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Any :hover/:focus/[disabled] selector in the same file marks state coverage present.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/extra.css#bare-button", "broken/extra.css#bare-btn"],
+        "decoys": ["clean/styles.css#button-hover"]
+      }
+    },
+    {
+      "ruleId": "DP-COPY-001",
+      "title": "Boilerplate / fake KPI copy",
+      "summary": "Marketing KPI claims and lorem ipsum filler in interface copy.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Compares literal string content only; comments and identifiers are exempt.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/app.js#trusted-by-10000", "broken/app.js#lorem-ipsum"],
+        "decoys": ["clean/index.html#plain-product-copy"]
+      }
+    },
+    {
+      "ruleId": "DP-SLOP-001",
+      "title": "Generic AI-slop visual signature",
+      "summary": "Purple/indigo gradient recipes, glassmorphism tint and gradient-clipped text.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Only when the gradient/tint recipe is present; flat editorial palettes are exempt.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#purple-gradient", "broken/styles.css#glass-tint"],
+        "decoys": ["unconventional/styles.css#paper-ink"]
+      }
+    },
+    {
+      "ruleId": "DP-CONTRAST-001",
+      "title": "Composited text contrast below WCAG 2.1 AA",
+      "summary": "Rendered PNG pixels under each text run fall below the AA threshold.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Composited pixels win over authored token values.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#muted-9a9a9a", "broken/styles.css#hero-white-on-violet"],
+        "decoys": ["unconventional/styles.css#black-on-yellow"]
+      }
+    },
+    {
+      "ruleId": "DP-OVERFLOW-001",
+      "title": "Horizontal page overflow",
+      "summary": "Document scrollWidth exceeds the viewport width.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Measured per viewport; overflow at any viewport fails.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/index.html#overflow-block-mobile", "broken/styles.css#width-420"],
+        "decoys": ["clean/styles.css#fluid-max-width"]
+      }
+    },
+    {
+      "ruleId": "DP-OVERLAP-001",
+      "title": "Overlapping text blocks",
+      "summary": "Two painted text rects intersect.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Both rects must be visible and contain text.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#overlap-a", "broken/styles.css#overlap-b"],
+        "decoys": ["clean/styles.css#stacked-flow"]
+      }
+    },
+    {
+      "ruleId": "DP-CLIP-001",
+      "title": "Silent text clipping",
+      "summary": "Text is clipped by hidden overflow without an ellipsis or scroll affordance.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Visible scroll overflow is not silent clipping.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#clip-box-height", "broken/index.html#clip-box-copy"],
+        "decoys": ["clean/styles.css#plain-paragraphs"]
+      }
+    },
+    {
+      "ruleId": "DP-TARGET-001",
+      "title": "Interactive target below 44x44 CSS px",
+      "summary": "Touch targets must measure at least 44x44 CSS pixels on the mobile viewport.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Invisible or disabled controls are excluded; visible interactive rects are measured.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#icon-btn-small", "broken/styles.css#btn-primary-small"],
+        "decoys": ["clean/styles.css#min-height-44"]
+      }
+    },
+    {
+      "ruleId": "DP-A11Y-001",
+      "title": "Interactive control without an accessible name",
+      "summary": "Chromium accessibility tree exposes an empty name for an interactive control.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Accessible names come from the AX tree, not the textContent of aria-hidden nodes.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/index.html#icon-button-empty-name", "broken/index.html#aria-hidden-glyph"],
+        "decoys": ["clean/index.html#labelled-buttons"]
+      }
+    },
+    {
+      "ruleId": "DP-FOCUS-001",
+      "title": "No painted keyboard focus indicator",
+      "summary": "Keyboard focus produces no pixel delta around the focused control.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Painted pixel delta wins over CSS outline declarations.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#focus-outline-none", "broken/styles.css#focus-box-shadow-none"],
+        "decoys": ["clean/styles.css#focus-visible-ring"]
+      }
+    },
+    {
+      "ruleId": "DP-RADIUS-001",
+      "title": "Non-concentric nested radii",
+      "summary": "Nested rounded boxes have an inner radius larger than outer minus padding.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Only nested elements with borders/background and rounded corners are measured.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#outer-16-pad-8", "broken/styles.css#inner-16"],
+        "decoys": ["clean/styles.css#concentric-16-8-8"]
+      }
+    },
+    {
+      "ruleId": "DP-POPOVER-001",
+      "title": "Popover transform-origin is centered instead of trigger-anchored",
+      "summary": "A visible popover uses a centered transform-origin (50% 50%).",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P2",
+      "tieBreaker": "Computed transform-origin is normalised to box percentages.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#popover-origin-50-50", "broken/index.html#filters-popover"],
+        "decoys": ["clean/styles.css#popover-origin-0-0"]
+      }
+    },
+    {
+      "ruleId": "DP-COLOR-002",
+      "title": "OKLCH chroma/lightness above ceiling",
+      "summary": "Declared or rendered oklch() colours exceed the chroma or lightness ceiling.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "Default ceilings: lightness 0.92 (when chroma > 0.02), chroma 0.18.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#oklch-chroma-0-24", "broken/index.html#violet-badge"],
+        "decoys": ["clean/tokens.css#oklch-under-ceiling"]
+      }
+    },
+    {
+      "ruleId": "DP-BUDGET-001",
+      "title": "Per-role visual variant budget exceeded",
+      "summary": "A role renders more visually distinct variants than its budget allows after state stripping.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "State classes/attributes and transitions are neutralised before fingerprinting.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken/styles.css#seven-button-variants", "broken/styles.css#three-link-variants"],
+        "decoys": ["state-decoy/index.html#pressed-open-disabled-states"]
+      }
+    }
+  ]
+}

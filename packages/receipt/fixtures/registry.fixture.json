@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "registryId": "designproof-fixture-skeleton",
+  "registryVersion": "0.1.0-fixture",
+  "updatedAt": "2026-12-27",
+  "rules": [
+    {
+      "ruleId": "DP-CONTRAST-001",
+      "title": "Composited text contrast",
+      "summary": "Illustrative fixture rule for the Phase 0 receipt verifier; not an admitted product rule.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P0",
+      "tieBreaker": "Composited pixel sample wins over authored token value.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken-001", "broken-002"],
+        "decoys": ["unconventional-001"]
+      }
+    },
+    {
+      "ruleId": "DP-MOTION-002",
+      "title": "Reduced-motion fallback",
+      "summary": "Illustrative fixture rule for the Phase 0 receipt verifier; not an admitted product rule.",
+      "tier": "VERIFIED_PROOF",
+      "severity": "P1",
+      "tieBreaker": "prefers-reduced-motion media query wins when both are present.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken-003", "broken-004"],
+        "decoys": ["clean-001"]
+      }
+    },
+    {
+      "ruleId": "DP-TASTE-003",
+      "title": "Directional warmth",
+      "summary": "Illustrative fixture rule for the Phase 0 receipt verifier; taste is advisory and never gates proof.",
+      "tier": "TASTE_JUDGMENT",
+      "severity": "ADVISORY",
+      "tieBreaker": "User preference decides taste; never overrides a P0 gate.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["clean-002", "clean-003"],
+        "decoys": ["broken-001"]
+      }
+    },
+    {
+      "ruleId": "DP-PERF-004",
+      "title": "Largest contentful paint estimate",
+      "summary": "Illustrative fixture rule for the Phase 0 receipt verifier; a provisional estimate that caps verdicts at PROVISIONAL.",
+      "tier": "PROVISIONAL_ESTIMATE",
+      "severity": "P2",
+      "tieBreaker": "Measured p75 wins once a real field sample exists.",
+      "since": "2026-12-27",
+      "status": "admitted",
+      "grammar": "web",
+      "admission": {
+        "positives": ["broken-005", "broken-006"],
+        "decoys": ["clean-004"]
+      }
+    }
+  ]
+}
