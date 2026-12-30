@@ -8,6 +8,7 @@ import {
   type CaptureHealthPayload,
 } from "@/lib/capture-honesty";
 import { AccountPanel } from "@/components/account/AccountPanel";
+import { reportBillingError } from "@/lib/billing/billing-events";
 
 export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const titleId = useId();
@@ -71,7 +72,13 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
         headers: byokHeaders(),
         body: JSON.stringify({ transcript: "warmer, more editorial, less shadow" }),
       });
-      if (!res.ok) throw new Error(`Voice API ${res.status}`);
+      if (!res.ok) {
+        const errBody = (await res.json().catch(() => null)) as { code?: unknown; error?: unknown } | null;
+        reportBillingError(res.status, errBody);
+        throw new Error(
+          typeof errBody?.error === "string" && errBody.error ? errBody.error : `Voice API ${res.status}`,
+        );
+      }
       const data = (await res.json()) as { source?: string; presetId?: string };
       setTestState("ok");
       setTestMessage(

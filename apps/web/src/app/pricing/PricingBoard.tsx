@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AccountDialog } from "@/components/account/AccountDialog";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import {
   HONESTY_LINE,
   PLAN_CTA_LABELS,
@@ -13,29 +13,74 @@ import {
   TIP_PRODUCT_ID,
   productIdFor,
   yearlySavingsUsd,
+  type Cadence,
   type PlanConfig,
 } from "@/lib/billing/plans";
-import { startCheckout } from "@/lib/billing/start-checkout";
+import {
+  BILLING_REFRESH_EVENT,
+  fetchBillingSnapshot,
+  type BillingSnapshot,
+} from "@/lib/billing/billing-events";
+import { openBillingPortal, startCheckout } from "@/lib/billing/start-checkout";
 
-const PRICE_NOTE = "USD, taxes computed at checkout by the payment provider.";
+const PRICE_NOTE =
+  "USD. Dodo Payments is the merchant of record — taxes are calculated at checkout; no hidden fees.";
 
 /**
- * Pricing ladder UI against the Design Expert plan UX lock (§5).
+ * Pricing ladder UI.
  * Three plan cards; the $5 tip is a footnote, never a fourth column.
- * Free never checks out — its CTA opens Studio with sign-in intent.
- * Paid tiers and the tip go through /api/billing/checkout via
- * startCheckout(productId) only — no invented checkout URLs.
+ * Free never checks out — its CTA opens the studio.
+ *
+ * Plan-aware:
+ * - signed out → paid CTA starts checkout; a 401 opens the sign-in dialog.
+ * - signed in on Free → paid CTA starts checkout.
+ * - signed in on Maker/Studio → the current plan is marked "Current plan";
+ *   every paid card routes to the provider's customer portal ("Manage
+ *   billing" / "Change plan in billing") so nobody can buy a duplicate
+ *   subscription or downgrade by mistake. The portal returns to /pricing,
+ *   where the entitlement snapshot refreshes.
  */
 export function PricingBoard() {
-  const [cadence, setCadence] = useState<"monthly" | "yearly">("monthly");
+  const [cadence, setCadence] = useState<Cadence>("monthly");
   const [status, setStatus] = useState<string | null>(null);
   const [, startTransition] = useTransition();
   const [busyId, setBusyId] = useState<string | null>(null);
-
   const [pendingCheckout, setPendingCheckout] = useState(false);
+  const [snapshot, setSnapshot] = useState<BillingSnapshot | null>(null);
+  const cadenceTouched = useRef(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let cancelled = false;
+    const load = async () => {
+      const next = await fetchBillingSnapshot(controller.signal);
+      if (cancelled) return;
+      if (!next) {
+        setSnapshot(null);
+        return;
+      }
+      setSnapshot(next);
+      if (!cadenceTouched.current && (next.cycle === "yearly" || next.cycle === "monthly")) {
+        setCadence(next.cycle);
+      }
+    };
+    void load();
+    const onRefresh = () => {
+      void load();
+    };
+    window.addEventListener(BILLING_REFRESH_EVENT, onRefresh);
+    return () => {
+      cancelled = true;
+      controller.abort();
+      window.removeEventListener(BILLING_REFRESH_EVENT, onRefresh);
+    };
+  }, []);
 
   function beginCheckout(id: string, productId?: string) {
-    if (!productId) return;
+    if (!productId) {
+      setStatus("That plan isn’t available for purchase right now. See the details below.");
+      return;
+    }
     setStatus(null);
     setBusyId(id);
     startTransition(async () => {
@@ -48,15 +93,38 @@ export function PricingBoard() {
     });
   }
 
+  function manageBilling(id: string) {
+    setStatus(null);
+    setBusyId(id);
+    startTransition(async () => {
+      const result = await openBillingPortal();
+      if (!result.ok) {
+        if (result.needsSignIn) setPendingCheckout(true);
+        else setStatus(result.message);
+      }
+      setBusyId(null);
+    });
+  }
+
+  function pickCadence(next: Cadence) {
+    cadenceTouched.current = true;
+    setCadence(next);
+  }
+
+  const paidPlan = snapshot?.plan === "maker" || snapshot?.plan === "studio" ? snapshot.plan : null;
+
   return (
     <div data-testid="pricing-board">
-      {pendingCheckout && <AccountDialog
-        onClose={() => setPendingCheckout(false)}
-        onSignedIn={() => {
-          setPendingCheckout(false);
-          setStatus("Signed in. Select your plan to continue to checkout.");
-        }}
-      />}
+      {pendingCheckout && (
+        <AccountDialog
+          onClose={() => setPendingCheckout(false)}
+          onSignedIn={() => {
+            setPendingCheckout(false);
+            setStatus("Signed in. Select your plan to continue to checkout.");
+            window.dispatchEvent(new Event(BILLING_REFRESH_EVENT));
+          }}
+        />
+      )}
       <div className="pr-cadence" role="group" aria-label="Billing cadence">
         <button
           type="button"
@@ -64,7 +132,7 @@ export function PricingBoard() {
           data-testid="pricing-toggle-monthly"
           data-active={cadence === "monthly" ? "true" : "false"}
           aria-pressed={cadence === "monthly"}
-          onClick={() => setCadence("monthly")}
+          onClick={() => pickCadence("monthly")}
         >
           Monthly
         </button>
@@ -74,7 +142,7 @@ export function PricingBoard() {
           data-testid="pricing-toggle-yearly"
           data-active={cadence === "yearly" ? "true" : "false"}
           aria-pressed={cadence === "yearly"}
-          onClick={() => setCadence("yearly")}
+          onClick={() => pickCadence("yearly")}
         >
           Yearly
         </button>
@@ -88,47 +156,110 @@ export function PricingBoard() {
           const savings = cadence === "yearly" ? yearlySavingsUsd(plan) : null;
           const productId = plan.purchasable ? productIdFor(plan.id, cadence) : undefined;
           const busy = busyId === plan.id;
+          const isCurrent = snapshot?.plan === plan.id;
+          const paidMember = Boolean(paidPlan);
+          const isUpgradeFromMaker = paidPlan === "maker" && plan.id === "studio";
+
+          let cta: ReactNode;
+          if (plan.id === "free") {
+            cta = (
+              <Link
+                className="pr-btn pr-btn--ghost"
+                href="/studio"
+                data-testid="pricing-cta-free"
+              >
+                {PLAN_CTA_LABELS.free}
+              </Link>
+            );
+          } else if (isCurrent) {
+            cta = (
+              <button
+                type="button"
+                className="pr-btn pr-btn--secondary"
+                data-testid={`pricing-manage-${plan.id}`}
+                disabled={busyId !== null}
+                onClick={() => manageBilling(plan.id)}
+              >
+                {busy ? "Opening…" : "Manage billing"}
+              </button>
+            );
+          } else if (paidMember) {
+            cta = (
+              <button
+                type="button"
+                className={`pr-btn ${isUpgradeFromMaker ? "pr-btn--primary" : "pr-btn--ghost"}`}
+                data-testid={`pricing-cta-${plan.id}`}
+                disabled={busyId !== null}
+                onClick={() => manageBilling(plan.id)}
+              >
+                {busy
+                  ? "Opening…"
+                  : isUpgradeFromMaker
+                    ? "Upgrade in billing"
+                    : "Change plan in billing"}
+              </button>
+            );
+          } else {
+            cta = (
+              <button
+                type="button"
+                className="pr-btn pr-btn--primary"
+                data-testid={`pricing-cta-${plan.id}`}
+                disabled={busy || !productId}
+                onClick={() => beginCheckout(plan.id, productId)}
+              >
+                {busy ? "Opening…" : PLAN_CTA_LABELS[plan.id]}
+              </button>
+            );
+          }
 
           return (
             <li
               key={plan.id}
-              className={`pr-card${plan.id === "studio" ? " pr-card--featured" : ""}`}
+              className={`pr-card${plan.id === "studio" ? " pr-card--featured" : ""}${isCurrent ? " pr-card--current" : ""}`}
               data-testid={`pricing-card-${plan.id}`}
+              data-current={isCurrent ? "true" : "false"}
             >
               <header className="pr-card__head">
-                <h2 className="pr-card__name">{plan.name}</h2>
+                <div className="pr-card__title-row">
+                  <h2 className="pr-card__name">{plan.name}</h2>
+                  {isCurrent ? (
+                    <span className="pr-card__badge" data-testid="pricing-current-badge">
+                      Current plan
+                    </span>
+                  ) : plan.id === "studio" && !paidMember ? (
+                    <span className="pr-card__badge pr-card__badge--muted">Most complete</span>
+                  ) : null}
+                </div>
                 <p className="pr-card__price">
                   <span className="pr-card__amount">${price}</span>
                   <span className="pr-card__per">
-                    {plan.id === "free" ? "always" : cadence === "yearly" ? "/ year" : "/ month"}
+                    {plan.id === "free"
+                      ? "always"
+                      : cadence === "yearly"
+                        ? "/ year"
+                        : "/ month"}
                   </span>
                 </p>
                 {savings ? <p className="pr-card__save">Save ${savings} a year</p> : null}
               </header>
               <p className="pr-card__blurb">{plan.blurb}</p>
-              {plan.id === "free" ? (
-                <Link
-                  className="pr-btn pr-btn--ghost"
-                  href="/studio"
-                  data-testid="pricing-cta-free"
-                >
-                  {PLAN_CTA_LABELS.free}
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  className="pr-btn pr-btn--primary"
-                  data-testid={`pricing-cta-${plan.id}`}
-                  disabled={busy || !productId}
-                  onClick={() => beginCheckout(plan.id, productId)}
-                >
-                  {busy ? "Opening…" : PLAN_CTA_LABELS[plan.id]}
-                </button>
-              )}
+              {isCurrent && paidPlan ? (
+                <p className="pr-card__current-note">
+                  You’re on {paidPlan === "studio" ? "Studio" : "Maker"}. Billing changes and
+                  invoices open in the secure payment portal.
+                </p>
+              ) : null}
+              {cta}
             </li>
           );
         })}
       </ol>
+
+      <p className="pr-trust" data-testid="pricing-trust">
+        Secure checkout by Dodo Payments · Cancel or change plan anytime in billing · Access
+        continues through the period you paid for
+      </p>
 
       <section className="pr-tip" aria-labelledby="pr-tip-title" data-testid="pricing-tip">
         <div className="pr-tip__copy">
@@ -153,7 +284,7 @@ export function PricingBoard() {
 
       <p className="pr-honesty">{HONESTY_LINE}</p>
 
-      <p data-testid="pricing-status" role="status" className="pr-status">
+      <p data-testid="pricing-status" role="status" aria-live="polite" className="pr-status">
         {status}
       </p>
     </div>

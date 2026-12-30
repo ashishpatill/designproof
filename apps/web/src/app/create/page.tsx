@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BillingStatusIsland } from "@/components/billing/BillingStatusIsland";
+import { reportBillingError } from "@/lib/billing/billing-events";
 import {
   Github,
   Link2,
@@ -271,6 +273,8 @@ export default function HomePage() {
               recordToolPreference(prev ?? loadUserDesignProfile(), "voice"),
             );
           } else {
+            const errBody = await res.json().catch(() => null);
+            reportBillingError(res.status, errBody);
             const local = parseDirectionPlan(trimmed);
             learnFromDirection(local, trimmed);
           }
@@ -741,7 +745,10 @@ export default function HomePage() {
           body: JSON.stringify({ query }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "Site create failed");
+        if (!res.ok) {
+          reportBillingError(res.status, data);
+          throw new Error(data.error ?? "Site create failed");
+        }
         clearCreateStepTimer();
         const planSteps = Array.isArray(data.plan?.steps) ? (data.plan.steps as string[]) : steps;
         setSiteCreateSteps(planSteps);
@@ -1095,7 +1102,13 @@ export default function HomePage() {
           setupJobId: captureBelongsToSetup ? setupJob?.id : undefined,
         }),
       });
-      if (!res.ok) throw new Error("redesign request failed");
+      if (!res.ok) {
+        const errBody = (await res.json().catch(() => null)) as { code?: unknown; error?: unknown } | null;
+        reportBillingError(res.status, errBody);
+        throw new Error(
+          typeof errBody?.error === "string" && errBody.error ? errBody.error : "redesign request failed",
+        );
+      }
       const payload = (await res.json()) as RedesignProposal & {
         sourceContext?: SourceContext;
         patchSource?: "cursor" | "deterministic";
@@ -1730,7 +1743,11 @@ const showProofWorkflow = Boolean(proposal) || proofState !== "idle";
         }
       >
         {shellView === "home" ? (
-          <EntryHome
+          <>
+            <div className="mx-auto w-full max-w-3xl px-4 pt-4">
+              <BillingStatusIsland />
+            </div>
+            <EntryHome
             mode={composerMode}
             onModeChange={(m) => {
               setComposerMode(m);
@@ -1748,6 +1765,7 @@ const showProofWorkflow = Boolean(proposal) || proofState !== "idle";
             designControls={designControls}
             onDesignControlsChange={setDesignControls}
           />
+          </>
         ) : (
           <ProjectWorkspace
             critic={criticPane}

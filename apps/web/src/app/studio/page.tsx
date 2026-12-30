@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HostedGenerateGate } from "@/components/shell/HostedGenerateGate";
+import { BillingStatusIsland } from "@/components/billing/BillingStatusIsland";
+import { reportBillingError } from "@/lib/billing/billing-events";
 import {
   DesignBrief,
   DesignFromFeaturesResponse,
@@ -196,7 +198,10 @@ export default function StudioPage() {
       });
       const raw = await res.json();
       if (requestId !== requestIdRef.current) return;
-      if (!res.ok) throw new Error((raw as DesignResponse).error || "Design failed");
+      if (!res.ok) {
+        reportBillingError(res.status, raw as { code?: unknown; error?: unknown });
+        throw new Error((raw as DesignResponse).error || "Design failed");
+      }
       const data = DesignFromFeaturesResponse.parse(raw);
       lastSpecRef.current = data.spec;
       setResult(data);
@@ -363,6 +368,9 @@ export default function StudioPage() {
       </div>
 
       <div className="mx-auto max-w-[1600px] px-4 pb-6 md:px-6">
+        <div className="mb-4">
+          <BillingStatusIsland />
+        </div>
         <div className="rounded-card border border-border bg-surface p-6 text-sm" data-testid="staged-panel">
           <h2 className="font-display text-lg font-semibold tracking-tight">Concept-first staged run</h2>
           <p className="mt-1 text-sm text-secondary">Approve each stage before the next runs.</p>
@@ -538,7 +546,10 @@ export default function StudioPage() {
                         body: JSON.stringify({ brief: swappedBrief, theme }),
                       });
                       const raw = await res.json();
-                      if (!res.ok) throw new Error((raw as { error?: string }).error || "Swap failed");
+                      if (!res.ok) {
+                        reportBillingError(res.status, raw as { code?: unknown; error?: unknown });
+                        throw new Error((raw as { error?: string }).error || "Swap failed");
+                      }
                       const data = DesignFromFeaturesResponse.parse(raw);
                       const original = {
                         concept: result.spec.concept!,

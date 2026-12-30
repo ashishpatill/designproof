@@ -46,7 +46,7 @@
 .billing-btn--primary {
   border: 1px solid rgb(var(--accent));
   background: rgb(var(--accent));
-  color: #ffffff;
+  color: rgb(var(--bg));
 }
 
 .billing-btn--primary:hover {
@@ -83,6 +83,13 @@
 
 .billing-btn--plain:hover {
   color: rgb(var(--text));
+}
+
+.billing-btn:focus-visible,
+.billing-modal__close:focus-visible,
+.billing-banner__dismiss:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
 }
 
 /* Exhausted-free modal */
@@ -127,15 +134,22 @@
 }
 
 .billing-modal__close {
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 0.45rem;
   background: transparent;
-  color: rgb(var(--text-muted));
+  color: rgb(var(--text-secondary));
   cursor: pointer;
-  padding: 0.25rem;
+  padding: 0;
 }
 
 .billing-modal__close:hover {
   color: rgb(var(--text));
+  border-color: rgb(var(--text-muted));
 }
 
 .billing-modal__body {
@@ -276,6 +290,34 @@
   color: rgb(var(--text-muted));
 }
 
+.billing-plan__usage {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgb(var(--text-secondary));
+}
+
+.billing-plan__state {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius-card);
+  background: rgb(var(--bg));
+  color: rgb(var(--text-secondary));
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.billing-plan__state--warn {
+  border-color: rgb(var(--drift));
+  color: rgb(var(--text));
+}
+
+.billing-plan__note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgb(var(--text-muted));
+}
+
 /* Shared checkout status line */
 
 .billing-status {
@@ -283,4 +325,35 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: rgb(var(--drift));
+}
+
+/* Status island for hosted generation surfaces (/studio, /create) */
+
+.billing-island {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.billing-notice {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius-card);
+  background: rgb(var(--surface));
+  color: rgb(var(--text-secondary));
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.billing-notice--row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.billing-banner--warn {
+  border-color: rgb(var(--drift));
 }

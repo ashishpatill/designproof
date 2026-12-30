@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PLAN_LADDER, yearlySavingsUsd, type PlanId } from "@/lib/billing/plans";
 
 /**
  * The monetization story in plain words, rendered below the plan ladder.
@@ -6,12 +7,29 @@ import Link from "next/link";
  * because their numeric caps wait for the plan of record.
  */
 
+function ladderPrice(id: PlanId): string {
+  const plan = PLAN_LADDER.find((entry) => entry.id === id);
+  if (!plan) return "";
+  const monthly = plan.prices.monthly;
+  const yearly = plan.prices.yearly;
+  if (monthly === 0) return "$0, always";
+  if (typeof monthly === "number" && typeof yearly === "number") {
+    return `$${monthly} a month or $${yearly} a year`;
+  }
+  return typeof monthly === "number" ? `$${monthly} a month` : "";
+}
+
+function yearlySaving(id: "maker" | "studio"): number | null {
+  const plan = PLAN_LADDER.find((entry) => entry.id === id);
+  return plan ? yearlySavingsUsd(plan) : null;
+}
+
 const ROWS: { label: string; free: string; maker: string; studio: string }[] = [
   {
     label: "Price",
-    free: "$0, always",
-    maker: "$7 a month or $69 a year",
-    studio: "$15 a month or $129 a year",
+    free: ladderPrice("free"),
+    maker: ladderPrice("maker"),
+    studio: ladderPrice("studio"),
   },
   {
     label: "Hosted generations",
@@ -56,7 +74,11 @@ const STRATEGY_FAQS = [
   },
   {
     q: "Why does yearly billing cost less?",
-    a: "A year of commitment lets us plan capacity and buy compute ahead at better rates. The saving is passed on. Maker yearly saves $15 against paying monthly, and Studio yearly saves $51.",
+    a: `A year of commitment lets us plan capacity and buy compute ahead at better rates. The saving is passed on. Maker yearly saves $${yearlySaving("maker")} against paying monthly, and Studio yearly saves $${yearlySaving("studio")}.`,
+  },
+  {
+    q: "How do I change or cancel my plan?",
+    a: "Open Manage billing from Settings or the pricing page. It takes you to the payment provider’s secure customer portal, where you can update your payment method, view invoices, switch plans or cancel. If you cancel, your paid access continues through the period you already paid for and then returns to Free — we do not cut off time you paid for. If a payment fails, you get a short grace window with a clear notice before the plan falls back.",
   },
   {
     q: "Can I just run the plugin for free?",
@@ -124,9 +146,9 @@ export function Strategy() {
               {ROWS.map((r) => (
                 <tr key={r.label}>
                   <th scope="row">{r.label}</th>
-                  <td>{r.free}</td>
-                  <td>{r.maker}</td>
-                  <td>{r.studio}</td>
+                  <td data-label="Free">{r.free}</td>
+                  <td data-label="Maker">{r.maker}</td>
+                  <td data-label="Studio">{r.studio}</td>
                 </tr>
               ))}
             </tbody>

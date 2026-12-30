@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { BrandDNA, CapturePayload, DesignFingerprint } from "@tell/schema";
 import { byokHeaders } from "@/lib/byok";
+import { reportBillingError } from "@/lib/billing/billing-events";
 
 /** Which sheet the after-pane is currently showing. */
 export type RestyleMode = "recipes" | "ai";
@@ -63,6 +64,9 @@ export function useLlmRestyle(params: {
         });
         if (cancelled) return;
         if (!res.ok) {
+          const errBody = await res.json().catch(() => null);
+          if (cancelled) return;
+          reportBillingError(res.status, errBody);
           setStatus("error");
           return;
         }

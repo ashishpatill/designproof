@@ -60,7 +60,7 @@
 
 .pr-cadence__btn[data-active="true"] {
   background: rgb(var(--accent));
-  color: #ffffff;
+  color: rgb(var(--bg));
 }
 
 .pr-cadence-note {
@@ -102,10 +102,58 @@
   box-shadow: 0 0 0 1px rgb(var(--accent) / 0.35);
 }
 
+.pr-card--current {
+  border-color: rgb(var(--accent-hover));
+  background: linear-gradient(180deg, rgb(var(--surface)) 0%, rgb(var(--bg)) 100%);
+}
+
 .pr-card__head {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+}
+
+.pr-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pr-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgb(var(--accent) / 0.55);
+  border-radius: 999px;
+  background: rgb(var(--accent) / 0.12);
+  color: rgb(var(--accent-hover));
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pr-card__badge--muted {
+  border-color: rgb(var(--border));
+  background: transparent;
+  color: rgb(var(--text-muted));
+}
+
+.pr-card__current-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgb(var(--text-secondary));
+}
+
+.pr-trust {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgb(var(--text-secondary));
 }
 
 .pr-card__name {
@@ -169,7 +217,7 @@
 .pr-btn--primary {
   border: 1px solid rgb(var(--accent));
   background: rgb(var(--accent));
-  color: #ffffff;
+  color: rgb(var(--bg));
 }
 
 .pr-btn--primary:hover {
@@ -186,6 +234,24 @@
 .pr-btn--ghost:hover {
   color: rgb(var(--text));
   border-color: rgb(var(--text-muted));
+}
+
+.pr-btn--secondary {
+  border: 1px solid rgb(var(--accent));
+  background: transparent;
+  color: rgb(var(--accent));
+}
+
+.pr-btn--secondary:hover {
+  background: rgb(var(--accent) / 0.1);
+  color: rgb(var(--accent-hover));
+  border-color: rgb(var(--accent-hover));
+}
+
+.pr-btn:focus-visible,
+.pr-cadence__btn:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
 }
 
 /* Tip footnote — gratitude only, never a fourth plan column */
@@ -332,6 +398,68 @@
 .pr-table tbody tr:last-child th,
 .pr-table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+/* Mobile comparison: one card per feature, plans labelled inline (no horizontal clipping) */
+@media (max-width: 760px) {
+  .pr-table-wrap {
+    overflow-x: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .pr-table {
+    display: block;
+    min-width: 0;
+    font-size: 0.92rem;
+  }
+
+  .pr-table thead {
+    display: none;
+  }
+
+  .pr-table tbody,
+  .pr-table tr,
+  .pr-table th,
+  .pr-table td {
+    display: block;
+  }
+
+  .pr-table tr {
+    margin: 0 0 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius-card);
+    background: rgb(var(--surface));
+  }
+
+  .pr-table tbody th {
+    padding: 0 0 0.55rem;
+    white-space: normal;
+    border-bottom: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+  }
+
+  .pr-table td {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 0;
+  }
+
+  .pr-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--accent-hover));
+    padding-top: 0.15rem;
+  }
 }
 
 .pr-path {
