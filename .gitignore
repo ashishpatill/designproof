@@ -172,3 +172,6 @@ INSTRUCTIONS.md
 # including its doc-named files and .designproof contract/skill bundles.
 !fixtures/v2/project-kit-sample/
 !fixtures/v2/project-kit-sample/**
+
+# Hermes kanban worktrees
+.worktrees/
