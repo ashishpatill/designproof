@@ -3,7 +3,7 @@
 **Status:** research (point-in-time; not a product commitment).  
 **Date:** 2026-12-30.  
 **Task:** `t_a79708a6` (builds on competitive research `t_e650804b`).  
-**Purpose:** determine what the late-2026 frontier-model trajectory makes cheap, what it makes scarce, which DesignProof moats survive the next 18 months, and how a consent-gated user-work data flywheel compounds them. Feeds the strategic addendum at `docs/plans/2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md`.  
+**Purpose:** determine what the late-2026 frontier-model trajectory makes cheap, what it makes scarce, which DesignProof moats survive the next 18 months, and how a consent-gated user-work data flywheel compounds them. Feeds the [strategic addendum](../plans/2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md).  
 **Companion:** [`2026-12-30-competitive-design-iteration-landscape.md`](./2026-12-30-competitive-design-iteration-landscape.md) — what OpenDesign and adjacent design tools actually do today.
 
 > Everything below is either read from the source named, labelled **secondary** (industry reporting or vendor surveys, not independently audited), or marked **UNVERIFIED**. Sources were fetched on 2026-12-30 unless a check date is given. No paywalled or private data was used. Numbers attributed to vendors or preprints are reported, not endorsed.
@@ -374,4 +374,4 @@ All URLs fetched or checked on 2026-12-30 unless noted. Preprints are not peer-r
 
 ## 8. Handoff to the strategic addendum
 
-The addendum at `docs/plans/2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md` turns §4–§5 into decisions: the trust-layer positioning, Receipt v2 with content-addressed artifact snapshots, the Judge Admission Protocol, raw-event memory with version-keyed re-derivation, the consent-first S0–S3 flywheel policy, DesignBench integrity + verification environments, and the open decisions for the owner.
+The [strategic addendum](../plans/2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md) turns §4–§5 into decisions: the trust-layer positioning, Receipt v2 with content-addressed artifact snapshots, the Judge Admission Protocol, raw-event memory with version-keyed re-derivation, the consent-first S0–S3 flywheel policy, DesignBench integrity + verification environments, and the open decisions for the owner.

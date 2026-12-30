@@ -106,6 +106,11 @@ executed or claimed). Phases 0–5 of DesignProof 2.0 are **committed on `master
 - [`plans/2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md`](./plans/2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md)
   — sixth flagship: Adaptive Creative Loop, Self-Improvement L0–L4, Skill
   Intelligence, Design Data Foundry.
+- [`plans/2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md`](./plans/2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md)
+  — proposed strategic addendum (decisions pending): trust-layer positioning,
+  Receipt v2 artifact binding, Judge Admission Protocol, raw-event pairwise
+  memory, consent-first work flywheel, DesignBench integrity and verification
+  environments.
 
 ### Feature deep-dives
 

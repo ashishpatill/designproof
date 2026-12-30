@@ -563,6 +563,21 @@
       "lastVerified": "2026-12-30"
     },
     {
+      "path": "docs/plans/2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md",
+      "title": "DesignProof 2.0 \u2014 Addendum: Frontier Trajectory, Moat & User-Work Data Flywheel",
+      "purpose": "Proposed strategic addendum (awaiting owner decisions D1\u2013D6): trust-layer positioning, Receipt v2 content-addressed artifact binding, Judge Admission Protocol, raw-event pairwise memory, consent-first S0\u2013S3 work flywheel, DesignBench integrity and verification environments.",
+      "audience": [
+        "maintainer",
+        "coding-agent",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [
+        "Proposed 2026-12-30 addendum on frontier trajectory, moat and user-work data flywheel"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
       "path": "docs/plans/README.md",
       "title": "DesignProof 2.0 Plans \u2014 Plan of Record",
       "purpose": "DesignProof 2.0 Plan of Record index, Phase 0\u20135 records, exit gates and open gaps.",

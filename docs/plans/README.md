@@ -1,10 +1,10 @@
 # DesignProof 2.0 Plans — Plan of Record
 
-Updated 2026-12-27. These two documents are the **Plan of Record** for DesignProof 2.0 development and govern roadmap work alongside [`docs/GOVERNANCE.md`](../GOVERNANCE.md) (and local `INSTRUCTIONS.md` / `RULES.md` on maintainer machines).
+Updated 2026-12-30. These three documents are the **Plan of Record** for DesignProof 2.0 development and govern roadmap work alongside [`docs/GOVERNANCE.md`](../GOVERNANCE.md) (and local `INSTRUCTIONS.md` / `RULES.md` on maintainer machines).
 
-> **Status: Phases 0–5 landed locally in the working tree on 2026-12-27 with fixture-scale eval gates; uncommitted.** Hosted/external infrastructure (public domain + hosted leaderboard/verify/catalogue/team services, Sigstore/OIDC network verification, live CI pipelines, live Backblaze B2 upload, GPU/LLM adapter training + human studies, native simulator runs, MCP Apps host) remains **user-provided and is not claimed as executed**. Status legend and summary: [`VISION.md`](../VISION.md#8-current-state--what-is-shipped-vs-validated-vs-planned-vs-external). Shipped today is defined by code: `packages/schema` (`MCP_TOOL_NAMES`), `packages/mcp/src/registered-tools.ts`, `packages/core`, and the phase packages below. **Each phase record below is the canonical delivery log** for that phase (landed artifacts, measured gate results, honest gaps); the two plan documents hold strategy and design.
+> **Status: Phases 0–5 landed locally on 2026-12-27 with fixture-scale eval gates and were committed in the 2026-12-30 Git baseline on `master`.** Hosted/external infrastructure (public domain + hosted leaderboard/verify/catalogue/team services, Sigstore/OIDC network verification, live CI pipelines, live Backblaze B2 upload, GPU/LLM adapter training + human studies, native simulator runs, MCP Apps host) remains **user-provided and is not claimed as executed**. Status legend and summary: [`VISION.md`](../VISION.md#8-current-state--what-is-shipped-vs-validated-vs-planned-vs-external). Shipped today is defined by code: `packages/schema` (`MCP_TOOL_NAMES`), `packages/mcp/src/registered-tools.ts`, `packages/core`, and the phase packages below. **Each phase record below is the canonical delivery log** for that phase (landed artifacts, measured gate results, honest gaps); the plan documents hold strategy and design.
 
-## The two documents
+## The three documents
 
 1. **[DesignProof 2.0 Strategy & Delivery Plan](./2026-12-27-designproof-2.0-strategy-and-delivery-plan.md)**
    - Thesis: **Contract → Prove → Remember**.
@@ -13,6 +13,10 @@ Updated 2026-12-27. These two documents are the **Plan of Record** for DesignPro
 2. **[Addendum: Adaptive Creative Loop, Self-Improvement & Design Data Foundry](./2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md)**
    - Adds the sixth flagship: **Adaptive Creative Loop + Design Data Foundry**.
    - Requirement loop (RLM-R), hidden design tournament, taste elicitation, Project Design Kit, bounded recursive design/build (RLM-D), Self-Improvement Loop L0–L4, Skill Intelligence, Backblaze B2 training-data lakehouse and verifiable reward training. Extends roadmap phases 3–5.
+3. **[Addendum: Frontier Trajectory, Moat & User-Work Data Flywheel](./2026-12-30-designproof-2.0-addendum-frontier-trajectory-moat-and-user-work-data-flywheel.md)** *(proposed 2026-12-30; decisions D1–D6 pending, status `reference` in the manifest)*
+   - Extends the two documents above without replacing them or answering their six open decisions.
+   - Positions DesignProof as the independent proof layer between generator self-check and human merge; adds proposals for **Receipt v2** (content-addressed artifact snapshot, intent binding, per-gate evidence, before/after, advisory taste evidence block, separate `ChangeAuthorizationV1`), the **Judge Admission Protocol** (LLM judges as `TASTE_JUDGMENT` only), **raw-event memory with pairwise-primary preferences and version-keyed re-derivation**, the **consent-first S0–S3 Verified Work Flywheel**, and **DesignBench integrity + verification environments**, with metrics, kill criteria and red-team.
+   - Companion research: [`docs/research/2026-12-30-frontier-llm-trajectory-moat-and-user-work-data-flywheel.md`](../research/2026-12-30-frontier-llm-trajectory-moat-and-user-work-data-flywheel.md).
 
 ## Relationship to older plans
 
