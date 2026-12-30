@@ -1,0 +1,44 @@
+# DesignProof
+
+> DesignProof (formerly Tell Proof / Tell, `designproof.site`, package scope `@tell/*`) is a coding-agent plugin (MCP + CLI + skills) for intentional site and app design. Agents write code; DesignProof observes rendered UI, names genericness tells and consistency drift, takes art direction, drafts reviewable patches and proves them. Humans approve — `tell_apply` never writes files. DesignProof 2.0 Phases 0–5 are local working-tree validation as of 2026-12-27, not hosted services.
+
+## Read first
+
+- [docs/README.md](docs/README.md): documentation entry point, audience reading paths and status legend.
+- [docs/VISION.md](docs/VISION.md): product vision, target users, thesis, six flagship bets, honest shipped/validated/planned status.
+- [docs/GOVERNANCE.md](docs/GOVERNANCE.md): authority order, binding rules, 2.0 invariants, Definition of Done and local gates.
+- [docs/AGENT-GUIDE.md](docs/AGENT-GUIDE.md): package map, shipped MCP/detector surface, subagent roles, skills routing and agent working loop.
+- [docs/AGENT-DOCS-STANDARD.md](docs/AGENT-DOCS-STANDARD.md): agent-first documentation standard and manifest schema.
+
+## Source of truth
+
+- [docs/plans/README.md](docs/plans/README.md): DesignProof 2.0 Plan of Record, phase records, exit gates and open gaps.
+- [docs/FEATURE-MAP.md](docs/FEATURE-MAP.md): feature status → code/skills map (shipped vs 2.0 vs planned).
+- [docs/TOOLS-AND-SKILLS.md](docs/TOOLS-AND-SKILLS.md): exact MCP tools, CLI verbs, plugins, skills and rules.
+- [docs/QUALITY-BAR.md](docs/QUALITY-BAR.md): product UI/README bar and 2.0 quality gates.
+- [docs/manifest.json](docs/manifest.json): machine-readable inventory of canonical docs with status, audience and ownership.
+- [docs/01_DESIGN_SYSTEM.md](docs/01_DESIGN_SYSTEM.md): Print-Atelier design system this repo dogfoods.
+- [docs/features/capture-diagnose-prove.md](docs/features/capture-diagnose-prove.md): shipped capture → diagnose → prove core loop.
+
+## Commands
+
+```bash
+pnpm docs:check
+pnpm test && pnpm -F @tell/schema build && pnpm -F @tell/web typecheck
+pnpm typecheck
+pnpm kit:sample
+```
+
+- `pnpm docs:check`: manifest coverage, documentation links/anchors and local-only leak gate.
+- `pnpm test`, `pnpm -F @tell/schema build`, `pnpm -F @tell/web typecheck`: minimum local verification gate for code changes.
+- `pnpm kit:sample`: regenerate `fixtures/v2/project-kit-sample` and verify it.
+
+## Guardrails
+
+- Edit `packages/schema` first for cross-package contracts; run local gates only — never gate on GitHub Actions.
+- Never auto-apply or auto-merge: `tell_apply` returns patch strings only; humans approve merges.
+- Deterministic core (`packages/core`, baseline `packages/redesign`) has zero LLM calls; validate with Zod at boundaries.
+- Phase 0–5 are local working-tree validation; hosted leaderboards, verify/team services, live B2 upload, Sigstore network verification and GPU training are not claimed.
+- Keep status claims honest; don't claim planned or external work as shipped.
+- Do not commit secrets, local absolute paths or local-only research; tracked docs never link to gitignored files.
+- A fresh clone is governed by tracked docs (`docs/GOVERNANCE.md`, `docs/AGENT-GUIDE.md`); root `AGENTS.md`/`CLAUDE.md`/`INSTRUCTIONS.md`/`RULES.md`/`DESIGN.md` are local mirrors on maintainer machines.

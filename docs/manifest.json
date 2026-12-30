@@ -1,0 +1,938 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-30",
+  "docs": [
+    {
+      "path": ".cursor/skills/designproof-anti-slop/SKILL.md",
+      "title": "DesignProof anti-slop gate",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/designproof-diagram/SKILL.md",
+      "title": "DesignProof diagrams",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/designproof-taste-loop/SKILL.md",
+      "title": "DesignProof taste loop",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/designproof-taste/SKILL.md",
+      "title": "DesignProof taste",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/tell-audio-caption/SKILL.md",
+      "title": "tell-audio-caption",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/tell-motion-timeline/SKILL.md",
+      "title": "tell-motion-timeline",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/tell-physics-fold/SKILL.md",
+      "title": "tell-physics-fold",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/tell-proof-verify/SKILL.md",
+      "title": "Tell Proof verify workflow",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/tell-render-ship/SKILL.md",
+      "title": "tell-render-ship",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": ".cursor/skills/tell-shader-band/SKILL.md",
+      "title": "tell-shader-band",
+      "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "AGENTS.md",
+      "title": "AGENTS.md (local mirror)",
+      "purpose": "Local-only root mirror of the tracked agent orchestration guide; tracked equivalent is docs/AGENT-GUIDE.md.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "local-only",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "title": "Changelog",
+      "purpose": "Dated change history; prepend entries when behavior changes.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "history",
+      "sourceOfTruthFor": [
+        "dated change history"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "CLAUDE.md",
+      "title": "CLAUDE.md (local mirror)",
+      "purpose": "Local-only Claude adapter mirror pointing at the tracked agent orchestration guide.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "local-only",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "CONTRIBUTIONS.md",
+      "title": "CONTRIBUTIONS.md",
+      "purpose": "Contribution scope, fixture versus product code and attribution rules.",
+      "audience": [
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "DESIGN.md",
+      "title": "DESIGN.md (local mirror)",
+      "purpose": "Local-only root design contract mirror; tracked design system is docs/01_DESIGN_SYSTEM.md.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "local-only",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "INSTRUCTIONS.md",
+      "title": "INSTRUCTIONS.md (local mirror)",
+      "purpose": "Local-only root mirror of tracked working instructions in docs/GOVERNANCE.md.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "local-only",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "README.md",
+      "title": "DesignProof",
+      "purpose": "Public product overview, quick start, demo, platform compatibility and feature summary.",
+      "audience": [
+        "new-contributor",
+        "product",
+        "external-participant"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "public product overview, install and demo"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "RULES.md",
+      "title": "RULES.md (local mirror)",
+      "purpose": "Local-only root mirror of tracked rules in docs/GOVERNANCE.md.",
+      "audience": [
+        "coding-agent"
+      ],
+      "status": "local-only",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "ci/README.md",
+      "title": "DesignProof trusted replay \u2014 CI template pack",
+      "purpose": "Trusted-replay CI template pack (templates only; not executed here).",
+      "audience": [
+        "maintainer",
+        "operator"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/01_DESIGN_SYSTEM.md",
+      "title": "DesignProof (formerly Tell) \u2014 Design System",
+      "purpose": "Print-Atelier design system, tokens, components and dogfood checklist.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "DesignProof own UI design system"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/AGENT-DOCS-STANDARD.md",
+      "title": "Agent Documentation Standard",
+      "purpose": "Agent-first documentation standard, required doc set, manifest schema and maintenance gate.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "agent documentation standard and manifest schema"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/AGENT-GUIDE.md",
+      "title": "DesignProof \u2014 Agent Orchestration Guide (tracked)",
+      "purpose": "Tracked agent orchestration guide: shipped surface, package map, roles, skills routing and working loop.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "agent orchestration, package map, subagent roles and agent working loop"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/DEPLOY-VULTR.md",
+      "title": "Deploy Tell capture backend on Vultr",
+      "purpose": "Vultr capture-backend deployment guide.",
+      "audience": [
+        "maintainer",
+        "operator"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/DEPLOY.md",
+      "title": "Deploy Tell",
+      "purpose": "Hybrid Vercel + Render/Docker/Vultr deployment and secrets handling.",
+      "audience": [
+        "maintainer",
+        "operator"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/FEATURE-MAP.md",
+      "title": "Feature map",
+      "purpose": "Feature status table mapping shipped, 2.0 and planned scope to code and docs.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "feature status and code mapping"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/GOVERNANCE.md",
+      "title": "DesignProof \u2014 Governance, Standing Rules & Work Instructions",
+      "purpose": "Authority order, standing rules, 2.0 invariants, local verification gates and Definition of Done.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "standing rules, authority order, invariants, Definition of Done and local gates"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/QUALITY-BAR.md",
+      "title": "DesignProof quality bar (2026-10-01, revised 2026-12-27 for the DesignProof 2.0 Plan of Record)",
+      "purpose": "Product UI/README bar, historical template locks and 2.0 quality gates.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "quality bar and acceptance gates"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/README.md",
+      "title": "DesignProof Documentation",
+      "purpose": "Documentation entry point: status legend, audience reading paths, source-of-truth map and full index.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "documentation entry point and reading order"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/TOOLS-AND-SKILLS.md",
+      "title": "Tools and skills (this repo)",
+      "purpose": "Exact catalog of MCP tools, CLI verbs, plugins, skills, rules and model pins.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "MCP/CLI/skill/plugin catalog"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/VISION.md",
+      "title": "DesignProof \u2014 Vision, Users, Thesis & Goals",
+      "purpose": "Product vision, target users, thesis, six flagship bets, guardrails and honest status.",
+      "audience": [
+        "new-contributor",
+        "maintainer",
+        "product",
+        "external-participant",
+        "coding-agent"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "product vision, users, thesis and goals"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/designbench-participating.md",
+      "title": "DesignBench participant guide (external agents & models)",
+      "purpose": "External participant guide for running and scoring DesignBench locally.",
+      "audience": [
+        "external-participant",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/capture-diagnose-prove.md",
+      "title": "Capture \u2192 diagnose \u2192 prove",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/design-data-foundry.md",
+      "title": "Design Data Foundry, Skill Intelligence & training recipes (Phase 4)",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/designbench.md",
+      "title": "DesignBench \u2014 public benchmark, open slice & leaderboard spec",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/mcp-plugin.md",
+      "title": "MCP plugin (Cursor / Grok Build)",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/rule-packs-sdk.md",
+      "title": "Third-party rule packs & detector SDK (`@tell/sdk`)",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/team-cloud-scaffolding.md",
+      "title": "Team, cloud & paid-tier scaffolding (no external account to build)",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/training-data-mcp-sink.md",
+      "title": "Training-data / MCP sink",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/features/trusted-proof-network.md",
+      "title": "Trusted proof & signing network (local protocol; hosted pieces need user infrastructure)",
+      "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/manifest.json",
+      "title": "DesignProof Documentation Manifest",
+      "purpose": "Machine-readable inventory of canonical docs with status, audience, ownership and last-verified date.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "canonical documentation inventory and manifest schema"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/one-system-dss-wss-design-proof-plan.md",
+      "title": "One System: DSS/WSS + Design Proof + Our Own Component Library",
+      "purpose": "DSS/WSS + Design Proof + component-library integration plan extended by 2.0.",
+      "audience": [
+        "maintainer",
+        "product"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/plans/2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md",
+      "title": "DesignProof 2.0 \u2014 Addendum: Adaptive Creative Loop, Self-Improvement & Design Data Foundry",
+      "purpose": "Dated addendum: Adaptive Creative Loop, self-improvement and Design Data Foundry.",
+      "audience": [
+        "maintainer",
+        "coding-agent",
+        "product"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "Adaptive Creative Loop and Design Data Foundry plan"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/plans/2026-12-27-designproof-2.0-strategy-and-delivery-plan.md",
+      "title": "DesignProof 2.0 \u2014 Strategy & Delivery Plan",
+      "purpose": "Dated DesignProof 2.0 strategy and delivery plan (Contract \u2192 Prove \u2192 Remember).",
+      "audience": [
+        "maintainer",
+        "coding-agent",
+        "product"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "DesignProof 2.0 strategy and delivery plan"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/plans/README.md",
+      "title": "DesignProof 2.0 Plans \u2014 Plan of Record",
+      "purpose": "DesignProof 2.0 Plan of Record index, Phase 0\u20135 records, exit gates and open gaps.",
+      "audience": [
+        "maintainer",
+        "coding-agent",
+        "product"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "DesignProof 2.0 plan index, phase records and exit gates"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/README.md",
+      "title": "DesignProof-owned skill stubs",
+      "purpose": "Skill stub versus runtime twin policy and registry.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/designproof-anti-slop.md",
+      "title": "designproof-anti-slop: anti-slop verify and review gates",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/designproof-demo-promo.md",
+      "title": "designproof-demo-promo: specimen demo and promo video",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/designproof-diagram.md",
+      "title": "designproof-diagram: educational/report HTML+SVG diagrams",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/designproof-taste-loop.md",
+      "title": "designproof-taste-loop: subject-first direction, art direction, imagery",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/designproof-taste.md",
+      "title": "designproof-taste: subject-first art direction starter",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/designproof-tells-registry.md",
+      "title": "designproof-tells-registry: dated ban / warn rows",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/later/README.md",
+      "title": "Later / skip: outline only",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/tell-audio-caption.md",
+      "title": "tell-audio-caption",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/tell-motion-timeline.md",
+      "title": "tell-motion-timeline",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/tell-physics-fold.md",
+      "title": "tell-physics-fold",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/tell-render-ship.md",
+      "title": "tell-render-ship",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/skills/tell-shader-band.md",
+      "title": "tell-shader-band",
+      "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "docs/specs/mcp-apps-review-surface.md",
+      "title": "MCP Apps review surface \u2014 specification & data prototype",
+      "purpose": "MCP Apps review-surface specification and data prototype (no host integration claimed).",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "examples/rule-packs/accent-pack/README.md",
+      "title": "Example rule pack \u2014 `accent-pack`",
+      "purpose": "Example third-party rule pack (data only).",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "fixtures/corpus/README.md",
+      "title": "Tell Proof \u2014 Open Detector Corpus",
+      "purpose": "Open detector corpus scope and regeneration notes.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "fixtures/v2/bench/report.designproof.trusted.md",
+      "title": "DesignBench report \u2014 DesignProof built-in agent",
+      "purpose": "Committed fixture output used by local eval or verification gates.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "fixtures/v2/bench/state-of-ai-ui.v1.md",
+      "title": "State of AI-Built UI \u2014 2026-Q4 (fixture)",
+      "purpose": "Committed fixture output used by local eval or verification gates.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "fixtures/v2/foundry/dataset/trainbench-v1/1.0.0/data-card.md",
+      "title": "Data Card \u2014 trainbench-v1 v1.0.0",
+      "purpose": "Committed fixture output used by local eval or verification gates.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "fixtures/v2/verify/pr-comment.self-attested.md",
+      "title": "fixtures/v2/verify/pr-comment.self-attested.md",
+      "purpose": "Committed fixture output used by local eval or verification gates.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "fixtures/v2/verify/pr-comment.trusted.md",
+      "title": "fixtures/v2/verify/pr-comment.trusted.md",
+      "purpose": "Committed fixture output used by local eval or verification gates.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "llms.txt",
+      "title": "DesignProof (llms.txt)",
+      "purpose": "llmstxt-style agent entry index: reading order, source of truth, commands and guardrails.",
+      "audience": [
+        "coding-agent",
+        "new-contributor",
+        "maintainer"
+      ],
+      "status": "authoritative",
+      "sourceOfTruthFor": [
+        "agent entry index"
+      ],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "packages/budget/README.md",
+      "title": "@tell/budget \u2014 Cross-route variant budgeter (Phase 1)",
+      "purpose": "Package README: purpose, API surface, checks and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "packages/contract/README.md",
+      "title": "@tell/contract \u2014 Design contract compiler (Phase 1)",
+      "purpose": "Package README: purpose, API surface, checks and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "packages/eval/README.md",
+      "title": "@tell/eval \u2014 Eval v1 harness (Phase 1)",
+      "purpose": "Package README: purpose, API surface, checks and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "packages/probe/README.md",
+      "title": "@tell/probe \u2014 Multi-viewport runtime probe (Phase 1)",
+      "purpose": "Package README: purpose, API surface, checks and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "packages/receipt/README.md",
+      "title": "@tell/receipt \u2014 Receipt v1 verifier (Phase 1)",
+      "purpose": "Package README: purpose, API surface, checks and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "packages/scan/README.md",
+      "title": "@tell/scan \u2014 Static design-contract scanner (Phase 1)",
+      "purpose": "Package README: purpose, API surface, checks and honest limits.",
+      "audience": [
+        "coding-agent",
+        "maintainer"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "path": "training/README.md",
+      "title": "Design Data Foundry \u2014 Training Recipes (external GPU execution)",
+      "purpose": "Phase 4 external GPU training recipes; data validation runs locally.",
+      "audience": [
+        "maintainer",
+        "coding-agent"
+      ],
+      "status": "reference",
+      "sourceOfTruthFor": [],
+      "lastVerified": "2026-12-30"
+    }
+  ],
+  "excluded": [
+    {
+      "pattern": "fixtures/v2/project-kit-sample/**",
+      "reason": "generated Project Design Kit fixture; regenerated by pnpm kit:sample and verified by kit/phase3 tests"
+    }
+  ]
+}
