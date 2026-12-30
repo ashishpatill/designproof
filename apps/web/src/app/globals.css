@@ -16,6 +16,9 @@
      --text leaks onto paper (chrome:rail-ghost-contrast). */
   --ink-on-paper: #181614;
   --ink-on-paper-muted: #3d3731;
+  --ink-accent: #b4552d;
+  --ink-ok: #2f6b5c;
+  --ink-rule: #d8cdbb;
   --accent: 212 113 74;
   --accent-hover: 232 146 111;
   --accent-press: 184 90 50;

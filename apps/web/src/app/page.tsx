@@ -95,67 +95,100 @@ export default function HomePage() {
             <Link href="#install">Install</Link>
             <Link href="/pricing">Pricing</Link>
           </nav>
-          <Link className="ld-btn ld-btn--primary ld-btn--small" href="/studio">
-            Start free
+          <Link className="ld-btn ld-btn--quiet ld-btn--small" href="/studio">
+            Open studio
           </Link>
         </div>
       </header>
 
       <main>
         <section className="ld-hero">
-          <div className="ld-wrap">
-            <p className="ld-eyebrow">Design review for AI-built interfaces</p>
-            <h1 className="ld-hero__title">
-              Every AI-built page has a <em>tell.</em> We find it and fix it.
-            </h1>
-            <p className="ld-hero__sub">
-              Design Proof captures your live page, names the patterns that make
-              it look generic, directs a design that fits your product, repairs
-              your source code, and then captures the page again to prove the
-              fix is real.
-            </p>
-            <div className="ld-hero__ctas">
-              <Link className="ld-btn ld-btn--primary" href="/studio">
-                Run a free proof
-              </Link>
-              <Link className="ld-btn ld-btn--ghost" href="#install">
-                Install the plugin
-              </Link>
+          <div className="ld-wrap ld-hero__grid">
+            <div className="ld-hero__copy">
+              <p className="ld-eyebrow">Design review for AI-built interfaces</p>
+              <h1 className="ld-hero__title">
+                Every AI-built page has a <em>tell.</em> We find it and fix it.
+              </h1>
+              <p className="ld-hero__sub">
+                DesignProof captures your page, names the generic patterns with
+                evidence, repairs your source, and captures again to prove the
+                fix.
+              </p>
+              <div className="ld-hero__ctas">
+                <Link className="ld-btn ld-btn--primary" href="/studio">
+                  Run a free proof
+                </Link>
+                <Link className="ld-hero__link" href="#install">
+                  Install the plugin <span aria-hidden>→</span>
+                </Link>
+              </div>
+              <p className="ld-hero__note">
+                Free plan included. No card needed. Works in Cursor and Codex.
+              </p>
             </div>
-            <p className="ld-hero__note">
-              Free plan included. No card needed. Works in Cursor and Codex.
-            </p>
+
+            <aside className="ld-proof" aria-label="Sample proof report">
+              <div className="ld-proof__head">
+                <span className="ld-proof__stamp">
+                  <span aria-hidden>⊕</span> Sample report
+                </span>
+                <span className="ld-proof__count">3 shown of 7</span>
+              </div>
+              <p className="ld-proof__url">crumbandcraft.example · 1440 × 900</p>
+              <p className="ld-proof__label">Found on first capture</p>
+              <ul className="ld-proof__list">
+                <li>
+                  <span className="ld-proof__dot" aria-hidden />
+                  <div>
+                    <p className="ld-proof__name">GradientCrutch</p>
+                    <p className="ld-proof__why">
+                      Hero leans on a purple gradient instead of a design idea.
+                    </p>
+                    <p className="ld-proof__ev">
+                      hero.tsx:48 · linear-gradient(135deg, violet, magenta)
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span className="ld-proof__dot" aria-hidden />
+                  <div>
+                    <p className="ld-proof__name">BoilerplateCopy</p>
+                    <p className="ld-proof__why">
+                      Three cards repeat one sentence with a single word swapped.
+                    </p>
+                    <p className="ld-proof__ev">
+                      features.tsx:12–34 · 3 cards, 1 shared template string
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span className="ld-proof__dot" aria-hidden />
+                  <div>
+                    <p className="ld-proof__name">CenteredEverything</p>
+                    <p className="ld-proof__why">
+                      Every block is centered, so nothing has a starting point.
+                    </p>
+                    <p className="ld-proof__ev">page.css:22 · text-align: center ×6</p>
+                  </div>
+                </li>
+              </ul>
+              <div className="ld-proof__verdict">
+                <span className="ld-proof__ok" aria-hidden />
+                <div>
+                  <p className="ld-proof__verdict-title">
+                    Re-captured after repair
+                  </p>
+                  <p className="ld-proof__verdict-body">
+                    All 7 tells gone. New capture is the saved baseline.
+                  </p>
+                </div>
+              </div>
+              <p className="ld-proof__foot">
+                Each finding carries file, line, exact value and capture IDs
+              </p>
+            </aside>
           </div>
         </section>
-
-        <div className="ld-wrap">
-          <div className="ld-stats">
-            <div className="ld-stat">
-              <p className="ld-stat__num">14</p>
-              <p className="ld-stat__label">
-                detectors that name generic patterns with evidence
-              </p>
-            </div>
-            <div className="ld-stat">
-              <p className="ld-stat__num">11</p>
-              <p className="ld-stat__label">
-                tools your coding agent calls directly inside your project
-              </p>
-            </div>
-            <div className="ld-stat">
-              <p className="ld-stat__num">17</p>
-              <p className="ld-stat__label">
-                offerings across capture, direction, repair and reporting
-              </p>
-            </div>
-            <div className="ld-stat">
-              <p className="ld-stat__num">6</p>
-              <p className="ld-stat__label">
-                steps in every proof run, ending with a verified new baseline
-              </p>
-            </div>
-          </div>
-        </div>
 
         <section className="ld-section">
           <div className="ld-wrap">

@@ -115,6 +115,19 @@ Components consume only these.
 - `--text-on-paper` = paper-950 (ink on `--surface-paper`; light panels only)
 - `--text-on-paper-muted` = paper-800 (captions / meta on paper)
 
+**Figure inks on paper (globals.css only)**
+Artifacts printed on `--surface-paper` (proof report cards, specimen sheets) use dedicated
+figure inks instead of page-chrome roles, so a paper artifact never has to borrow accent/success
+colors tuned for the dark page:
+- `--ink-on-paper` = `#181614` (primary ink on a printed artifact)
+- `--ink-on-paper-muted` = `#3d3731` (captions, labels, meta; ≥ 4.5:1 on `--surface-paper`)
+- `--ink-accent` = `#b4552d` (finding marks on paper; darkened terracotta, ≥ 4.5:1 on paper)
+- `--ink-ok` = `#2f6b5c` (verdict wash on paper)
+- `--ink-rule` = `#d8cdbb` (hairline rules inside an artifact)
+
+These five are declared as raw hex in `globals.css` only. `design-tokens.json` stays at the
+drift-check fixture of 12 colors (test-locked); the artifact inks are contract-only.
+
 **Interactive (primary)**
 - `--accent` = terra-500
 - `--accent-hover` = terra-400
