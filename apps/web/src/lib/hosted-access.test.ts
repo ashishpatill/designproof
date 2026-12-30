@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { requireHostedGenerationAccess } from "./hosted-access";
 import type { HostedSession } from "./neon-auth";
-import type { SqlExecutor } from "./entitlements";
+import { hashIp, type SqlExecutor } from "./entitlements";
 
 const NOW = new Date("2026-10-26T12:00:00Z");
 
@@ -96,11 +96,12 @@ describe("requireHostedGenerationAccess", () => {
     expect(body.error).toContain("auth_required");
   });
 
-  it("blocks with 401 when Neon entitlements storage is unconfigured (no DATABASE_URL)", async () => {
+  it("blocks with 503 when Neon entitlements storage is unconfigured (no DATABASE_URL)", async () => {
     const res = await requireHostedGenerationAccess(post(), { executor: null, getSession: signedIn });
     expect(res.ok).toBe(false);
-    expect(res.error?.status).toBe(401);
+    expect(res.error?.status).toBe(503);
     const body = await res.error!.json();
+    expect(body.code).toBe("entitlements_unavailable");
     expect(body.error).toContain("set DATABASE_URL");
   });
 
@@ -117,6 +118,47 @@ describe("requireHostedGenerationAccess", () => {
     expect(res.error!.headers.get("retry-after")).toBeTruthy();
     const body = await res.error!.json();
     expect(body.error).toContain("free allows 10/user/day and 20/IP/day");
+    expect(body.code).toBe("free_cap_reached");
+    expect(body.remaining).toBe(0);
+    expect(body.resetAt).toBeTruthy();
+  });
+
+  it("Maker plan over its daily pool → 429 quota_exceeded (not Free cap copy)", async () => {
+    const day = "2026-10-26T00:00:00.000Z";
+    const exec = seededExecutor({
+      entitlement: { user_id: "u_maker", plan: "maker", source: "dodo", updated_at: NOW.toISOString() },
+      usage: { [`user:u_maker:daily:${day}`]: 1_000_000, [`ip:ip_x:daily:${day}`]: 1 },
+    });
+    const res = await requireHostedGenerationAccess(post(), {
+      executor: exec,
+      getSession: signedIn,
+      now: NOW,
+    });
+    expect(res.ok).toBe(false);
+    expect(res.error?.status).toBe(429);
+    const body = await res.error!.json();
+    expect(body.code).toBe("quota_exceeded");
+    expect(body.plan).toBe("maker");
+    expect(body.resetAt).toBeTruthy();
+  });
+
+  it("Free user under their own cap but over the IP cap → 429 ip_rate_limited", async () => {
+    const day = "2026-10-26T00:00:00.000Z";
+    const exec = seededExecutor({
+      usage: {
+        [`user:u_maker:daily:${day}`]: 2,
+        [`ip:${hashIp("203.0.113.7")}:daily:${day}`]: 20,
+      },
+    });
+    const res = await requireHostedGenerationAccess(post(), {
+      executor: exec,
+      getSession: signedIn,
+      now: NOW,
+    });
+    expect(res.ok).toBe(false);
+    expect(res.error?.status).toBe(429);
+    const body = await res.error!.json();
+    expect(body.code).toBe("ip_rate_limited");
   });
 
   it("Maker product_id entitlement → allowed with BYOK override", async () => {
@@ -192,6 +234,7 @@ describe("in-flight concurrency (Free = 1)", () => {
     expect(second.error?.status).toBe(429);
     expect(second.error?.headers.get("retry-after")).toBe("5");
     const body = await second.error!.json();
+    expect(body.code).toBe("concurrency_limited");
     expect(body.error).toContain("concurrency_limited");
     expect(body.error).toContain("free allows 1 in-flight generation");
     expect(body.maxInflight).toBe(1);
