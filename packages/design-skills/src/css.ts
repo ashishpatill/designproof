@@ -2119,7 +2119,7 @@ img,svg,video{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--c-accent);color:var(--c-accent-ink)}
 
-:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
   outline:2px solid var(--c-accent);
   outline-offset:2px;
   border-radius:var(--r-xs);
@@ -4470,6 +4470,14 @@ body[data-atmosphere] footer.ds-section{position:relative;z-index:1}
 .ds-faq-item{padding-block:var(--s-md);border-top:1px solid var(--surface-border)}
 .ds-faq-item h3{font-size:var(--t-subheading-size);line-height:var(--t-subheading-leading);margin-bottom:var(--s-2xs);max-width:34ch}
 .ds-faq-item p{font-size:var(--t-bodySmall-size);line-height:var(--t-bodySmall-leading);color:var(--surface-body);max-width:none;width:100%}
+/* Each answer is a native disclosure: open by default so nothing is hidden, keyboard-operable with no script. */
+.ds-faq-item summary.ds-faq-q{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-sm);cursor:pointer;list-style:none}
+.ds-faq-item summary.ds-faq-q::-webkit-details-marker{display:none}
+.ds-faq-item summary.ds-faq-q::marker{content:""}
+.ds-faq-toggle{flex:none;font-family:var(--f-mono);font-size:var(--t-bodySmall-size);line-height:1;color:var(--surface-quiet);transition:transform 180ms ease,color 180ms ease}
+.ds-faq-item summary.ds-faq-q:hover .ds-faq-toggle{color:var(--c-accent)}
+.ds-faq-item[open] .ds-faq-toggle{color:var(--c-accent);transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.ds-faq-toggle{transition:none}}
 
 /* CTA band — the decision on the left, the mark on the right, and no reserved height under either */
 .ds-closing-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--s-2xl);align-items:center}

@@ -2477,10 +2477,13 @@ function renderFaq(section: SectionSpec): string {
       <div class="ds-faq">
         ${section.blocks
           .map(
-            (b) => `<div class="ds-faq-item">
-              <h3>${esc(b.title)}</h3>
+            (b) => `<details class="ds-faq-item" open>
+              <summary class="ds-faq-q">
+                <h3>${esc(b.title)}</h3>
+                <span class="ds-faq-toggle" aria-hidden="true">+</span>
+              </summary>
               <p>${esc(b.body)}</p>
-            </div>`,
+            </details>`,
           )
           .join("")}
       </div>
