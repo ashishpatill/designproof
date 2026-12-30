@@ -3,13 +3,67 @@
   "compilerOptions": {
     "outDir": "dist",
     "noEmit": true,
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "paths": {
-      "@tell/schema": ["../schema/src"],
-      "@tell/core": ["../core/src"],
-      "@tell/taste": ["../taste/src"],
-      "@tell/redesign": ["../redesign/src"]
+      "@tell/schema": [
+        "../schema/src"
+      ],
+      "@tell/core": [
+        "../core/src"
+      ],
+      "@tell/taste": [
+        "../taste/src"
+      ],
+      "@tell/redesign": [
+        "../redesign/src"
+      ],
+      "@tell/contract": [
+        "../contract/src"
+      ],
+      "@tell/scan": [
+        "../scan/src"
+      ],
+      "@tell/probe": [
+        "../probe/src"
+      ],
+      "@tell/budget": [
+        "../budget/src"
+      ],
+      "@tell/receipt": [
+        "../receipt/src"
+      ],
+      "@tell/acl": [
+        "../acl/src"
+      ],
+      "@tell/kit": [
+        "../kit/src"
+      ],
+      "@tell/memory": [
+        "../memory/src"
+      ],
+      "@tell/foundry": [
+        "../foundry/src"
+      ],
+      "@tell/design-skills": [
+        "../design-skills/src"
+      ],
+      "@tell/trust": [
+        "../trust/src"
+      ],
+      "@tell/bench": [
+        "../bench/src"
+      ],
+      "@tell/team": [
+        "../team/src"
+      ],
+      "@tell/sdk": [
+        "../sdk/src"
+      ]
     }
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }

@@ -10,6 +10,7 @@ import {
   TellReport,
 } from "@tell/schema";
 import { installPlatformMcp, printPlatformCompatibilityMarkdown } from "./mcp-install.js";
+import { DP_USAGE, DP_VERBS, runDpVerb } from "./dp.js";
 
 type CursorInstallScope = "project" | "user";
 
@@ -43,6 +44,7 @@ Usage:
 
 Platforms: ${platformListHelp()}
 `);
+  console.log(`\n${DP_USAGE}`);
   process.exit(1);
 }
 
@@ -330,6 +332,10 @@ async function main() {
   const args = normalizeArgv(process.argv.slice(2));
   const [cmd, ...rest] = args;
   if (!cmd || cmd === "help" || cmd === "--help" || cmd === "-h") usage();
+  if (DP_VERBS.has(cmd)) {
+    process.exitCode = await runDpVerb(cmd, rest);
+    return;
+  }
   if (cmd === "diagnose") return cmdDiagnose(rest);
   if (cmd === "voice") return cmdVoice(rest);
   if (cmd === "resolve") return cmdResolve(rest);

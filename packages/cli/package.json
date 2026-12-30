@@ -4,18 +4,33 @@
   "private": true,
   "type": "module",
   "bin": {
+    "designproof": "./dist/cli.js",
     "tell": "./dist/cli.js"
   },
   "scripts": {
-    "build": "tsup src/cli.ts --format esm --external @tell/core --external @tell/schema --external @tell/taste",
+    "build": "tsup src/cli.ts --format esm --dts --external @tell/core --external @tell/schema --external @tell/taste --external @tell/contract --external @tell/scan --external @tell/probe --external @tell/budget --external @tell/receipt --external @tell/acl --external @tell/kit --external @tell/memory --external @tell/foundry --external @tell/design-skills --external @tell/trust --external @tell/bench --external @tell/team --external @tell/sdk",
     "start": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tell/acl": "workspace:*",
+    "@tell/budget": "workspace:*",
+    "@tell/contract": "workspace:*",
     "@tell/core": "workspace:*",
+    "@tell/design-skills": "workspace:*",
+    "@tell/kit": "workspace:*",
+    "@tell/memory": "workspace:*",
+    "@tell/foundry": "workspace:*",
+    "@tell/probe": "workspace:*",
+    "@tell/receipt": "workspace:*",
+    "@tell/scan": "workspace:*",
     "@tell/schema": "workspace:*",
     "@tell/taste": "workspace:*",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "@tell/trust": "workspace:*",
+    "@tell/bench": "workspace:*",
+    "@tell/team": "workspace:*",
+    "@tell/sdk": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
