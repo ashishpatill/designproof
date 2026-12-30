@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "kind": "designproof-eval-phase5-baseline/v1",
+  "generatedAt": "2026-12-28T00:00:00.000Z",
+  "passed": true,
+  "checksTotal": 65,
+  "checksPassed": 65,
+  "bench": {
+    "suiteId": "designproof-designbench-open",
+    "suiteVersion": "1.0.0",
+    "suiteSha256": "171d97162285d429bfc041f7798939468ccb3f26cdcf01412628d4e6c65a8a2c",
+    "openFixtures": 6,
+    "refusedCount": 6,
+    "metrics": {
+      "precision": 1,
+      "recall": 1,
+      "controlFpr": 0,
+      "tamperTdr": 1,
+      "determinismJaccard": 1,
+      "plantedTotal": 23,
+      "plantedDetected": 23,
+      "tamperTotal": 12,
+      "controlRuleChecks": 115
+    },
+    "referenceScoreHash": "14aa24aafaf02900d0272055cb01536dba47fbc4b2ba2a093f11db523930a7ab",
+    "referenceReportId": "bench-report-db80a92bf4c6aed5",
+    "trustedReport": true,
+    "leaderboardEntries": 1,
+    "disqualified": 1,
+    "sealedHoldoutFixtures": 3
+  },
+  "trust": {
+    "ed25519RoundTrip": true,
+    "keyId": "ephemeral-per-run",
+    "trustedLabel": "trusted-ci-oidc",
+    "tamperedStatementRejected": true,
+    "wrongCommitRejected": true,
+    "dirtySubjectRejected": true,
+    "nonCiRejected": true,
+    "dsseVerified": true,
+    "dsseTamperedRejected": true,
+    "keylessHookRequired": true,
+    "mockHookVerified": true,
+    "staleCurrent": true,
+    "staleOnCommitChange": true,
+    "staleOnExpiry": true,
+    "humanReviewAccepted": true,
+    "selfApprovalRejected": true,
+    "expiredExceptionRejected": true,
+    "prCommentTrustedMatches": true,
+    "prCommentSelfAttestedMatches": true,
+    "badgesMatch": true,
+    "verifyPageMatches": true
+  },
+  "team": {
+    "convergedStateHash": "f84fc8051b246107c9aa4563886bbd5a0db535a927793216e74d762b4bb03b2e",
+    "duplicateIdempotent": true,
+    "tamperRejected": true,
+    "secretRejected": true,
+    "rbacOwnerAllowed": true,
+    "rbacMemberDenied": true,
+    "ssoDomainAllowed": true,
+    "ssoDomainRejected": true,
+    "meteringDuplicates": 1,
+    "meteringDoubleCountAvoided": true,
+    "meteringConflictDetected": true,
+    "quotaExceeded": 1,
+    "auditDeterministic": true,
+    "auditTamperRejected": true,
+    "flagsDefaultOff": 6,
+    "flagsParsed": true,
+    "stubAuthRejected": true,
+    "stubDisabledFlagRejected": true,
+    "stubSyncWorks": true,
+    "stubMeteringWorks": true,
+    "stubHealthWorks": true
+  },
+  "sdk": {
+    "validated": true,
+    "signedVerified": true,
+    "unsignedRequiresKey": true,
+    "signatureTamperRejected": true,
+    "lockVerified": true,
+    "lockTamperRejected": true,
+    "admissionPassed": [
+      "XP-ACCENTPACK-001"
+    ],
+    "admissionRejected": [
+      {
+        "ruleId": "XP-ACCENTPACK-001",
+        "reason": "decoy-fixture-fired"
+      }
+    ],
+    "registrationCollisionRejected": true,
+    "registerSignedOk": true,
+    "registerUnsignedRejected": true,
+    "protoPollutionRejected": true,
+    "codeFieldRejected": true,
+    "oversizeRejected": true,
+    "storeVerified": true
+  },
+  "liveEngine": {
+    "ran": true,
+    "fixtureId": "clean",
+    "ruleSetMatchesReference": true,
+    "liveRules": [],
+    "referenceRules": []
+  },
+  "checks": [
+    {
+      "id": "bench.suite-integrity",
+      "passed": true
+    },
+    {
+      "id": "bench.suite-open-visibility",
+      "passed": true
+    },
+    {
+      "id": "bench.score-deterministic",
+      "passed": true
+    },
+    {
+      "id": "bench.reference-passes-gates",
+      "passed": true
+    },
+    {
+      "id": "bench.naive-baseline-rejected",
+      "passed": true
+    },
+    {
+      "id": "bench.fixture-hash-tamper-detected",
+      "passed": true
+    },
+    {
+      "id": "trust.committed-report-trusted",
+      "passed": true
+    },
+    {
+      "id": "trust.self-attested-report-valid",
+      "passed": true
+    },
+    {
+      "id": "trust.tampered-report-rejected",
+      "passed": true
+    },
+    {
+      "id": "trust.ed25519-roundtrip",
+      "passed": true
+    },
+    {
+      "id": "trust.tampered-statement-rejected",
+      "passed": true
+    },
+    {
+      "id": "trust.wrong-commit-rejected",
+      "passed": true
+    },
+    {
+      "id": "trust.dirty-subject-rejected",
+      "passed": true
+    },
+    {
+      "id": "trust.non-ci-rejected",
+      "passed": true
+    },
+    {
+      "id": "trust.dsse-verified",
+      "passed": true
+    },
+    {
+      "id": "trust.dsse-tampered-rejected",
+      "passed": true
+    },
+    {
+      "id": "trust.keyless-hook-required",
+      "passed": true
+    },
+    {
+      "id": "trust.mock-hook-verified",
+      "passed": true
+    },
+    {
+      "id": "trust.ed25519-verifier-adapter",
+      "passed": true
+    },
+    {
+      "id": "trust.staleness-current",
+      "passed": true
+    },
+    {
+      "id": "trust.staleness-commit-change",
+      "passed": true
+    },
+    {
+      "id": "trust.staleness-expiry",
+      "passed": true
+    },
+    {
+      "id": "trust.human-review-accepted",
+      "passed": true
+    },
+    {
+      "id": "trust.human-review-self-approval-rejected",
+      "passed": true
+    },
+    {
+      "id": "trust.human-review-expired-exception-rejected",
+      "passed": true
+    },
+    {
+      "id": "render.pr-comment-trusted-snapshot",
+      "passed": true
+    },
+    {
+      "id": "render.pr-comment-self-attested-snapshot",
+      "passed": true
+    },
+    {
+      "id": "render.badges-snapshot",
+      "passed": true
+    },
+    {
+      "id": "render.verify-page-snapshot",
+      "passed": true
+    },
+    {
+      "id": "bench.leaderboard-deterministic-and-order-independent",
+      "passed": true
+    },
+    {
+      "id": "bench.leaderboard-wrong-suite-disqualified",
+      "passed": true
+    },
+    {
+      "id": "bench.state-of-ai-built-ui-snapshot",
+      "passed": true
+    },
+    {
+      "id": "bench.sealed-holdout-fixture-is-opaque",
+      "passed": true
+    },
+    {
+      "id": "bench.holdout-seal-roundtrip",
+      "passed": true
+    },
+    {
+      "id": "team.sync-converges-lww",
+      "passed": true
+    },
+    {
+      "id": "team.sync-cursor-idempotent",
+      "passed": true
+    },
+    {
+      "id": "team.sync-tamper-rejected",
+      "passed": true
+    },
+    {
+      "id": "team.sync-secret-rejected",
+      "passed": true
+    },
+    {
+      "id": "team.sync-op-hash",
+      "passed": true
+    },
+    {
+      "id": "team.rbac-default-deny",
+      "passed": true
+    },
+    {
+      "id": "team.sso-domain-policy",
+      "passed": true
+    },
+    {
+      "id": "team.metering-idempotent",
+      "passed": true
+    },
+    {
+      "id": "team.metering-conflict-detected",
+      "passed": true
+    },
+    {
+      "id": "team.metering-quota",
+      "passed": true
+    },
+    {
+      "id": "team.audit-deterministic",
+      "passed": true
+    },
+    {
+      "id": "team.audit-tamper-rejected",
+      "passed": true
+    },
+    {
+      "id": "team.flags-default-off",
+      "passed": true
+    },
+    {
+      "id": "team.stub-health",
+      "passed": true
+    },
+    {
+      "id": "team.stub-auth",
+      "passed": true
+    },
+    {
+      "id": "team.stub-feature-flag",
+      "passed": true
+    },
+    {
+      "id": "team.stub-sync-and-metering",
+      "passed": true
+    },
+    {
+      "id": "sdk.pack-validated",
+      "passed": true
+    },
+    {
+      "id": "sdk.signature-verified",
+      "passed": true
+    },
+    {
+      "id": "sdk.unsigned-rejected-when-required",
+      "passed": true
+    },
+    {
+      "id": "sdk.signature-tamper-rejected",
+      "passed": true
+    },
+    {
+      "id": "sdk.lock-verified",
+      "passed": true
+    },
+    {
+      "id": "sdk.lock-tamper-rejected",
+      "passed": true
+    },
+    {
+      "id": "sdk.pack-evaluation-and-admission",
+      "passed": true
+    },
+    {
+      "id": "sdk.register-signed",
+      "passed": true
+    },
+    {
+      "id": "sdk.store-verified",
+      "passed": true
+    },
+    {
+      "id": "sdk.loader-proto-pollution-rejected",
+      "passed": true
+    },
+    {
+      "id": "sdk.pack-code-field-rejected",
+      "passed": true
+    },
+    {
+      "id": "sdk.loader-oversize-rejected",
+      "passed": true
+    },
+    {
+      "id": "sdk.dp-namespace-rejected",
+      "passed": true
+    },
+    {
+      "id": "bench.live-engine-reproducible",
+      "passed": true
+    }
+  ]
+}

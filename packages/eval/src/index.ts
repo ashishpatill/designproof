@@ -74,3 +74,12 @@ export type {
   Phase4EvalCheck,
   Phase4EvalReport,
 } from "./phase4";
+export {
+  runPhase5Eval,
+  toPhase5Baseline,
+} from "./phase5";
+export type {
+  Phase5Check,
+  Phase5EvalOptions,
+  Phase5EvalReport,
+} from "./phase5";
