@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31 — Preview accessibility pass (all 18 templates)
+
+- **Landmarks & heading order:** the page summary now sits inside `<main id="main">` and footer column headings are `h3` (previously `h4` skipped past section `h2`s), clearing axe `region` and `heading-order` on every template.
+- **Native scrub controls:** educational scrub steps are real `<button type="button">` elements with `aria-pressed` and visible focus rings instead of `li` elements faking `role="button"`; lantern waypoint labels now include their visible `Ch <n>` text (WCAG 2.5.3 Label in Name).
+- **Contrast:** keel's locked dark palette raises quiet ink from `#5a6570` to `#808c99` (5.53:1 on paper, 4.63:1 on sunken) and tertiary ink to `#8b96a3`.
+- **Verification:** axe-core (WCAG 2.0/2.1 A/AA + best-practice) reports 0 violations across all 18 template previews with reduced-motion emulation; new `a11y-structure.test.ts` guards the structural invariants, and all 515 design-skills tests pass.
+
 ## 2026-12-30 — Whole-app UI/UX revamp (multi-iteration)
 
 - **Landing (`/`) rebuilt on one editorial grid:** hero shows a real sample proof report artifact; the Proof Loop and 13-detector ledger share the same two-column rail as before/after, install and plans. Copy is reconciled to the registry (13 detectors, 2 gate-enforcing) and brand spelling standardized to **DesignProof**. Before/after mockups are balanced (equal desktop frames/caption baseline) and use fictional, clearly-labelled bakery example. Install steps now use the real Codex marketplace commands and a truthful Cursor repository flow with copy buttons; pricing cards use consistent notes, full-width CTAs and readable surfaces; FAQ capped to a readable measure.
