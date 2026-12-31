@@ -480,7 +480,9 @@ export function assertBasics(spec: DesignSpec, html: string): BasicsReport {
     check(
       "scrub-steps-clickable",
       !/data-instrument="scrub"/.test(html) ||
-        (/data-scrub/.test(html) && /go\(li\.getAttribute\('data-step'\)\)/.test(html)),
+        (/data-scrub/.test(html) &&
+          /<button[^>]*data-step=/.test(html) &&
+          /go\(btn\.getAttribute\('data-step'\)\)/.test(html)),
       "Educational scrub stage list must drive the range input — dead list items fail the human click test.",
     ),
     check(

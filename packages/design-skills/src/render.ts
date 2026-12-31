@@ -850,7 +850,7 @@ function renderHero(section: SectionSpec, spec: DesignSpec, figures: FigurePlan)
     const rail = `<nav class="ds-way-rail" aria-label="Chapter waypoints"><ol>${romans
       .map((R, i) => {
         const href = hrefs[i] ?? "#features";
-        return `<li><a href="${href}" class="ds-way-mark${i === 0 ? " is-active" : ""}" data-way="${R}" aria-label="Chapter ${R}"><span class="ds-way-num">Ch ${R}</span></a></li>`;
+        return `<li><a href="${href}" class="ds-way-mark${i === 0 ? " is-active" : ""}" data-way="${R}" aria-label="Ch ${R}, chapter ${R}"><span class="ds-way-num">Ch ${R}</span></a></li>`;
       })
       .join("")}</ol></nav>`;
     const mast = `<header class="ds-path-masthead" aria-label="Path masthead">
@@ -1080,7 +1080,7 @@ function renderHero(section: SectionSpec, spec: DesignSpec, figures: FigurePlan)
     const list = `<ol class="ds-figure-steps ds-mechanism-steps">${steps
       .map(
         (s, i) =>
-          `<li data-step="${i}" class="${i === mid ? "is-active" : ""}" role="button" tabindex="0"><strong>${esc(s.title)}</strong></li>`,
+          `<li class="${i === mid ? "is-active" : ""}"><button type="button" class="ds-step" data-step="${i}" aria-pressed="${i === mid ? "true" : "false"}"><strong>${esc(s.title)}</strong></button></li>`,
       )
       .join("")}</ol>`;
     return `<section id="top" class="ds-section ds-hero ds-hero-mechanism" data-surface="${section.surface}" data-section="${esc(section.id)}">
@@ -1624,7 +1624,7 @@ function renderFigure(section: SectionSpec, spec?: DesignSpec): string {
           .map(
             (s, i) =>
               // Titles only — reprinting feature prose here triples catalogue copy (layout-audit repetition).
-              `<li data-step="${i}" class="${i === mid ? "is-active" : ""}"><strong>${esc(s.title)}</strong></li>`,
+              `<li class="${i === mid ? "is-active" : ""}"><button type="button" class="ds-step" data-step="${i}" aria-pressed="${i === mid ? "true" : "false"}"><strong>${esc(s.title)}</strong></button></li>`,
           )
           .join("")}</ol>
       </div>
@@ -2628,7 +2628,7 @@ function renderFooter(section: SectionSpec, spec: DesignSpec): string {
         ${footerBlocks
           .map(
             (b) => `<div class="ds-footer-col">
-              <h4>${esc(b.title)}</h4>
+              <h3>${esc(b.title)}</h3>
               ${b.points
                 .map((p) => {
                   const href = footerPointHref(p, knownIds, b.title);
@@ -2884,7 +2884,7 @@ function scripts(spec: DesignSpec): string {
   if(scrub){
     var nodes=[].slice.call(document.querySelectorAll('.ds-scrub-node'));
     var stems=[].slice.call(document.querySelectorAll('.ds-scrub-stem'));
-    var steps=[].slice.call(document.querySelectorAll('.ds-figure-steps [data-step]'));
+    var steps=[].slice.call(document.querySelectorAll('.ds-figure-steps button[data-step]'));
     var caption=document.querySelector('[data-scrub-caption]');
     var base=caption?caption.textContent:'';
     function paint(v){
@@ -2898,8 +2898,11 @@ function scripts(spec: DesignSpec): string {
       stems.forEach(function(s){
         s.setAttribute('opacity', Number(s.getAttribute('data-step'))===idx ? '1' : '0');
       });
-      steps.forEach(function(li){
-        li.classList.toggle('is-active', Number(li.getAttribute('data-step'))===idx);
+      steps.forEach(function(btn){
+        var on=Number(btn.getAttribute('data-step'))===idx;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var li=btn.closest('li');
+        if(li) li.classList.toggle('is-active', on);
       });
       if(caption){
         var active=steps.filter(function(li){return Number(li.getAttribute('data-step'))===idx})[0];
@@ -2916,14 +2919,8 @@ function scripts(spec: DesignSpec): string {
       scrub.value=String(idx);
       paint(scrub.value);
     }
-    steps.forEach(function(li){
-      li.setAttribute('role','button');
-      li.setAttribute('tabindex','0');
-      li.style.cursor='pointer';
-      li.addEventListener('click', function(){ go(li.getAttribute('data-step')); });
-      li.addEventListener('keydown', function(e){
-        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(li.getAttribute('data-step')); }
-      });
+    steps.forEach(function(btn){
+      btn.addEventListener('click', function(){ go(btn.getAttribute('data-step')); });
     });
     nodes.forEach(function(n){
       n.style.cursor='pointer';
@@ -3235,7 +3232,7 @@ export function pruneDeadFooterLinks(html: string): string {
     const pruned = footer.replace(/<a (?:class="[^"]*" )?href="#([^"]+)">[^<]*<\/a>/g, (a, id: string) =>
       body.includes(`id="${id}"`) ? a : "",
     );
-    return pruned.replace(/<div class="ds-footer-col">\s*<h4>[^<]*<\/h4>\s*<\/div>/g, "");
+    return pruned.replace(/<div class="ds-footer-col">\s*<h3>[^<]*<\/h3>\s*<\/div>/g, "");
   });
 }
 
@@ -3310,13 +3307,13 @@ ${needsHtmx ? `<script src="https://unpkg.com/htmx.org@2.0.4" defer></script>` :
 <body data-lean="${esc(spec.taste.aestheticLean)}" data-motion="${esc(spec.taste.motion)}" data-density="${esc(spec.taste.density)}" data-mood="${esc(spec.taste.colorMood)}" data-sitekind="${esc(spec.brief.siteKind)}" data-depth="${esc(depth)}"${paperFrame ? ` data-frame="paper-technical"` : ""}${atmosphere ? ` data-atmosphere="static"` : ""}${responsive ? ` data-responsive-performance="required"` : ""}${researchMeta}${motionData}>
 ${atmosphereLayer}
 <a class="ds-skip" href="#main">Skip to content</a>
-<p class="ds-sr">${esc(pageDescription)}</p>
 ${authoredSlot}
 ${spec.sections
   .filter((s) => s.layout === "nav")
   .map((s, i) => renderSection(s, i, spec, figures))
   .join("\n")}
 <main id="main">
+<p class="ds-sr">${esc(pageDescription)}</p>
 ${(() => {
   let pinned = false;
   return spec.sections
