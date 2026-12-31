@@ -1,4 +1,4 @@
-import type { ReceiptV1, RuleRegistry } from "@tell/schema";
+import type { ReceiptV1, RuleRegistry } from "@designproof/schema";
 import { canonicalizeJcs, sha256Hex } from "./jcs";
 import { hashRuleRegistry } from "./registry";
 

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { validateRulePack, MAX_PACK_BYTES } from "./validate";
-import type { RulePackManifest } from "@tell/schema";
+import type { RulePackManifest } from "@designproof/schema";
 
 /**
  * Secure rule-pack file loading boundary. Packs are untrusted JSON: enforce a

@@ -187,7 +187,7 @@ export const BenchFixture = z
     /** Rule ids this fixture plants (broken fixtures require >= 1). */
     plantedDefects: z.array(z.string().min(1)).default([]),
     notes: z.string().default(""),
-    /** SHA-256 over the deterministic fixture tree (see @tell/bench treeHash). */
+    /** SHA-256 over the deterministic fixture tree (see @designproof/bench treeHash). */
     contentHash: Sha256Hex,
   })
   .strict()
@@ -476,7 +476,7 @@ export const TeamMemoryOp = z
     opId: z.string().min(1).max(200),
     workspaceId: z.string().min(1).max(120),
     kind: TeamMemoryOpKind,
-    /** JCS-serialisable redacted payload (never secrets — validated by @tell/team). */
+    /** JCS-serialisable redacted payload (never secrets — validated by @designproof/team). */
     body: z.record(z.unknown()),
     author: z.string().min(1).max(200),
     occurredAt: z.string().datetime({ offset: true }),
@@ -689,7 +689,7 @@ export type RulePackFactValue = z.infer<typeof RulePackFactValue>;
 /**
  * Declarative, data-only predicate DSL. There is no code execution surface:
  * third-party detectors are JSON trees over allow-listed operators evaluated by
- * `@tell/sdk`. Unknown operators fail validation.
+ * `@designproof/sdk`. Unknown operators fail validation.
  */
 export type DeclarativePredicate =
   | { op: "always" }

@@ -1,4 +1,4 @@
-# @tell/budget — Cross-route variant budgeter (Phase 1)
+# @designproof/budget — Cross-route variant budgeter (Phase 1)
 
 Crawls declared routes and measures painted UI controls to enforce per-role
 visual-variant budgets.
@@ -21,7 +21,7 @@ visual-variant budgets.
 - **Nearest-canonical diffs:** non-canonical clusters report prop and class
   diffs against the nearest canonical variant in the same role.
 - **Artifacts:** Variant Tile Sheet PNG (`variants.tiles.png`) and B&W
-  silhouette (`variants.silhouette.png`) built with `@tell/probe`'s zlib codec.
+  silhouette (`variants.silhouette.png`) built with `@designproof/probe`'s zlib codec.
 
 ```bash
 designproof budget --url http://127.0.0.1:4173 --routes /,/pricing --out .designproof/budget

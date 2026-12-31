@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { RequirementGraph } from "@tell/schema";
+import { RequirementGraph } from "@designproof/schema";
 import {
   KitError,
   SAMPLE_PROJECT_TOKENS,

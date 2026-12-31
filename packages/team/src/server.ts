@@ -1,6 +1,6 @@
 import { timingSafeEqual, createHash } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import { TeamSyncResponse, type FeatureFlagMap, type RbacPolicy, type TeamSyncResponse as SyncResp } from "@tell/schema";
+import { TeamSyncResponse, type FeatureFlagMap, type RbacPolicy, type TeamSyncResponse as SyncResp } from "@designproof/schema";
 import { buildAuditArchiveManifest, verifyAuditArchiveManifest } from "./audit";
 import { resolveFeatureFlags, type FeatureFlagName } from "./flags";
 import { aggregateUsage, checkQuotas, ingestMeteringEvents, type MeteringIngestResult } from "./metering";

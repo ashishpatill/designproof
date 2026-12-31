@@ -1,7 +1,7 @@
 # Trusted proof & signing network (local protocol; hosted pieces need user infrastructure)
 
 **Status (2026-12-27):** the signing/verification protocol is implemented and
-locally validated in `@tell/trust` (`packages/trust`) + `@tell/bench` + CLI
+locally validated in `@designproof/trust` (`packages/trust`) + `@designproof/bench` + CLI
 `designproof trust ...`. No hosted verify service, public domain, Sigstore/Rekor
 network verification or live GitHub/GitLab run is claimed — those require
 user-provided infrastructure. The MCP catalog stays 11 tools.
@@ -23,7 +23,7 @@ user-provided infrastructure. The MCP catalog stays 11 tools.
    "trust me" flag.
 
 Trust is granted only when **all** checks pass (`verifyTrustedReplay` in
-`@tell/receipt` + policy checks in `@tell/trust`):
+`@designproof/receipt` + policy checks in `@designproof/trust`):
 
 - receipt integrity valid against the pinned registry;
 - replay statement matches the receipt's payload hash, registry sha, commit and
@@ -45,7 +45,7 @@ A valid receipt with **no** evidence is not an error: it stays self-attested.
 
 ## 2. Signing hooks
 
-- **Ed25519 keys (`@tell/trust` `keys.ts`).** `generateEd25519KeyPair()`,
+- **Ed25519 keys (`@designproof/trust` `keys.ts`).** `generateEd25519KeyPair()`,
   `keyIdFromPublicKey(pem)` (`ed25519:<sha256(spki-der)[:16]>`),
   `publicKeyFromPrivate(pem)`, `signBytesEd25519`, `verifyBytesEd25519`,
   `signCanonicalStatement` / `verifyCanonicalStatement`. No signing key ships in the

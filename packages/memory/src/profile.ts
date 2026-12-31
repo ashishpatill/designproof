@@ -4,7 +4,7 @@ import {
   UserDesignProfile,
   type TasteDimension,
   type TasteFactor,
-} from "@tell/schema";
+} from "@designproof/schema";
 
 /**
  * Bridge between the shipped `UserDesignProfile` (browser localStorage, v1)

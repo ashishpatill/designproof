@@ -3,46 +3,46 @@
   "compilerOptions": {
     "outDir": "dist",
     "paths": {
-      "@tell/schema": [
+      "@designproof/schema": [
         "../schema/src"
       ],
-      "@tell/budget": [
+      "@designproof/budget": [
         "../budget/src"
       ],
-      "@tell/probe": [
+      "@designproof/probe": [
         "../probe/src"
       ],
-      "@tell/receipt": [
+      "@designproof/receipt": [
         "../receipt/src"
       ],
-      "@tell/scan": [
+      "@designproof/scan": [
         "../scan/src"
       ],
-      "@tell/acl": [
+      "@designproof/acl": [
         "../acl/src"
       ],
-      "@tell/contract": [
+      "@designproof/contract": [
         "../contract/src"
       ],
-      "@tell/kit": [
+      "@designproof/kit": [
         "../kit/src"
       ],
-      "@tell/memory": [
+      "@designproof/memory": [
         "../memory/src"
       ],
-      "@tell/foundry": [
+      "@designproof/foundry": [
         "../foundry/src"
       ],
-      "@tell/trust": [
+      "@designproof/trust": [
         "../trust/src"
       ],
-      "@tell/bench": [
+      "@designproof/bench": [
         "../bench/src"
       ],
-      "@tell/team": [
+      "@designproof/team": [
         "../team/src"
       ],
-      "@tell/sdk": [
+      "@designproof/sdk": [
         "../sdk/src"
       ]
     }

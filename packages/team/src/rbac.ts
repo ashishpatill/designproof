@@ -1,5 +1,5 @@
-import { canonicalSha256 } from "@tell/receipt";
-import { RbacPolicy, type RbacPermission, type RbacPolicy as Policy, type RbacRoleName } from "@tell/schema";
+import { canonicalSha256 } from "@designproof/receipt";
+import { RbacPolicy, type RbacPermission, type RbacPolicy as Policy, type RbacRoleName } from "@designproof/schema";
 
 /**
  * SSO/RBAC policy config (default deny). Roles map to explicit permissions;

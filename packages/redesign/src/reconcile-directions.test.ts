@@ -5,15 +5,15 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { TellReport } from "@tell/schema";
+import { DesignProofReport } from "@designproof/schema";
 import { contrastRatio, parseColor } from "./color";
 import { reconcile, RECONCILE_DIRECTIONS } from "./reconcile";
 import { validateRestyleSheet } from "./validate";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
-const report = TellReport.parse(
-  JSON.parse(readFileSync(path.join(repoRoot, "fixtures/reports/tell-report.json"), "utf8")),
+const report = DesignProofReport.parse(
+  JSON.parse(readFileSync(path.join(repoRoot, "fixtures/reports/designproof-report.json"), "utf8")),
 );
 
 const ids = Object.keys(RECONCILE_DIRECTIONS);

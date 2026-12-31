@@ -1,5 +1,5 @@
 {
-  "name": "@tell/core",
+  "name": "@designproof/core",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -20,9 +20,9 @@
     "diagnose:fixture": "tsx src/scripts/diagnose-fixture.ts"
   },
   "dependencies": {
-    "@tell/redesign": "workspace:*",
-    "@tell/schema": "workspace:*",
-    "@tell/taste": "workspace:*",
+    "@designproof/redesign": "workspace:*",
+    "@designproof/schema": "workspace:*",
+    "@designproof/taste": "workspace:*",
     "playwright": "^1.49.1",
     "zod": "^3.24.1"
   },

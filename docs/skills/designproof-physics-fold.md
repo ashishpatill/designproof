@@ -1,4 +1,4 @@
-# tell-physics-fold
+# designproof-physics-fold
 
 DesignProof-owned pack stub for page-shape physics: fold, stack, settle, and crease-line reveals.
 

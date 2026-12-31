@@ -1,4 +1,4 @@
-# tell-audio-caption
+# designproof-audio-caption
 
 DesignProof-owned pack stub for optional demo voiceover and captions synced to the specimen seek clock.
 

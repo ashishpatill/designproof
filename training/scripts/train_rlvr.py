@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RLVR training with externally recomputed receipt rewards.
 
-The training rows carry verified rewards computed by @tell/foundry. Before any
+The training rows carry verified rewards computed by @designproof/foundry. Before any
 gradient step, this script re-verifies receipt hashes and the reward formula,
 refuses rows whose anti-hack audit did not pass, and scores every sampled
 completion with the external Node verifier (training/scripts/verify_rlvr_reward.mjs).

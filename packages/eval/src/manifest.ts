@@ -1,4 +1,4 @@
-import { EvalSuiteManifest, type EvalControlKind, type EvalSuiteManifest as EvalSuiteManifestType } from "@tell/schema";
+import { EvalSuiteManifest, type EvalControlKind, type EvalSuiteManifest as EvalSuiteManifestType } from "@designproof/schema";
 
 /** Parse and validate an eval suite manifest (DesignBench fixture manifest). */
 export function parseEvalSuite(input: unknown): EvalSuiteManifestType {

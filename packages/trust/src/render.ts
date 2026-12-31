@@ -5,8 +5,8 @@ import {
   type ReceiptV1,
   type StalenessReport,
   type VerifyPageData as VerifyPageDataT,
-} from "@tell/schema";
-import { ATTESTATION_LABEL_TEXT } from "@tell/receipt";
+} from "@designproof/schema";
+import { ATTESTATION_LABEL_TEXT } from "@designproof/receipt";
 import type { TrustedReceiptVerification } from "./replay";
 
 /**

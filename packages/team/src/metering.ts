@@ -4,7 +4,7 @@ import {
   type MeteringMetric,
   type MeteringPlan,
   type UsageAggregate,
-} from "@tell/schema";
+} from "@designproof/schema";
 
 /**
  * Usage metering schema + deterministic idempotent ledger. Duplicate

@@ -614,7 +614,7 @@ export interface RemoteProofVerifyState {
 }
 
 export const REMOTE_PROOF_VERIFY_REASON =
-  "Remote tell_proof_verify is not wired from the browser; this gate runs local swapTest + checkPreviewBudgets only.";
+  "Remote designproof_proof_verify is not wired from the browser; this gate runs local swapTest + checkPreviewBudgets only.";
 
 export interface RefinementProofResult {
   /** pass = swap + budgets ok; review = swap ok but budgets unmeasured; fail = either gate failed. */
@@ -622,7 +622,7 @@ export interface RefinementProofResult {
   swap: SwapTestResult;
   budgets: BudgetReport | null;
   reasons: string[];
-  /** Honest browser state: no MCP tell_proof_verify call is made. */
+  /** Honest browser state: no MCP designproof_proof_verify call is made. */
   remoteVerify: RemoteProofVerifyState;
 }
 

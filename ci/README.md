@@ -24,7 +24,7 @@ Everything in a trusted replay that needs someone else's infrastructure is marke
 
 ## What the templates do
 
-1. Install dependencies with the lockfile and build the CLI (`pnpm -F @tell/cli exec tsx src/cli.ts ...` or your published package).
+1. Install dependencies with the lockfile and build the CLI (`pnpm -F @designproof/cli exec tsx src/cli.ts ...` or your published package).
 2. Run `designproof verify --root . --receipt --json` on the **clean checkout** (add `--url <preview>` and required gates for runtime proof; receipts without verified evidence stay `PROVISIONAL`/`FAIL`).
 3. Create OIDC claims bound to the exact commit (`trust oidc-claims`).
 4. Sign the receipt's trusted-replay statement with the CI-held Ed25519 key (`trust sign-receipt`). The receipt itself stays `self-attested`; trust lives in the detached evidence.
@@ -36,26 +36,26 @@ Everything in a trusted replay that needs someone else's infrastructure is marke
 
 ```bash
 # 1. Generate a local test key (never commit it)
-pnpm -F @tell/cli exec tsx src/cli.ts trust keygen --out /tmp/dp-key.json
+pnpm -F @designproof/cli exec tsx src/cli.ts trust keygen --out /tmp/dp-key.json
 node -e "const k=require('/tmp/dp-key.json');require('fs').writeFileSync('/tmp/dp-public.pem',k.publicKeyPem)"
 
 # 2. Produce a receipt (use your own project root / flags)
-pnpm -F @tell/cli exec tsx src/cli.ts verify --root . --receipt --json > /tmp/dp-receipt.json
+pnpm -F @designproof/cli exec tsx src/cli.ts verify --root . --receipt --json > /tmp/dp-receipt.json
 
 # 3. Build OIDC-style claims and sign
-pnpm -F @tell/cli exec tsx src/cli.ts trust oidc-claims \
+pnpm -F @designproof/cli exec tsx src/cli.ts trust oidc-claims \
   --repo owner/your-repo --workflow-ref refs/heads/main --run-id 1 \
   --commit "$(git rev-parse HEAD)" --out /tmp/dp-oidc.json
-pnpm -F @tell/cli exec tsx src/cli.ts trust sign-receipt \
+pnpm -F @designproof/cli exec tsx src/cli.ts trust sign-receipt \
   --receipt /tmp/dp-receipt.json --key /tmp/dp-key.json --oidc /tmp/dp-oidc.json --out /tmp/dp-evidence.json
 
 # 4. Verify
-pnpm -F @tell/cli exec tsx src/cli.ts trust verify-trusted \
+pnpm -F @designproof/cli exec tsx src/cli.ts trust verify-trusted \
   --receipt /tmp/dp-receipt.json --evidence /tmp/dp-evidence.json \
   --public-key /tmp/dp-public.pem --at "$(date -u +%FT%TZ)"
 
 # 5. Render the PR comment
-pnpm -F @tell/cli exec tsx src/cli.ts trust comment \
+pnpm -F @designproof/cli exec tsx src/cli.ts trust comment \
   --receipt /tmp/dp-receipt.json --evidence /tmp/dp-evidence.json \
   --public-key /tmp/dp-public.pem \
   --verify-url "https://your-verify-host.example/verify/demo" --out /tmp/dp-comment.md

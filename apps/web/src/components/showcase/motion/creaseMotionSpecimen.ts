@@ -4,8 +4,8 @@ import type { MotionSpecimenSpec } from "./types";
  * Crease specimen motion — a stylized matchday loop composed for the
  * DesignProof motion gallery. Beats map 1:1 to band sections and are read
  * by the band CSS off --dp-t (normalized loop time).
- * Pack chips reference their movement kits by name only: tell-motion-timeline
- * drives the seek spine, tell-physics-fold shapes the settling sheet.
+ * Pack chips reference their movement kits by name only: designproof-motion-timeline
+ * drives the seek spine, designproof-physics-fold shapes the settling sheet.
  */
 export const creaseMotionSpecimen: MotionSpecimenSpec = {
   version: 1,
@@ -23,7 +23,7 @@ export const creaseMotionSpecimen: MotionSpecimenSpec = {
 };
 
 /** Pack chips named on the band (names only, nothing else is applied). */
-export const CREASE_MOTION_PACK_CHIPS = ["tell-motion-timeline", "tell-physics-fold"] as const;
+export const CREASE_MOTION_PACK_CHIPS = ["designproof-motion-timeline", "designproof-physics-fold"] as const;
 
 /** Normalized time the band paints when no transport is driving it. */
 export const CREASE_MOTION_STILL_T = 0.8;

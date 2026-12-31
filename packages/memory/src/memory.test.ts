@@ -30,7 +30,7 @@ import {
   buildSyncPayload,
   type RecentBuildLike,
 } from "./index";
-import { UserDesignProfile } from "@tell/schema";
+import { UserDesignProfile } from "@designproof/schema";
 import { sha256Hex } from "./util";
 
 const temps: string[] = [];

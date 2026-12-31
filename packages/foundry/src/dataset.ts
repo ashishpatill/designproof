@@ -12,8 +12,8 @@ import {
   type FoundryTier,
   type DiversityReport as DiversityReportType,
   type TierDecision as TierDecisionType,
-} from "@tell/schema";
-import { canonicalJson, canonicalSha256, sha256Hex } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, canonicalSha256, sha256Hex } from "@designproof/memory";
 import { redactEpisode, verifyEpisodeRedaction } from "./redaction.js";
 import { DEFAULT_BUCKETS, type FoundryBuckets, type ObjectStore, type ServerSideEncryption } from "./object-store.js";
 

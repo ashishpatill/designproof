@@ -11,7 +11,7 @@ import type {
   RoundingDepth,
   SiteKind,
   TypeWeight,
-} from "@tell/design-skills";
+} from "@designproof/design-skills";
 
 export type BusinessGoal = "leads" | "demos" | "trust" | "sales" | "activation";
 

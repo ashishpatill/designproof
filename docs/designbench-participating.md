@@ -31,7 +31,7 @@ You may use any stack. For each fixture:
    take the Jaccard index of the two finding-key sets (rule id + locator + instance
    signature), and report it as `determinismJaccard`.
 5. Run the receipt tamper pack: the harness generates 12 single-fault mutations of a
-   sealed receipt + pinned registry (`buildTamperPack` in `@tell/eval`). For each case
+   sealed receipt + pinned registry (`buildTamperPack` in `@designproof/eval`). For each case
    report `{caseId, rejected}` where `rejected` is true only if your verifier rejects
    the case **and** the expected error code is among its errors. A submission with no
    `tamperDecisions` fails the tamper gate.
@@ -69,7 +69,7 @@ The built-in agent's real output is the reference shape:
 
 ```bash
 pnpm install
-pnpm -F @tell/schema build && pnpm -F @tell/receipt build && pnpm -F @tell/trust build && pnpm -F @tell/eval build && pnpm -F @tell/bench build && pnpm -F @tell/cli build
+pnpm -F @designproof/schema build && pnpm -F @designproof/receipt build && pnpm -F @designproof/trust build && pnpm -F @designproof/eval build && pnpm -F @designproof/bench build && pnpm -F @designproof/cli build
 
 designproof bench score \
   --suite fixtures/v2/bench/suite.open.v1.json \

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { CapturePayload, DesignFingerprint } from "@tell/schema";
+import type { CapturePayload, DesignFingerprint } from "@designproof/schema";
 import {
   buildPageBrief,
   restyleWithGemini,
@@ -82,7 +82,7 @@ function makeFingerprint(overrides?: Partial<DesignFingerprint>): DesignFingerpr
 
 const GOOD_SHEET = [
   `@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap');`,
-  `:root { --tell-accent: #b95a31 !important; }`,
+  `:root { --designproof-accent: #b95a31 !important; }`,
   `body { background-color: #f4eee3 !important; color: #17140f !important; }`,
   `[data-tell-id="t1"] { font-family: Fraunces, serif !important; font-size: 64px !important; }`,
   `[data-tell-id="t2"] { border-radius: 10px !important; background-color: #b95a31 !important; color: #ffffff !important; }`,

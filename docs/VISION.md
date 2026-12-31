@@ -7,12 +7,12 @@ authority for strategy detail and history. For rules and workflow see
 
 ## 1. What DesignProof is
 
-**DesignProof** (formerly Tell Proof / Tell; internal package scope `@tell/*`) is the
+**DesignProof** (internal package scope `@designproof/*`) is the
 **independent design layer for coding agents**: a coding-agent plugin (MCP + CLI +
 skills) for intentional site and app design. Agents write code; DesignProof observes
 the rendered UI, names genericness and consistency drift, takes plain-English art
 direction, drafts reviewable patches, proves changes in isolation, and authors
-designs. **Humans approve — `tell_apply` never writes files.**
+designs. **Humans approve — `designproof_apply` never writes files.**
 
 Positioning: not another design generator or template marketplace. DesignProof is an
 independent **design assurance and learning layer** that audits any model's output,
@@ -94,7 +94,7 @@ commit?", and repeated sessions drift from the project's design decisions.
 - **Epistemic honesty over one score.** Verified proof, provisional estimates and
   taste judgments never merge into a single pass/fail gate; `not_run` required gates
   yield `PROVISIONAL`/HOLD; taste is contestable.
-- **Humans approve; nothing auto-applies.** `tell_apply` returns patch text only;
+- **Humans approve; nothing auto-applies.** `designproof_apply` returns patch text only;
   proof runs in a disposable checkout and reverts failures; merges are human.
 - **Contract-scoped, not one house style.** Rules bind to the project contract;
   unconventional compliant designs are valid controls; exceptions carry expiry.
@@ -124,23 +124,23 @@ commit?", and repeated sessions drift from the project's design decisions.
 ## 8. Current state — what is shipped vs validated vs planned vs external
 
 **Status legend:** **Shipped** = code in this checkout with tests; **Local
-working-tree validation** = landed locally with fixture-scale eval gates and
-uncommitted; **Planned** = designed in the Plan of Record, not built; **External**
+validation** = landed locally with fixture-scale eval gates and committed on
+`master`; **Planned** = designed in the Plan of Record, not built; **External**
 = requires user-provided infrastructure and is not claimed.
 
 | Phase | Scope | Status |
 |---|---|---|
-| Shipped core | Capture → diagnose → art-direct → repair → prove → author; 11 MCP tools (`tell_apply` patch text only); 21 detector types (13 genericness tells + 8 drift); 19-host compatibility catalog, plugin + CLI; Studio/showcase | **Shipped** (committed fixture report has 14 findings; live capture needs Playwright) |
-| Phase 0 | `@tell/schema` v2 additive types, `@tell/receipt`/`@tell/eval` skeletons, BIM-203 decision (single `tell_stage` dispatcher, catalog stays 11) | **Shipped (local)** |
-| Phase 1 | Contract compiler, 12-rule static scanner, 3-viewport runtime probe, variant budgeter, 23 pinned receipt rules, `designproof` CLI + hooks/CI templates, eval v1 | **Local working-tree validation** (`pnpm eval:gate`) |
-| Phase 2 | State/environment matrix, 8 Agent-UI rules, headed motion QA, Accessibility Evidence Vault, mockup parity beta, 15-rule Phase 2 registry | **Local working-tree validation** (`pnpm eval:gate:phase2`) |
-| Phase 3 | Adaptive Creative Loop v1, Design Memory/Genome, Project Design Kit, 5 grammar packs, native theme bindings, `tell_stage` CLI, component certification | **Local working-tree validation** (`pnpm eval:gate:phase3`; simulated pilot, no device runs) |
-| Phase 4 | Design Data Foundry (consent/redaction/sync/B2 adapter), dataset tiers, Skill Intelligence, reward/planner/repair/RLVR datasets, deterministic ablation, external GPU scripts | **Local working-tree validation** (`pnpm eval:gate:phase4`, 41/41; no live B2 upload, no GPU training) |
-| Phase 5 | DesignBench open suite/scoring/leaderboard, Ed25519/OIDC/DSSE trusted-replay protocol, badges/PR comment/local `/verify`, team/SDK scaffolding, CI templates | **Local working-tree validation** (`pnpm eval:gate:phase5`, 65/65; fixture-scale, one real built-in agent) |
-| External / remaining | Hosted domain + leaderboard/submission intake, hosted verify/team/catalogue services, real IdP/DB/billing, Sigstore/OIDC network verification, live CI execution, live B2 upload + catalog, GPU/LLM training + human preference audit, human design studies, native simulator execution, MCP Apps host, registering `tell_stage` in MCP | **External — not executed, not claimed** |
+| Shipped core | Capture → diagnose → art-direct → repair → prove → author; 11 MCP tools (`designproof_apply` patch text only); 21 detector types (13 genericness tells + 8 drift); 19-host compatibility catalog, plugin + CLI; Studio/showcase | **Shipped** (committed fixture report has 14 findings; live capture needs Playwright) |
+| Phase 0 | `@designproof/schema` v2 additive types, `@designproof/receipt`/`@designproof/eval` skeletons, BIM-203 decision (single `designproof_stage` dispatcher, catalog stays 11) | **Shipped (local)** |
+| Phase 1 | Contract compiler, 12-rule static scanner, 3-viewport runtime probe, variant budgeter, 23 pinned receipt rules, `designproof` CLI + hooks/CI templates, eval v1 | **Local validation (committed)** (`pnpm eval:gate`) |
+| Phase 2 | State/environment matrix, 8 Agent-UI rules, headed motion QA, Accessibility Evidence Vault, mockup parity beta, 15-rule Phase 2 registry | **Local validation (committed)** (`pnpm eval:gate:phase2`) |
+| Phase 3 | Adaptive Creative Loop v1, Design Memory/Genome, Project Design Kit, 5 grammar packs, native theme bindings, `designproof_stage` CLI, component certification | **Local validation (committed)** (`pnpm eval:gate:phase3`; simulated pilot, no device runs) |
+| Phase 4 | Design Data Foundry (consent/redaction/sync/B2 adapter), dataset tiers, Skill Intelligence, reward/planner/repair/RLVR datasets, deterministic ablation, external GPU scripts | **Local validation (committed)** (`pnpm eval:gate:phase4`, 41/41; no live B2 upload, no GPU training) |
+| Phase 5 | DesignBench open suite/scoring/leaderboard, Ed25519/OIDC/DSSE trusted-replay protocol, badges/PR comment/local `/verify`, team/SDK scaffolding, CI templates | **Local validation (committed)** (`pnpm eval:gate:phase5`, 65/65; fixture-scale, one real built-in agent) |
+| External / remaining | Hosted domain + leaderboard/submission intake, hosted verify/team/catalogue services, real IdP/DB/billing, Sigstore/OIDC network verification, live CI execution, live B2 upload + catalog, GPU/LLM training + human preference audit, human design studies, native simulator execution, MCP Apps host, registering `designproof_stage` in MCP | **External — not executed, not claimed** |
 
-Phases 0–5 are **locally validated in the working tree with fixture-scale evidence and
-are uncommitted**. The MCP catalog remains **11 tools** (accepted Phase 0 decision;
+Phases 0–5 are **locally validated with fixture-scale evidence and committed on
+`master`**. The MCP catalog remains **11 tools** (accepted Phase 0 decision;
 BIM-203). Details and full phase records: [`plans/README.md`](./plans/README.md#phase-0-record-2026-12-27).
 
 ## 9. Measurable goals

@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { DesignEpisodeV1, type DesignEpisodeV1 as FoundryEpisode } from "@tell/schema";
+import { DesignEpisodeV1, type DesignEpisodeV1 as FoundryEpisode } from "@designproof/schema";
 
 export const FIXTURE_ROOT = join(process.cwd(), "fixtures/v2/foundry");
 export const FIXTURE_CREATED_AT = "2026-12-27T00:00:00.000Z";

@@ -8,7 +8,7 @@ import {
   launchChromium,
   ProbeError,
   type RgbaImage,
-} from "@tell/probe";
+} from "@designproof/probe";
 import { clusterControls, type BudgetReport, type ControlCluster } from "./cluster";
 import { extractControlsInPage, DEFAULT_BUDGETS, type PaintedControl } from "./extract";
 import { discoverRoutes } from "./routes";

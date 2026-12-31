@@ -1,7 +1,7 @@
 // Guards the white-on-cream seam bug: dark-capture light text must flip to ink on
 // editorial paper, including unsampled class rules and role=other nodes.
 import { describe, expect, it } from "vitest";
-import type { CapturePayload, DesignFingerprint } from "@tell/schema";
+import type { CapturePayload, DesignFingerprint } from "@designproof/schema";
 import { contrastRatio } from "./color";
 import { DIRECTIONS } from "./directions";
 import { buildRestylePlan, emitRestyleCss } from "./restyle";

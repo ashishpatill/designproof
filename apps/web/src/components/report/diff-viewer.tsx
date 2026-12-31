@@ -1,7 +1,7 @@
 "use client";
 
 import { Clipboard, GitPullRequest, Loader2, ShieldCheck } from "lucide-react";
-import type { RedesignProposal } from "@tell/schema";
+import type { RedesignProposal } from "@designproof/schema";
 import type { DraftState, ProofState, SourceContext } from "@/components/report/types";
 
 export function DiffViewer({

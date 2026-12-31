@@ -1,6 +1,6 @@
 "use client";
 
-import type { Reconciliation } from "@tell/schema";
+import type { Reconciliation } from "@designproof/schema";
 import { AxisBar } from "@/components/report/axis-bar";
 
 const BAND_COPY: Record<string, string> = {

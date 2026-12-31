@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { canonicalSha256 } from "@tell/receipt";
-import { BenchSuiteManifest, type BenchSuiteManifest as Suite } from "@tell/schema";
+import { canonicalSha256 } from "@designproof/receipt";
+import { BenchSuiteManifest, type BenchSuiteManifest as Suite } from "@designproof/schema";
 import { treeHash } from "./tree";
 
 /**

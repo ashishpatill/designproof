@@ -1,4 +1,4 @@
-import { canonicalSha256 } from "@tell/receipt";
+import { canonicalSha256 } from "@designproof/receipt";
 import {
   TeamMemoryOp,
   TeamSyncRequest,
@@ -7,7 +7,7 @@ import {
   type TeamSyncConflict,
   type TeamSyncRequest as SyncRequest,
   type TeamSyncResponse as SyncResponse,
-} from "@tell/schema";
+} from "@designproof/schema";
 
 /**
  * Team Design Memory sync protocol (local-first, append-only).

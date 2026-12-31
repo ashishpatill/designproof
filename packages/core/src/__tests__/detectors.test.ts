@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it, expect } from "vitest";
-import { CapturePayload } from "@tell/schema";
+import { CapturePayload } from "@designproof/schema";
 import { buildFingerprint } from "../fingerprint/build-fingerprint";
 import { detectFindings } from "../detectors";
 

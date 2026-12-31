@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Short starter before any `tell_design_from_features` / redesign call: inventory the
+Short starter before any `designproof_design_from_features` / redesign call: inventory the
 subject, write one sentence of intent, then pick from a small DesignProof-owned
 direction shortlist instead of defaulting to a house style. The loop variant adds
 imagery and the hand-off to measurement.

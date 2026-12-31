@@ -171,7 +171,7 @@ describe("requireHostedGenerationAccess", () => {
       method: "POST",
       headers: {
         "x-forwarded-for": "203.0.113.7",
-        "x-tell-gemini-key": "byok-key",
+        "x-designproof-gemini-key": "byok-key",
       },
       body: "{}",
     });
@@ -192,7 +192,7 @@ describe("requireHostedGenerationAccess", () => {
     const exec = seededExecutor({ usage: {} });
     const req = new Request("https://designproof.example/api/redesign", {
       method: "POST",
-      headers: { "x-forwarded-for": "203.0.113.7", "x-tell-gemini-key": "resold-key" },
+      headers: { "x-forwarded-for": "203.0.113.7", "x-designproof-gemini-key": "resold-key" },
       body: "{}",
     });
     const res = await requireHostedGenerationAccess(req, { executor: exec, getSession: signedIn, now: NOW });

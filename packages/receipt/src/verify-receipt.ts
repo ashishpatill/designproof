@@ -4,7 +4,7 @@ import {
   type ReceiptV1 as ReceiptV1Type,
   type ReceiptVerdictStatus,
   type VerdictCap,
-} from "@tell/schema";
+} from "@designproof/schema";
 import { canonicalSha256 } from "./jcs";
 import {
   computeReceiptVerdict,

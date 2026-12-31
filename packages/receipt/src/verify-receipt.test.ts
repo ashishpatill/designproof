@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { ReceiptV1 as ReceiptV1Type, RuleRegistry } from "@tell/schema";
+import type { ReceiptV1 as ReceiptV1Type, RuleRegistry } from "@designproof/schema";
 import {
   canonicalSha256,
   hashRuleRegistry,

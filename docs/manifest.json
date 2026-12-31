@@ -51,8 +51,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": ".cursor/skills/tell-audio-caption/SKILL.md",
-      "title": "tell-audio-caption",
+      "path": ".cursor/skills/designproof-audio-caption/SKILL.md",
+      "title": "designproof-audio-caption",
       "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
       "audience": [
         "coding-agent",
@@ -63,8 +63,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": ".cursor/skills/tell-motion-timeline/SKILL.md",
-      "title": "tell-motion-timeline",
+      "path": ".cursor/skills/designproof-motion-timeline/SKILL.md",
+      "title": "designproof-motion-timeline",
       "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
       "audience": [
         "coding-agent",
@@ -75,8 +75,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": ".cursor/skills/tell-physics-fold/SKILL.md",
-      "title": "tell-physics-fold",
+      "path": ".cursor/skills/designproof-physics-fold/SKILL.md",
+      "title": "designproof-physics-fold",
       "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
       "audience": [
         "coding-agent",
@@ -87,8 +87,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": ".cursor/skills/tell-proof-verify/SKILL.md",
-      "title": "Tell Proof verify workflow",
+      "path": ".cursor/skills/designproof-proof-verify/SKILL.md",
+      "title": "DesignProof verify workflow",
       "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
       "audience": [
         "coding-agent",
@@ -99,8 +99,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": ".cursor/skills/tell-render-ship/SKILL.md",
-      "title": "tell-render-ship",
+      "path": ".cursor/skills/designproof-render-ship/SKILL.md",
+      "title": "designproof-render-ship",
       "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
       "audience": [
         "coding-agent",
@@ -111,8 +111,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": ".cursor/skills/tell-shader-band/SKILL.md",
-      "title": "tell-shader-band",
+      "path": ".cursor/skills/designproof-shader-band/SKILL.md",
+      "title": "designproof-shader-band",
       "purpose": "DesignProof runtime agent skill (SKILL.md with frontmatter and procedure).",
       "audience": [
         "coding-agent",
@@ -232,7 +232,7 @@
     },
     {
       "path": "docs/01_DESIGN_SYSTEM.md",
-      "title": "DesignProof (formerly Tell) \u2014 Design System",
+      "title": "DesignProof \u2014 Design System",
       "purpose": "Print-Atelier design system, tokens, components and dogfood checklist.",
       "audience": [
         "coding-agent",
@@ -276,7 +276,7 @@
     },
     {
       "path": "docs/DEPLOY-VULTR.md",
-      "title": "Deploy Tell capture backend on Vultr",
+      "title": "Deploy DesignProof capture backend on Vultr",
       "purpose": "Vultr capture-backend deployment guide.",
       "audience": [
         "maintainer",
@@ -288,7 +288,7 @@
     },
     {
       "path": "docs/DEPLOY.md",
-      "title": "Deploy Tell",
+      "title": "Deploy DesignProof",
       "purpose": "Hybrid Vercel + Render/Docker/Vultr deployment and secrets handling.",
       "audience": [
         "maintainer",
@@ -455,7 +455,7 @@
     },
     {
       "path": "docs/features/rule-packs-sdk.md",
-      "title": "Third-party rule packs & detector SDK (`@tell/sdk`)",
+      "title": "Third-party rule packs & detector SDK (`@designproof/sdk`)",
       "purpose": "Feature deep-dive with code areas, status labels and honest limits.",
       "audience": [
         "coding-agent",
@@ -767,8 +767,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": "docs/skills/tell-audio-caption.md",
-      "title": "tell-audio-caption",
+      "path": "docs/skills/designproof-audio-caption.md",
+      "title": "designproof-audio-caption",
       "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
       "audience": [
         "coding-agent",
@@ -779,8 +779,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": "docs/skills/tell-motion-timeline.md",
-      "title": "tell-motion-timeline",
+      "path": "docs/skills/designproof-motion-timeline.md",
+      "title": "designproof-motion-timeline",
       "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
       "audience": [
         "coding-agent",
@@ -791,8 +791,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": "docs/skills/tell-physics-fold.md",
-      "title": "tell-physics-fold",
+      "path": "docs/skills/designproof-physics-fold.md",
+      "title": "designproof-physics-fold",
       "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
       "audience": [
         "coding-agent",
@@ -803,8 +803,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": "docs/skills/tell-render-ship.md",
-      "title": "tell-render-ship",
+      "path": "docs/skills/designproof-render-ship.md",
+      "title": "designproof-render-ship",
       "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
       "audience": [
         "coding-agent",
@@ -815,8 +815,8 @@
       "lastVerified": "2026-12-30"
     },
     {
-      "path": "docs/skills/tell-shader-band.md",
-      "title": "tell-shader-band",
+      "path": "docs/skills/designproof-shader-band.md",
+      "title": "designproof-shader-band",
       "purpose": "DesignProof-owned skill stub (planning doc, not a runtime skill).",
       "audience": [
         "coding-agent",
@@ -852,7 +852,7 @@
     },
     {
       "path": "fixtures/corpus/README.md",
-      "title": "Tell Proof \u2014 Open Detector Corpus",
+      "title": "DesignProof \u2014 Open Detector Corpus",
       "purpose": "Open detector corpus scope and regeneration notes.",
       "audience": [
         "maintainer",
@@ -939,7 +939,7 @@
     },
     {
       "path": "packages/budget/README.md",
-      "title": "@tell/budget \u2014 Cross-route variant budgeter (Phase 1)",
+      "title": "@designproof/budget \u2014 Cross-route variant budgeter (Phase 1)",
       "purpose": "Package README: purpose, API surface, checks and honest limits.",
       "audience": [
         "coding-agent",
@@ -951,7 +951,7 @@
     },
     {
       "path": "packages/contract/README.md",
-      "title": "@tell/contract \u2014 Design contract compiler (Phase 1)",
+      "title": "@designproof/contract \u2014 Design contract compiler (Phase 1)",
       "purpose": "Package README: purpose, API surface, checks and honest limits.",
       "audience": [
         "coding-agent",
@@ -963,7 +963,7 @@
     },
     {
       "path": "packages/eval/README.md",
-      "title": "@tell/eval \u2014 Eval v1 harness (Phase 1)",
+      "title": "@designproof/eval \u2014 Eval v1 harness (Phase 1)",
       "purpose": "Package README: purpose, API surface, checks and honest limits.",
       "audience": [
         "coding-agent",
@@ -975,7 +975,7 @@
     },
     {
       "path": "packages/probe/README.md",
-      "title": "@tell/probe \u2014 Multi-viewport runtime probe (Phase 1)",
+      "title": "@designproof/probe \u2014 Multi-viewport runtime probe (Phase 1)",
       "purpose": "Package README: purpose, API surface, checks and honest limits.",
       "audience": [
         "coding-agent",
@@ -987,7 +987,7 @@
     },
     {
       "path": "packages/receipt/README.md",
-      "title": "@tell/receipt \u2014 Receipt v1 verifier (Phase 1)",
+      "title": "@designproof/receipt \u2014 Receipt v1 verifier (Phase 1)",
       "purpose": "Package README: purpose, API surface, checks and honest limits.",
       "audience": [
         "coding-agent",
@@ -999,7 +999,7 @@
     },
     {
       "path": "packages/scan/README.md",
-      "title": "@tell/scan \u2014 Static design-contract scanner (Phase 1)",
+      "title": "@designproof/scan \u2014 Static design-contract scanner (Phase 1)",
       "purpose": "Package README: purpose, API surface, checks and honest limits.",
       "audience": [
         "coding-agent",

@@ -1,7 +1,7 @@
 # DesignProof 2.0 — Strategy & Delivery Plan
 
 Status: Plan of record — approved direction 2026-12-27; implementation not started; phases gated by exit criteria.
-Scope: DesignProof (formerly Tell Proof), repo `ashishpatill/designproof`.
+Scope: DesignProof, repo `ashishpatill/designproof`.
 Companion: `2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md`.
 
 ---
@@ -28,11 +28,11 @@ The attached research briefs describe the right *next layer* — a deterministic
 |---|---|
 | **Full design loop** | Capture, 21 detectors (13 genericness tells + 8 drift), taste verdicts, art direction, source-grounded patches, disposable proof checkout with recapture/revert, Studio authoring |
 | **Rendered composition evidence** | Frame/fold tells (`TitleOnFold`, `MobileFirstScreen`, `FrameGutter`, `BlankStretch`) with screenshot-region evidence |
-| **Proof sandbox & scenario matrix** | `tell_proof_verify` (patch + preview modes), before/after scores, banned tells, regression signals, bounded critique (3 rounds × 3 fixes), matrix across route × viewport × theme × interaction × auth |
+| **Proof sandbox & scenario matrix** | `designproof_proof_verify` (patch + preview modes), before/after scores, banned tells, regression signals, bounded critique (3 rounds × 3 fixes), matrix across route × viewport × theme × interaction × auth |
 | **Dated tells registry** | Every tell has status, dated provenance, enforcement truth (`enforcedInProof`), and fix *procedures* (not recipes) |
 | **Authoring & craft** | 18–19 offerings, site-kind routing, staged 8-stage primitives, named themes, swap test, motion review, preview performance budgets, 50+ craft skills |
-| **Agent distribution** | 11 typed MCP tools, `tell` CLI, Cursor + Codex plugins, 19-host compatibility catalog, in-repo hooks |
-| **Honest stance** | `tell_apply` never writes files; human approval; local CI; explicit "not a replacement for functional/a11y/security testing" |
+| **Agent distribution** | 11 typed MCP tools, `designproof` CLI, Cursor + Codex plugins, 19-host compatibility catalog, in-repo hooks |
+| **Honest stance** | `designproof_apply` never writes files; human approval; local CI; explicit "not a replacement for functional/a11y/security testing" |
 
 **Where DesignProof is behind:** edit-time/Stop enforcement, source-level design-system contracts, provenance-validated `DESIGN.md`/DTCG, signed receipts and meta-validation, stateful runtime probing, motion evidence, cross-route variant budgets, planted-defect evaluation, persistent design memory, native platforms, and separation of proof from taste in the verdict model.
 
@@ -165,7 +165,7 @@ Initial scope: ship **24–30 high-confidence deterministic rules** in Phase 1, 
 
 ## 7. Architecture & trust model
 
-Keep the pnpm monorepo and `@tell/*` internal scope; do **not** create a parallel `@designproof/*` universe. Expose product as DesignProof with a `designproof` CLI (`tell` alias) and keep `tell_*` MCP tools compatible.
+Keep the pnpm monorepo under the `@designproof/*` internal scope. Expose the product as DesignProof with a `designproof` CLI and `designproof_*` MCP tools.
 
 ```text
 packages/schema      ← extend: tiers, severities, receipt v1, contract, grammar, eval manifest
@@ -209,7 +209,7 @@ contract.lock.json + bundle.<grammar>.json   (provenance + hashes)
 - Local hooks give fast feedback and are **not** tamper-proof: store hook loop state outside the repo (not `.designproof/` inside working tree as in the attached draft code); treat local receipts as self-attested.
 - Trusted receipts come from re-running a pinned CLI/action in clean environment and signing with CI/OIDC keys; receipts stale when code/contract changes.
 - Contract/allowlist changes versioned and human-reviewed; inline ignores rejected unless declared in contract with rationale and expiry.
-- MCP surface small: upgrade `tell_proof_verify` to full verify returning a receipt; add `tell_contract`, `tell_verify`, `tell_memory` (catalog change requires schema + drift guard + docs in same PR). Staged flow via dispatcher if BIM-203 proceeds.
+- MCP surface small: upgrade `designproof_proof_verify` to full verify returning a receipt; add `designproof_contract`, `designproof_verify`, `designproof_memory` (catalog change requires schema + drift guard + docs in same PR). Staged flow via dispatcher if BIM-203 proceeds.
 - Model independence: taste providers pluggable; no mandatory Gemini; every LLM output advisory and human-overrulable.
 
 ---
@@ -219,7 +219,7 @@ contract.lock.json + bundle.<grammar>.json   (provenance + hashes)
 | Phase | Scope | Exit gate |
 |---|---|---|
 | **0 — Foundation** (1–2 wks) | Naming/brand consolidation, schema v2, registry skeleton, receipt fixture, eval fixture baseline, hooks and DTCG spikes | Existing 734 tests green; sample receipt passes `verify-receipt`; tamper cases rejected; BIM-203 decision recorded |
-| **1 — Proof core** (4–6 wks) | P0: contract compiler, ~24–30 rules (static+probe+budget), receipts, CLI, PostToolUse + Stop hooks, pre-commit, GitHub Action, eval v1, integrate `tell_proof_verify`; fix-bearing diagnostics | Precision ≥98% (target 99%), P0 recall 100% goal/≥98 floor, 0 control FPs, TDR ≥97%, tamper 10/10, determinism J=1.0; verify ≤20s on fixture; contract tamper 0 |
+| **1 — Proof core** (4–6 wks) | P0: contract compiler, ~24–30 rules (static+probe+budget), receipts, CLI, PostToolUse + Stop hooks, pre-commit, GitHub Action, eval v1, integrate `designproof_proof_verify`; fix-bearing diagnostics | Precision ≥98% (target 99%), P0 recall 100% goal/≥98 floor, 0 control FPs, TDR ≥97%, tamper 10/10, determinism J=1.0; verify ≤20s on fixture; contract tamper 0 |
 | **2 — Stateful assurance** (4–6 wks) | P1: state/environment matrix, Agent-UI grammar + streaming fixture, headed DPR-2 motion lane, accessibility evidence pack, mockup parity beta, receipt UI polish | State/agent/motion fixtures pass; headed CI certifies motion; EAA/ADA evidence export works; every new rule has ≥2 positives + ≥1 decoy; `not_run` gates yield PROVISIONAL |
 | **3 — Memory & platforms** (6–8 wks) | P2: Design Genome/Memory + anti-rut, grammar packs + single-playbook bundles, content/asset integrity, native lane (RN first, then Flutter/SwiftUI/Compose), staged flow with receipts, component certification | Same contract across web + one native target; pilot shows reduced direction repetition and design-system bypass; automatic hook invocation = 100% post-install |
 | **4 — Standard & network** (ongoing) | P3: public DesignBench + leaderboard + State of AI-Built UI report; hosted trusted replay/signing, public verifier, badge, PR bot/MCP Apps, team memory sync, SSO/audit; SDK/rule packs | External repos adopt `designproof verify`; benchmark reproducible; paying teams; category citations |
@@ -248,7 +248,7 @@ Sizing assumes 1–2 focused engineers for Phases 0–2 and 2–3 for Phases 1�
 5. **Hooks/CI as default, MCP as convenience.** Agents skip optional skills ~56% of the time.
 6. **Integrate standards, don't re-invent them.** Import/export Google `design.md` and DTCG 2025.10; wrap axe-core; verify above linters and generators.
 7. **Don't copy the attached code verbatim.** Its probes use fixed `waitForTimeout` calls and unverified heuristics; its DTCG shape needs validation. Add network-isolated probes, deterministic event waits, `not_run ⇒ HOLD`, strict rule admission; start with 24–30 rules.
-8. **Right-size interface and brand.** One DesignProof brand, `designproof` CLI with `tell` alias, keep `@tell/*` internals, small MCP surface; staged flow via dispatcher unless BIM-203 decides otherwise.
+8. **Right-size interface and brand.** One DesignProof brand, `designproof` CLI, `@designproof/*` internals, small MCP surface; staged flow via dispatcher unless BIM-203 decides otherwise.
 9. **Add the category flywheel.** Open DesignBench/leaderboard and "Verified" component badges are first-of-their-kind distribution and trust assets.
 10. **Explicit uplift, not another generator.** DesignProof wins by auditing any model's output independently.
 
@@ -269,8 +269,8 @@ Sizing assumes 1–2 focused engineers for Phases 0–2 and 2–3 for Phases 1�
 ## 12. Decisions needed
 
 1. **Approve the reframe** — independent design assurance / proof + memory layer.
-2. **BIM-203** — staged 8-stage authoring flow with single `tell_stage` dispatcher and receipts per stage (recommended) vs 19-tool catalog.
-3. **Naming & compatibility** — `designproof` CLI with `tell` alias; DesignProof-only user-facing docs; keep `tell_*` MCP names with compatibility aliases.
+2. **BIM-203** — staged 8-stage authoring flow with single `designproof_stage` dispatcher and receipts per stage (recommended) vs 19-tool catalog.
+3. **Naming & compatibility** — `designproof` CLI; DesignProof-only user-facing docs; `designproof_*` MCP names.
 4. **Initial ICP** — AI-native product teams/design engineers first; then agencies and builders via report/badge distribution.
 5. **Open-core boundary** — MIT core/CLI/verifier + paid hosted trusted signing/replay, team Design Memory, audit archive, SSO; open DesignBench from day one.
 6. **Native order** — React Native/Expo → Flutter → SwiftUI/Compose.

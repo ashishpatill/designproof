@@ -6,7 +6,7 @@ public leaderboard, a public domain or a hosted report site **requires user-prov
 infrastructure** (see the matrix at the bottom); nothing here claims external
 adoption, submissions or a public release.
 
-Packages: `@tell/bench` (`packages/bench`), `@tell/eval` Phase 5
+Packages: `@designproof/bench` (`packages/bench`), `@designproof/eval` Phase 5
 (`packages/eval/src/phase5.ts`), CLI `designproof bench ...` (`packages/cli/src/dp.phase5.ts`),
 schema in `packages/schema/src/phase5.ts`, fixtures in `fixtures/v2/bench/`.
 
@@ -22,7 +22,7 @@ schema in `packages/schema/src/phase5.ts`, fixtures in `fixtures/v2/bench/`.
 | `fixtures/v2/bench/state-of-ai-ui.v1.{md,json}` | "State of AI-Built UI" report generator output (period fixture). |
 | `fixtures/v2/bench/holdout.sealed.v1.json` | Private-holdout commitments + AES-256-GCM ciphertext rows; plaintext/passphrase are custodian-held and absent from the repo. |
 
-Regenerate with `pnpm -F @tell/bench build && pnpm bench:generate` (runs the real
+Regenerate with `pnpm -F @designproof/bench build && pnpm bench:generate` (runs the real
 engine on the open fixtures, ~40 s). `pnpm eval:gate:phase5` verifies committed
 hashes, score reproducibility and one live `clean` fixture run.
 
@@ -85,7 +85,7 @@ metrics + gates, so reruns are bit-identical.
 probes `reportId = bench-report-<sha256(suiteSha256 + receipt.payloadHash)[:16]>`
 and attaches `attestation`:
 `self-attested-local` (no evidence/no trusted keys) or `trusted-ci-oidc` (evidence
-passed trusted verification under `@tell/trust`). A receipt is never labelled trusted
+passed trusted verification under `@designproof/trust`). A receipt is never labelled trusted
 on its own — trust comes solely from the detached signed replay statement.
 
 `verifyBenchReport` re-parses the report schema, verifies the receipt against the
@@ -146,7 +146,7 @@ holdout must be stored/hosted by the custodian (requires user-provided infrastru
 
 ```bash
 pnpm install
-pnpm -F @tell/schema build && pnpm -F @tell/receipt build && pnpm -F @tell/trust build && pnpm -F @tell/eval build && pnpm -F @tell/bench build && pnpm -F @tell/cli build
+pnpm -F @designproof/schema build && pnpm -F @designproof/receipt build && pnpm -F @designproof/trust build && pnpm -F @designproof/eval build && pnpm -F @designproof/bench build && pnpm -F @designproof/cli build
 
 designproof bench verify-suite --suite fixtures/v2/bench/suite.open.v1.json --repo .
 designproof bench score --suite fixtures/v2/bench/suite.open.v1.json --submission fixtures/v2/bench/submission.designproof.reference.json

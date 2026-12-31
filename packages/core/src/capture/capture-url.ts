@@ -8,7 +8,7 @@ import {
   type ColorTheme,
   type InteractionState,
   type ViewportPreset,
-} from "@tell/schema";
+} from "@designproof/schema";
 import { CAPTURE_VIEWPORT_PRESETS, SECONDARY_VIEWPORT_PRESETS } from "./viewports";
 
 export type CaptureUrlOptions = {
@@ -22,12 +22,12 @@ export type CaptureUrlOptions = {
   interaction?: InteractionState;
   /**
    * Auth role for this capture. `authenticated` requires a Playwright storage state
-   * via `storageState` or `TELL_AUTH_STORAGE_STATE`.
+   * via `storageState` or `DESIGNPROOF_AUTH_STORAGE_STATE`.
    */
   authRole?: AuthRole;
   /**
    * Playwright storage-state path (or inline object) used when `authRole` is `authenticated`.
-   * Falls back to `TELL_AUTH_STORAGE_STATE` when omitted.
+   * Falls back to `DESIGNPROOF_AUTH_STORAGE_STATE` when omitted.
    */
   storageState?: string | { cookies: unknown[]; origins: unknown[] };
 };
@@ -52,12 +52,12 @@ export function resolveAuthStorageState(
     return options.storageState;
   }
 
-  const fromEnv = process.env.TELL_AUTH_STORAGE_STATE?.trim();
+  const fromEnv = process.env.DESIGNPROOF_AUTH_STORAGE_STATE?.trim();
   if (fromEnv) {
     const path = resolve(fromEnv);
     if (!existsSync(path)) {
       throw new Error(
-        `Authenticated capture: TELL_AUTH_STORAGE_STATE points to a missing file: ${path}`,
+        `Authenticated capture: DESIGNPROOF_AUTH_STORAGE_STATE points to a missing file: ${path}`,
       );
     }
     return path;
@@ -65,7 +65,7 @@ export function resolveAuthStorageState(
 
   throw new Error(
     "Authenticated capture requires a Playwright storage state. " +
-      "Pass CaptureUrlOptions.storageState or set TELL_AUTH_STORAGE_STATE to a storageState JSON path " +
+      "Pass CaptureUrlOptions.storageState or set DESIGNPROOF_AUTH_STORAGE_STATE to a storageState JSON path " +
       "(see fixtures/generic-app/auth-storage.json and pnpm auth:fixture).",
   );
 }
@@ -107,7 +107,7 @@ const MAX_SNAPSHOT = 2_600_000;
 /**
  * Measures the first screen as a reader sees it (no image decoding). Runs as an
  * expression string so tsx/esbuild's `__name` helper never leaks into the page.
- * Shape must stay in sync with `FirstFold` in @tell/schema.
+ * Shape must stay in sync with `FirstFold` in @designproof/schema.
  */
 const FOLD_PROBE_SOURCE = `(() => {
   const vh = window.innerHeight;

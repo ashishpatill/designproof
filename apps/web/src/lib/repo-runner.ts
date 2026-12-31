@@ -121,7 +121,7 @@ async function pathExists(p: string): Promise<boolean> {
 
 /** Restore a proof patch left behind by a browser refresh or server restart. */
 async function restoreStrandedProofPatch(job: SetupJob, repoDir: string): Promise<void> {
-  const marker = path.join(repoDir, ".git", "tell-proof.patch");
+  const marker = path.join(repoDir, ".git", "designproof.patch");
   if (!(await pathExists(marker))) return;
   const patch = await fs.readFile(marker, "utf8");
   await new Promise<void>((resolve, reject) => {
@@ -461,7 +461,7 @@ function killPrevious() {
 
 async function runPipeline(job: SetupJob, cloneUrl: string) {
   try {
-    const baseDir = path.join(os.tmpdir(), "tell-repos");
+    const baseDir = path.join(os.tmpdir(), "designproof-repos");
     await fs.mkdir(baseDir, { recursive: true });
     const slug = job.repoLabel.replace(/[^\w.-]+/g, "-");
     const repoDir = path.join(baseDir, slug);

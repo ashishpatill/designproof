@@ -1,7 +1,7 @@
 import os from "node:os";
-import { RedesignProposal, type ArtDirection, type BrandDNA, type TellReport } from "@tell/schema";
-import { OfflineRedesignGenerator, type SourceFile } from "@tell/redesign";
-import type { DirectionActionItem } from "@tell/taste";
+import { RedesignProposal, type ArtDirection, type BrandDNA, type DesignProofReport } from "@designproof/schema";
+import { OfflineRedesignGenerator, type SourceFile } from "@designproof/redesign";
+import type { DirectionActionItem } from "@designproof/taste";
 
 type CursorPatchResponse = {
   files?: { file?: string; unifiedDiff?: string; summary?: string }[];
@@ -16,7 +16,7 @@ function truncateForPrompt(text: string, maxLen: number): string {
   return `${text.slice(0, maxLen)}… [truncated]`;
 }
 
-function summarizeReport(report: TellReport, findingId?: string) {
+function summarizeReport(report: DesignProofReport, findingId?: string) {
   const selected = findingId ? report.findings.find((finding) => finding.id === findingId) : undefined;
   return {
     url: report.capture.url,
@@ -73,7 +73,7 @@ async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 export type PatchSource = "cursor" | "deterministic";
 
 export async function proposeWithCursorAgent(
-  report: TellReport,
+  report: DesignProofReport,
   direction: ArtDirection,
   findingId?: string,
   dna?: BrandDNA,

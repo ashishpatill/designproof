@@ -329,14 +329,14 @@ export function assertBasics(spec: DesignSpec, html: string): BasicsReport {
       Boolean(spec.researchPlan?.researchNodes?.length) &&
         spec.routedSkills[0] === "website-domain-research" &&
         /data-research-domain=/.test(html) &&
-        /name="tell-research-gate"/.test(html),
+        /name="designproof-research-gate"/.test(html),
       "Every template carries a researchPlan and emits research-gate meta so agents execute LoadPrior→gap→IA before craft.",
     ),
     check(
       "responsive-performance-wired",
       spec.routedSkills.includes("responsive-performance") &&
         /data-responsive-performance="required"/.test(html) &&
-        /name="tell-responsive-performance"/.test(html),
+        /name="designproof-responsive-performance"/.test(html),
       "responsive-performance is always-on — HTML must mark media:site / WebP budgets required.",
     ),
     check(

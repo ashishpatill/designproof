@@ -1,9 +1,9 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { runBudget, type BudgetReport } from "@tell/budget";
-import { runProbe, summarizeProbe, type ProbeReport, type ProbeVerdict } from "@tell/probe";
-import { scanDirectory, type ScanResult } from "@tell/scan";
+import { runBudget, type BudgetReport } from "@designproof/budget";
+import { runProbe, summarizeProbe, type ProbeReport, type ProbeVerdict } from "@designproof/probe";
+import { scanDirectory, type ScanResult } from "@designproof/scan";
 import { startStaticServer } from "./server";
 
 export interface NormalizedFinding {

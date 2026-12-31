@@ -1,4 +1,4 @@
-# @tell/receipt — Receipt v1 verifier (Phase 1)
+# @designproof/receipt — Receipt v1 verifier (Phase 1)
 
 Receipt sealing + verification for DesignProof 2.0 Phase 1. Local receipts are
 **self-attested local** (`trusted: false`, `SELF_ATTESTED_LOCAL_ONLY` cap): the
@@ -24,7 +24,7 @@ payload hash proves bytes-at-rest integrity, not who ran the verifier.
   hook**: `buildTrustedReplayStatement` + `verifyTrustedReplay`. The hook
   requires an external JWS/OIDC signature verifier, a CI environment, a clean
   checkout, matching commit and exact statement binding. Without a verifier it
-  fails closed. **No signing key or CI credential ships.** The Phase 5 `@tell/trust`
+  fails closed. **No signing key or CI credential ships.** The Phase 5 `@designproof/trust`
   package adds the Ed25519/OIDC/DSSE protocol and local verification; live CI
   execution and Sigstore/OIDC network verification remain user-provided.
 - Registry loaders: `loadBundledRuleRegistry()`, `loadRuleRegistryFile()`,
@@ -33,8 +33,8 @@ payload hash proves bytes-at-rest integrity, not who ran the verifier.
 ## Verify without a browser
 
 ```bash
-pnpm -F @tell/receipt build
-pnpm -F @tell/receipt verify-receipt <receipt.json> [--registry rules.json] [--artifact-root dir]
+pnpm -F @designproof/receipt build
+pnpm -F @designproof/receipt verify-receipt <receipt.json> [--registry rules.json] [--artifact-root dir]
 # or the CLI:
 designproof verify-receipt <receipt.json> --artifact-root . --check-artifacts
 ```
@@ -46,10 +46,10 @@ only and stay separate from the pinned product registry.
 
 ## Phase 2 registry (separate)
 
-`registry/rules.phase2.v1.json` is a separate 15-rule registry (5 state + 8 Agent-UI + 2 parity) used by `@tell/eval` Phase 2 admission. It does **not** modify the pinned 23-rule `rules.v1.json` or any receipt-v1 hashes; Phase 2 reports are standalone CLI artifacts today, not receipt-v1 findings.
+`registry/rules.phase2.v1.json` is a separate 15-rule registry (5 state + 8 Agent-UI + 2 parity) used by `@designproof/eval` Phase 2 admission. It does **not** modify the pinned 23-rule `rules.v1.json` or any receipt-v1 hashes; Phase 2 reports are standalone CLI artifacts today, not receipt-v1 findings.
 
 ## Honesty boundary
 
 Local receipts are self-attested. Trusted proof needs clean-checkout CI replay
 and OIDC signing with keys the agent cannot access — this package ships the
-fail-closed hook only; `@tell/trust` (local protocol) and your CI/keys provide the rest.
+fail-closed hook only; `@designproof/trust` (local protocol) and your CI/keys provide the rest.

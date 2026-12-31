@@ -8,12 +8,12 @@ import { recordTrainingEvent } from "@/lib/training-data-sink";
 /** A remote capture backend can take ~90s (Playwright cold start). */
 export const maxDuration = 90;
 
-const tracer = trace.getTracer("tell.diagnose");
+const tracer = trace.getTracer("designproof.diagnose");
 
 function captureErrorMessage(url: string, error: unknown, backend: "remote" | "local") {
   const detail = error instanceof Error ? error.message : String(error);
   if (backend === "local" && process.env.VERCEL) {
-    return `Live capture for ${url} needs a Playwright capture backend. Set TELL_CAPTURE_API_URL on Vercel and redeploy.`;
+    return `Live capture for ${url} needs a Playwright capture backend. Set DESIGNPROOF_CAPTURE_API_URL on Vercel and redeploy.`;
   }
   if (/ERR_CONNECTION_REFUSED|ECONNREFUSED/i.test(detail)) {
     return `DesignProof could not reach ${url}. The dev server is not responding yet.`;
@@ -63,15 +63,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ report: demoReport, meta });
   }
 
-  return tracer.startActiveSpan("tell.diagnose", async (span: Span) => {
+  return tracer.startActiveSpan("designproof.diagnose", async (span: Span) => {
     span.setAttributes({
-      "tell.url": url,
-      "tell.backend": backend,
+      "designproof.url": url,
+      "designproof.backend": backend,
     });
 
     try {
       if (backend === "local" && process.env.VERCEL) {
-        throw new Error("TELL_CAPTURE_API_URL is not configured for this Vercel deployment");
+        throw new Error("DESIGNPROOF_CAPTURE_API_URL is not configured for this Vercel deployment");
       }
 
       const report = backend === "remote"
@@ -79,10 +79,10 @@ export async function POST(request: Request) {
         : await import("@/lib/run-diagnose").then(({ runDiagnose }) => runDiagnose(url));
 
       span.setAttributes({
-        "tell.live": true,
-        "tell.findings_total": report.findings.length,
-        "tell.score_generic": report.score.generic,
-        "tell.score_drift": report.score.drift,
+        "designproof.live": true,
+        "designproof.findings_total": report.findings.length,
+        "designproof.score_generic": report.score.generic,
+        "designproof.score_drift": report.score.drift,
       });
       span.setStatus({ code: SpanStatusCode.OK });
       span.end();
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
     } catch (error) {
       span.setStatus({ code: SpanStatusCode.ERROR, message: String(error) });
       span.recordException(error instanceof Error ? error : new Error(String(error)));
-      span.setAttributes({ "tell.live": false });
+      span.setAttributes({ "designproof.live": false });
       span.end();
 
       console.error("[/api/diagnose]", error);

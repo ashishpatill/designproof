@@ -1,10 +1,10 @@
 # designproof-anti-slop: anti-slop verify and review gates
-> **DesignProof-owned stub.** Learned from public patterns only (PR #106 tip `4a55640`, plan §2b). Nothing vendored, forked, submoduled, or copied. Not a Tell MCP (Model Context Protocol) tool; the catalog stays eleven today and nineteen by replacement (BIM-203). No public MCP endpoint.
+> **DesignProof-owned stub.** Learned from public patterns only (PR #106 tip `4a55640`, plan §2b). Nothing vendored, forked, submoduled, or copied. Not a DesignProof MCP (Model Context Protocol) tool; the catalog stays eleven today and nineteen by replacement (BIM-203). No public MCP endpoint.
 
 **Status:** near-term (Keep, learn). **Inspiration:** pbakaus/impeccable.
 
 ## Purpose
-Deterministic genericness / anti-slop detectors in `packages/core`, authored with `tell-detector-authoring`. They run after capture/fingerprint inside built `tell_proof_verify` (Phase 5) and planned `tell_review`. They advise, then fail the gate. They never become a second generate pipeline.
+Deterministic genericness / anti-slop detectors in `packages/core`, authored with `designproof-detector-authoring`. They run after capture/fingerprint inside built `designproof_proof_verify` (Phase 5) and planned `designproof_review`. They advise, then fail the gate. They never become a second generate pipeline.
 
 ## Learned (the pattern, not the code)
 - A large, named catalog of small, single-purpose slop checks beats one vague "looks generic" score.
@@ -22,4 +22,4 @@ This stub owns the named detector catalog, including frame + multi-width checks 
 
 ## Acceptance cues
 - Each new detector has a fixture page that triggers it and a clean specimen that passes.
-- `tell_proof_verify` reports detector ids. Shipped specimens report 0 new genericness tells.
+- `designproof_proof_verify` reports detector ids. Shipped specimens report 0 new genericness tells.

@@ -1,6 +1,6 @@
 # Example rule pack — `accent-pack`
 
-A minimal third-party rule pack demonstrating the `@tell/sdk` protocol. It is
+A minimal third-party rule pack demonstrating the `@designproof/sdk` protocol. It is
 **data only** (no JavaScript, filesystem, network or process access) and uses the
 declarative predicate DSL.
 
@@ -14,8 +14,8 @@ Files:
 Run locally from the repo root:
 
 ```bash
-pnpm -F @tell/sdk build
-pnpm -F @tell/cli build
+pnpm -F @designproof/sdk build
+pnpm -F @designproof/cli build
 designproof pack validate --file examples/rule-packs/accent-pack/pack.json
 designproof pack evaluate --file examples/rule-packs/accent-pack/pack.json \
   --input examples/rule-packs/accent-pack/input.json --admission
@@ -33,7 +33,7 @@ designproof pack register --store /tmp/pack-store.json \
 `evaluate --admission` should report `findings` (2) and
 `admission.admitted: ["XP-ACCENTPACK-001"]`. Adding a control sample whose facts
 match the predicate turns it into a `decoy-fixture-fired` rejection (the admission
-gate in `@tell/sdk`), which is what stops trivially over-firing packs.
+gate in `@designproof/sdk`), which is what stops trivially over-firing packs.
 
 See [`docs/features/rule-packs-sdk.md`](../../../docs/features/rule-packs-sdk.md)
 for the full schema, security boundary and registration semantics.

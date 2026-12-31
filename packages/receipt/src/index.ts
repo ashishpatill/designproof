@@ -59,4 +59,4 @@ export type {
   TrustedSignature,
   TrustedSignatureVerifier,
 } from "./signing";
-export type { ReceiptV1, ReceiptV1Payload, RuleRegistry } from "@tell/schema";
+export type { ReceiptV1, ReceiptV1Payload, RuleRegistry } from "@designproof/schema";

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { CapturePayload } from "@tell/schema";
+import { CapturePayload } from "@designproof/schema";
 
 /**
  * Browserless CI does not install Playwright browsers. Stub captureUrl at the
@@ -58,7 +58,7 @@ const MINIMAL_PREVIEW = `<!doctype html>
 </body>
 </html>`;
 
-describe("tell_proof_verify preview input", () => {
+describe("designproof_proof_verify preview input", () => {
   it("rejects patch + previewHtml together", async () => {
     await expect(
       handleProofVerify({

@@ -340,9 +340,9 @@ describe("Eval suite manifest skeleton", () => {
 });
 
 describe("shipped MCP catalog is untouched in Phase 0", () => {
-  it("stays at 11 tell_* tools and does not add tell_stage yet", () => {
+  it("stays at 11 designproof_* tools and does not add designproof_stage yet", () => {
     expect(MCP_TOOL_NAMES).toHaveLength(11);
-    expect(MCP_TOOL_NAMES).not.toContain("tell_stage");
+    expect(MCP_TOOL_NAMES).not.toContain("designproof_stage");
     const parsed = RuleRegistry.parse({
       schemaVersion: 1,
       registryId: "test",

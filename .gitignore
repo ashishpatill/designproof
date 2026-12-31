@@ -19,9 +19,9 @@ apps/web/packages/
 
 # Generated capture/diagnose output
 output/
-tell-pr-report.json
-tell-proof-compare.json
-tell-proof-matrix.json
+designproof-pr-report.json
+designproof-proof-compare.json
+designproof-proof-matrix.json
 tell-preview-report.json
 
 # Design research corpus: holds third-party URLs, never committed.
@@ -35,8 +35,8 @@ research/raw/
 research/design-data.local.json
 research/SPORT_BRIEF_*.local.md
 
-# Training episode dumps must NOT live in Tell. Use the separate developer
-# harness `tell-design-data` → ~/.tell-design-data/. Keep any accidental local
+# Training episode dumps must NOT live in DesignProof. Use the separate developer
+# harness `designproof-design-data` → ~/.designproof-design-data/. Keep any accidental local
 # drops out of git just in case:
 research/training.local/
 
@@ -75,8 +75,8 @@ scripts/tmp/
 
 research/training.local/
 
-# Sibling design-data checkout must never be committed into Tell.
-tell-design-data/
+# Sibling design-data checkout must never be committed into DesignProof.
+designproof-design-data/
 
 # Internal docs and agent-instruction files: kept on disk, never tracked.
 # Only code and user-facing output are tracked.
@@ -106,7 +106,7 @@ docs/*_PLAN.md
 developer-drop/
 .verification-screenshots/
 # Agent rules, skills, hooks and roles are internal; the MCP config stays
-# tracked so a fresh clone can connect to the local tell_* tools.
+# tracked so a fresh clone can connect to the local designproof_* tools.
 .cursor/*
 !.cursor/mcp.json
 # DesignProof-owned runtime agent skills (learn-don't-copy; plan stubs stay in docs/skills/)
@@ -118,23 +118,23 @@ developer-drop/
 !.cursor/skills/designproof-anti-slop/**
 !.cursor/skills/designproof-diagram/
 !.cursor/skills/designproof-diagram/**
-!.cursor/skills/tell-proof-verify/
-!.cursor/skills/tell-proof-verify/**
-!.cursor/skills/tell-motion-timeline/
-!.cursor/skills/tell-motion-timeline/**
-!.cursor/skills/tell-physics-fold/
-!.cursor/skills/tell-physics-fold/**
-!.cursor/skills/tell-shader-band/
-!.cursor/skills/tell-shader-band/**
-!.cursor/skills/tell-audio-caption/
-!.cursor/skills/tell-audio-caption/**
-!.cursor/skills/tell-render-ship/
-!.cursor/skills/tell-render-ship/**
+!.cursor/skills/designproof-proof-verify/
+!.cursor/skills/designproof-proof-verify/**
+!.cursor/skills/designproof-motion-timeline/
+!.cursor/skills/designproof-motion-timeline/**
+!.cursor/skills/designproof-physics-fold/
+!.cursor/skills/designproof-physics-fold/**
+!.cursor/skills/designproof-shader-band/
+!.cursor/skills/designproof-shader-band/**
+!.cursor/skills/designproof-audio-caption/
+!.cursor/skills/designproof-audio-caption/**
+!.cursor/skills/designproof-render-ship/
+!.cursor/skills/designproof-render-ship/**
 agent-skills/
 docs/PROJECT-STATUS.md
 USER_STORY.md
-OPEN_TELL_DESIGN_DATA.md
-TELL_DESIGN_DATA_HERE.md
+OPEN_DESIGNPROOF_DESIGN_DATA.md
+DESIGNPROOF_DESIGN_DATA_HERE.md
 DESIGN.md
 
 # Local consolidated HTML books (Design Expert hygiene) — Book IV private; I–III land only after chrome/detector gates
@@ -162,7 +162,7 @@ docs/08_AI_DESIGN_METHODS.md
 docs/09_PREMIUM_DESIGN_SKILLS.md
 docs/06_REDESIGN_ENGINE_V2.md
 docs/02_CURSOR_BUILD_INSTRUCTIONS.md
-docs/06_TELL_PROOF.md
+docs/06_DESIGNPROOF_PROOF.md
 docs/10_DESIGN_EVIDENCE.md
 docs/archive/02_CURSOR_BUILD_INSTRUCTIONS.md
 docs/archive/06_REDESIGN_ENGINE_V2.md

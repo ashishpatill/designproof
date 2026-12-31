@@ -3294,8 +3294,8 @@ function renderPreviewPage(spec: DesignSpec): string {
 <meta name="description" content="${esc(pageDescription)}"/>
 <meta name="color-scheme" content="${spec.taste.colorMood === "dark-premium" ? "dark" : "light"}"/>
 ${spec.concept ? `<meta name="designproof-concept" content="${esc(spec.concept.metaphor)}"/>` : ""}
-${responsive ? `<meta name="tell-responsive-performance" content="webp-display-budgets;lazy-below-fold;run-media-site-after-photography"/>` : ""}
-${spec.researchPlan ? `<meta name="tell-research-gate" content="${esc(spec.researchPlan.researchNodes.join(" → "))}"/>` : ""}
+${responsive ? `<meta name="designproof-responsive-performance" content="webp-display-budgets;lazy-below-fold;run-media-site-after-photography"/>` : ""}
+${spec.researchPlan ? `<meta name="designproof-research-gate" content="${esc(spec.researchPlan.researchNodes.join(" → "))}"/>` : ""}
 ${motionMeta}
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>

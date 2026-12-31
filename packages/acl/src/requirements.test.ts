@@ -13,7 +13,7 @@ import {
   streamRepoContext,
   validateNoInventedFacts,
 } from "./requirements";
-import { RequirementGraph } from "@tell/schema";
+import { RequirementGraph } from "@designproof/schema";
 
 const temps: string[] = [];
 afterEach(() => {

@@ -6,15 +6,15 @@ import { fileURLToPath } from "node:url";
 import { loadDesignDoc, shouldApplyDesignDoc } from "./load-design-doc";
 import { buildFingerprint } from "./fingerprint/build-fingerprint";
 import { detectDesignSystemDrift, parseDesignTokens } from "./detectors/design-system-drift";
-import { CapturePayload } from "@tell/schema";
+import { CapturePayload } from "@designproof/schema";
 
 const repoTokensPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../design-tokens.json");
 
 describe("shouldApplyDesignDoc", () => {
-  it("applies only for Tell-owned surfaces", () => {
+  it("applies only for DesignProof-owned surfaces", () => {
     expect(shouldApplyDesignDoc("http://localhost:3000")).toBe(true);
     expect(shouldApplyDesignDoc("http://127.0.0.1:3000/report/abc")).toBe(true);
-    expect(shouldApplyDesignDoc("https://tell-five.vercel.app")).toBe(true);
+    expect(shouldApplyDesignDoc("https://designproof.site")).toBe(true);
     expect(shouldApplyDesignDoc("http://localhost:3001")).toBe(false);
     expect(shouldApplyDesignDoc("https://superlearnai.com")).toBe(false);
     expect(shouldApplyDesignDoc("not-a-url")).toBe(false);
@@ -32,7 +32,7 @@ describe("loadDesignDoc", () => {
   });
 
   it("reads design tokens on a fresh clone without DESIGN.md", async () => {
-    tmpDir = mkdtempSync(path.join(os.tmpdir(), "tell-tokens-"));
+    tmpDir = mkdtempSync(path.join(os.tmpdir(), "designproof-tokens-"));
     writeFileSync(path.join(tmpDir, "design-tokens.json"), readFileSync(repoTokensPath, "utf8"));
     expect(existsSync(path.join(tmpDir, "DESIGN.md"))).toBe(false);
 

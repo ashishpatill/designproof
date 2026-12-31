@@ -1,4 +1,4 @@
-# tell-shader-band
+# designproof-shader-band
 
 DesignProof-owned pack stub for one intentional immersive band with a still fallback.
 

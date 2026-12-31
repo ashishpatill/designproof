@@ -5,7 +5,7 @@ import {
   LedgerEntry,
   SwapLedgerRecord,
   type LedgerEntryKind,
-} from "@tell/schema";
+} from "@designproof/schema";
 import { canonicalJson, sha256Hex } from "./util";
 
 /**

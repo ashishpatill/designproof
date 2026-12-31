@@ -1,1 +1,1 @@
-{"mcpServers":{"tell":{"args":["-F","@tell/mcp","start"],"command":"pnpm"}}}
+{"mcpServers":{"designproof":{"args":["-F","@designproof/mcp","start"],"command":"pnpm"}}}

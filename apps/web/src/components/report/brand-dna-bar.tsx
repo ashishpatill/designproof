@@ -1,7 +1,7 @@
 "use client";
 
 import { Fingerprint } from "lucide-react";
-import type { BrandDNA } from "@tell/schema";
+import type { BrandDNA } from "@designproof/schema";
 
 /** Learn / show / clear the Brand DNA that the redesign steers toward and the scorecard scores against. */
 export function BrandDnaBar({ dna, onLearn, onClear, live }: { dna: BrandDNA | null; onLearn: () => void; onClear: () => void; live: boolean }) {

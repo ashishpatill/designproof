@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   REDACTION_RULESET_VERSION,
   type DesignEpisodeV1 as FoundryEpisode,
-} from "@tell/schema";
+} from "@designproof/schema";
 import { detectSensitive, redactEpisode, redactText, verifyEpisodeRedaction } from "./redaction";
 import { fixtureById } from "./test-helpers";
 

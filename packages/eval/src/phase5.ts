@@ -1,8 +1,8 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { canonicalSha256, loadBundledRuleRegistry, parseRuleRegistry, sealReceipt } from "@tell/receipt";
-import type { BenchRunReport, HumanReviewRecord, ReceiptV1, TrustPolicy } from "@tell/schema";
+import { canonicalSha256, loadBundledRuleRegistry, parseRuleRegistry, sealReceipt } from "@designproof/receipt";
+import type { BenchRunReport, HumanReviewRecord, ReceiptV1, TrustPolicy } from "@designproof/schema";
 import {
   BENCH_THRESHOLDS,
   buildBenchReceipt,
@@ -16,7 +16,7 @@ import {
   unsealHoldoutManifest,
   verifyBenchReport,
   verifySuiteIntegrity,
-} from "@tell/bench";
+} from "@designproof/bench";
 import {
   buildDsseEnvelope,
   buildOidcClaims,
@@ -33,7 +33,7 @@ import {
   verifyDsseEnvelope,
   verifyTrustedReceipt,
   verifyWithKeylessHook,
-} from "@tell/trust";
+} from "@designproof/trust";
 import {
   aggregateUsage,
   appendTeamOp,
@@ -54,7 +54,7 @@ import {
   validateSsoIdentity,
   verifyAuditArchiveManifest,
   type TeamSyncState,
-} from "@tell/team";
+} from "@designproof/team";
 import {
   admissionVerdict,
   createRulePackStore,
@@ -67,7 +67,7 @@ import {
   verifyPackAgainstLock,
   verifyRulePackSignature,
   verifyRulePackStore,
-} from "@tell/sdk";
+} from "@designproof/sdk";
 
 /**
  * Phase 5 eval: DesignBench fixtures + trusted signing round-trip + team/SDK

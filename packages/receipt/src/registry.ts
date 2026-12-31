@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { RuleRegistry, type RuleRegistryEntry } from "@tell/schema";
+import { RuleRegistry, type RuleRegistryEntry } from "@designproof/schema";
 import { canonicalSha256 } from "./jcs";
 
 /** Parse and validate a machine-readable rule registry. */
@@ -8,7 +8,7 @@ export function parseRuleRegistry(input: unknown): RuleRegistry {
   return RuleRegistry.parse(input);
 }
 
-/** Absolute path to the bundled product registry shipped with `@tell/receipt`. */
+/** Absolute path to the bundled product registry shipped with `@designproof/receipt`. */
 export function bundledRegistryPath(): string {
   return fileURLToPath(new URL("../registry/rules.v1.json", import.meta.url));
 }

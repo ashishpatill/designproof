@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildFingerprint } from "../fingerprint/build-fingerprint";
 import { detectDesignSystemDrift, parseDesignDoc } from "./design-system-drift";
-import { CapturePayload } from "@tell/schema";
+import { CapturePayload } from "@designproof/schema";
 
 describe("parseDesignDoc", () => {
   it("extracts fonts and colors from DESIGN.md", () => {

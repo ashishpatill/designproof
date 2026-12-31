@@ -9,7 +9,7 @@ Status: **Phase 4 landed in the working tree on 2026-12-27**, additive over Phas
 
 ## What ships
 
-### 1. DesignEpisode v1 + local outbox (`@tell/schema`, `@tell/foundry`)
+### 1. DesignEpisode v1 + local outbox (`@designproof/schema`, `@designproof/foundry`)
 
 `DesignEpisodeV1` (`DesignEpisode` v1, addendum §4.1) carries: workspace-scoped `consent {training, scope, policyVersion}`, salted `project {hash, kind, framework}`, `requirements {graph, questions[{options, chosen, why}]}`, `contract` snapshot, hidden tournament `loop {rlm, candidates[candidate+critique+precheck+rejectedReason], finalistIds, chosenCandidateId, build[node, patch, proofDelta, before/after gates]}`, `receipt` (verdict, gates, coverage, unverified gaps, `receiptSha256` over the canonical payload, artifact hashes, exceptions), `outcome` (accept/reject, edits, rejections, iterations-to-green, cost, human review), `provenance` (models/prompts/registry/seeds/licenses/consent policy/foundry version) and `artifacts` references. Per-node build records carry their own gate snapshots for Repair SFT before/after pairs.
 
@@ -78,7 +78,7 @@ designproof data sync
 - **Diversity**: distinct projects/kinds, top kind share, top project share with configurable thresholds; warnings recorded in the report.
 - Fixture release `fixtures/v2/foundry/dataset/trainbench-v1/1.0.0/`: 15 synthetic planted episodes → 7 included (train 3, validation 1, holdout 3; silver 2, gold 2, holdout 3), drops: duplicate 1, receipt 6, tombstoned 1. Labels `fixtureBacked: true`; synthetic PII in the fixture brief was redacted before committing.
 
-### 5. Skill Intelligence (`designproof skill`, `@tell/foundry/skills`)
+### 5. Skill Intelligence (`designproof skill`, `@designproof/foundry/skills`)
 
 - **License gate:** permissive aliases only (MIT, Apache-2.0, BSD-2/3-Clause, ISC, CC0-1.0, CC-BY-4.0, Unlicense); GPL/AGPL/SSPL/proprietary/unverified rejected with no mapping.
 - **Security scan:** prompt-injection/gate-bypass directives, shell pipes, `rm -rf /`, env exfiltration, credential paths, private keys, embedded scripts/base64/env references, bidi controls, size cap. Sandbox policy is declared no-network/no-exec/no-filesystem/no-raw-script. Blocks on any finding (suspicious or blocked both rejected).
@@ -88,7 +88,7 @@ designproof data sync
 
 ### 6. Training datasets, reward model & external GPU recipes
 
-Deterministic builders in `@tell/foundry` (model-free):
+Deterministic builders in `@designproof/foundry` (model-free):
 
 | Dataset | Rows in fixtures | Notes |
 | --- | --- | --- |

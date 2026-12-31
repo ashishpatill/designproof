@@ -177,11 +177,11 @@ export type ConceptSpec = z.infer<typeof ConceptSpec>;
 
 /** DesignProof-owned motion packs. Packs are registry entries, not catalog tools. */
 export const MotionPackId = z.enum([
-  "tell-motion-timeline",
-  "tell-physics-fold",
-  "tell-shader-band",
-  "tell-audio-caption",
-  "tell-render-ship",
+  "designproof-motion-timeline",
+  "designproof-physics-fold",
+  "designproof-shader-band",
+  "designproof-audio-caption",
+  "designproof-render-ship",
 ]);
 export type MotionPackId = z.infer<typeof MotionPackId>;
 

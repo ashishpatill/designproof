@@ -4,8 +4,8 @@ import {
   type DistinctivenessBudget,
   type DistinctivenessLevel,
   type GrammarId,
-} from "@tell/schema";
-import { canonicalJson, sha256Hex } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, sha256Hex } from "@designproof/memory";
 import dashboard from "./grammars/dashboard.json";
 import marketing from "./grammars/marketing.json";
 import editorial from "./grammars/editorial.json";

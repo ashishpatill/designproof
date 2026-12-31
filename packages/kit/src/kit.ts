@@ -5,7 +5,7 @@ import {
   RequirementGraph,
   SkillGraph,
   type GrammarId,
-} from "@tell/schema";
+} from "@designproof/schema";
 import {
   compileDesignContract,
   canonicalJson,
@@ -16,7 +16,7 @@ import {
   type CompileResult,
   type ContractLock,
   type GrammarBundle,
-} from "@tell/contract";
+} from "@designproof/contract";
 
 /**
  * Project Design Kit generator.
@@ -482,7 +482,7 @@ export function generateKitInMemory(options: GenerateKitOptions): KitBuildResult
       "- [design-tokens.json](design-tokens.json): token source (literal values live here and in compiled bundles).",
       "",
       "## Commands",
-      "No project build or test commands are generated with the kit; use the target repository's own commands and verify the kit with `verifyKit` from `@tell/kit`.",
+      "No project build or test commands are generated with the kit; use the target repository's own commands and verify the kit with `verifyKit` from `@designproof/kit`.",
       "",
       "## Guardrails",
       "- Reference tokens as `var(--token)`; never duplicate literal token values in docs or code.",

@@ -1,4 +1,4 @@
-import { canonicalizeJcs, sha256Hex, verifyReceipt } from "@tell/receipt";
+import { canonicalizeJcs, sha256Hex, verifyReceipt } from "@designproof/receipt";
 import type {
   TrustedOidcClaims,
   TrustedReplayEvidence,
@@ -6,13 +6,13 @@ import type {
   TrustedReplayResult,
   TrustedSignature,
   TrustedSignatureVerifier,
-} from "@tell/receipt";
+} from "@designproof/receipt";
 import {
   buildTrustedReplayStatement,
   TRUSTED_REPLAY_KIND,
   verifyTrustedReplay,
-} from "@tell/receipt";
-import type { ReceiptV1, RuleRegistry, TrustPolicy, HumanReviewRecord } from "@tell/schema";
+} from "@designproof/receipt";
+import type { ReceiptV1, RuleRegistry, TrustPolicy, HumanReviewRecord } from "@designproof/schema";
 import { verifyBytesEd25519, signBytesEd25519 } from "./keys";
 import { validateHumanReview } from "./review";
 

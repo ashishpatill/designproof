@@ -6,8 +6,8 @@ import {
   verify as cryptoVerify,
   type KeyObject,
 } from "node:crypto";
-import { canonicalizeJcs, sha256Hex } from "@tell/receipt";
-import type { RulePackSignature } from "@tell/schema";
+import { canonicalizeJcs, sha256Hex } from "@designproof/receipt";
+import type { RulePackSignature } from "@designproof/schema";
 
 /**
  * Ed25519 signing hooks for trusted replay / DesignBench reports.

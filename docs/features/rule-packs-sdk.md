@@ -1,7 +1,7 @@
-# Third-party rule packs & detector SDK (`@tell/sdk`)
+# Third-party rule packs & detector SDK (`@designproof/sdk`)
 
 **Status (2026-12-27):** protocol, validator, signer, registry, evaluator and secure
-loader are implemented and locally tested in `@tell/sdk` (`packages/sdk`) with CLI
+loader are implemented and locally tested in `@designproof/sdk` (`packages/sdk`) with CLI
 `designproof pack ...`. Packs are **data only** — there is no JavaScript/plugin
 execution surface. A public pack registry/store is not hosted; the store is a local
 JSON file.
@@ -76,7 +76,7 @@ This prevents trivially over-firing rules.
 
 - `canonicalRulePackPayload(pack)` = canonical JCS SHA-256 of the pack without
   `signature`; `signRulePack(pack, keyPair)` signs that payload with Ed25519
-  (`@tell/trust`); `verifyRulePackSignature(pack, publicKeys)` returns
+  (`@designproof/trust`); `verifyRulePackSignature(pack, publicKeys)` returns
   `{ok, signed, keyId, reason}` (`unsigned`, `unknown-key-id`, `signature-invalid`,
   `verified`). `rulePackDigest(pack)` hashes the full signed pack.
 - `lockRulePack(pack)` → `{packId, version, sha256, keyId}`; `verifyPackAgainstLock`

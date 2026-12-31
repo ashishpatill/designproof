@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 import { captureUrl, diagnoseCapture } from "../index";
-import { reconcile } from "@tell/redesign";
+import { reconcile } from "@designproof/redesign";
 
 const url = process.argv[2] ?? "https://superlearnai.com";
 console.log("Capturing", url, "…");

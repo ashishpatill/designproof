@@ -1,4 +1,4 @@
-import { CritiqueRound, Finding, ProofCritique, type CritiqueScreenshot } from "@tell/schema";
+import { CritiqueRound, Finding, ProofCritique, type CritiqueScreenshot } from "@designproof/schema";
 
 /**
  * Bounded screenshot critique loop (scaffolding).
@@ -9,7 +9,7 @@ import { CritiqueRound, Finding, ProofCritique, type CritiqueScreenshot } from "
  * path. Frame tells are fixed before cosmetic ones because they decide what the
  * reader sees first.
  *
- * This is deliberately not an MCP tool: `tell_proof_verify` attaches the plan to
+ * This is deliberately not an MCP tool: `designproof_proof_verify` attaches the plan to
  * its result so the eleven-tool catalog stays intact.
  */
 

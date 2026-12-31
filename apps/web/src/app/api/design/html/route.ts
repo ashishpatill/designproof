@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { designFromFeatures, getTemplate } from "@tell/design-skills";
+import { designFromFeatures, getTemplate } from "@designproof/design-skills";
 import { recordTrainingEvent } from "@/lib/training-data-sink";
 
 export const runtime = "nodejs";

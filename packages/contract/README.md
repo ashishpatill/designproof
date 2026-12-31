@@ -1,4 +1,4 @@
-# @tell/contract — Design contract compiler (Phase 1)
+# @designproof/contract — Design contract compiler (Phase 1)
 
 Compiles `DESIGN.md` + DTCG 2025.10 tokens into hash-locked, grammar-scoped
 bundles.

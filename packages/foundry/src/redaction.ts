@@ -5,8 +5,8 @@ import {
   type RedactionFinding,
   type RedactionReport,
   type RedactionRuleId,
-} from "@tell/schema";
-import { canonicalJson, canonicalSha256 } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, canonicalSha256 } from "@designproof/memory";
 
 /**
  * Deterministic PII/secret redaction for Design Data Foundry.

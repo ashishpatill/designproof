@@ -21,14 +21,14 @@ describe("design-data companion", () => {
   const dirs: string[] = [];
   afterEach(() => {
     for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
-    delete process.env.TELL_DESIGN_DATA;
-    delete process.env.TELL_DESIGN_DATA_COMMIT;
-    delete process.env.TELL_DEV_CORPUS;
-    delete process.env.TELL_PUBLIC_DEMO;
+    delete process.env.DESIGNPROOF_DESIGN_DATA;
+    delete process.env.DESIGNPROOF_DESIGN_DATA_COMMIT;
+    delete process.env.DESIGNPROOF_DEV_CORPUS;
+    delete process.env.DESIGNPROOF_PUBLIC_DEMO;
   });
 
   function makeTellRoot(): { tellRoot: string; dataRoot: string } {
-    const tellRoot = mkdtempSync(join(tmpdir(), "tell-root-"));
+    const tellRoot = mkdtempSync(join(tmpdir(), "designproof-root-"));
     const dataRoot = mkdtempSync(join(tmpdir(), "design-data-"));
     dirs.push(tellRoot, dataRoot);
     mkdirSync(join(tellRoot, "research"), { recursive: true });
@@ -84,12 +84,12 @@ describe("design-data companion", () => {
     expect(mode).toMatch(/design-data:portfolio-photography/);
   });
 
-  it("merges foreign memory bans into Tell memory", () => {
+  it("merges foreign memory bans into DesignProof memory", () => {
     const { tellRoot } = makeTellRoot();
-    saveMemory(tellRoot, { ...EMPTY_MEMORY(), bansExtra: ["tell-only-ban"] });
+    saveMemory(tellRoot, { ...EMPTY_MEMORY(), bansExtra: ["designproof-only-ban"] });
     const merged = mergeDesignDataMemory(tellRoot);
     expect(merged.bansExtra.some((b) => /personal-corpus-ban/i.test(b))).toBe(true);
-    expect(merged.bansExtra.some((b) => /tell-only-ban/i.test(b))).toBe(true);
+    expect(merged.bansExtra.some((b) => /designproof-only-ban/i.test(b))).toBe(true);
   });
 
   it("reads corridor digest from design-data aggregate", () => {
@@ -101,8 +101,8 @@ describe("design-data companion", () => {
 
   it("write-backs memory into design-data runs/", () => {
     const { tellRoot, dataRoot } = makeTellRoot();
-    process.env.TELL_DESIGN_DATA_COMMIT = "0";
-    process.env.TELL_DEV_CORPUS = "1";
+    process.env.DESIGNPROOF_DESIGN_DATA_COMMIT = "0";
+    process.env.DESIGNPROOF_DEV_CORPUS = "1";
     saveMemory(tellRoot, {
       ...EMPTY_MEMORY(),
       bansExtra: ["after-learn-ban"],
@@ -120,20 +120,20 @@ describe("design-data companion", () => {
     expect(existsSync(join(dataRoot, "runs/unit-run/LEARN.md"))).toBe(true);
   });
 
-  it("stays off without developer gate even if TELL_DESIGN_DATA is set", async () => {
+  it("stays off without developer gate even if DESIGNPROOF_DESIGN_DATA is set", async () => {
     const { loadDesignDataSeeds, isDevCorpusEnabled } = await import(
       "../../../../scripts/agency-pipeline/design-data"
     );
-    const tellRoot = mkdtempSync(join(tmpdir(), "tell-no-dev-"));
+    const tellRoot = mkdtempSync(join(tmpdir(), "designproof-no-dev-"));
     dirs.push(tellRoot);
     mkdirSync(join(tellRoot, "research"), { recursive: true });
     writeFileSync(join(tellRoot, "pnpm-workspace.yaml"), "packages: []\n");
-    process.env.TELL_DESIGN_DATA = "/tmp/does-not-matter";
-    delete process.env.TELL_DEV_CORPUS;
-    process.env.TELL_PUBLIC_DEMO = "1";
+    process.env.DESIGNPROOF_DESIGN_DATA = "/tmp/does-not-matter";
+    delete process.env.DESIGNPROOF_DEV_CORPUS;
+    process.env.DESIGNPROOF_PUBLIC_DEMO = "1";
     expect(isDevCorpusEnabled(tellRoot)).toBe(false);
     expect(loadDesignDataSeeds("portfolio-photography", tellRoot).refs).toHaveLength(0);
-    delete process.env.TELL_PUBLIC_DEMO;
-    delete process.env.TELL_DESIGN_DATA;
+    delete process.env.DESIGNPROOF_PUBLIC_DEMO;
+    delete process.env.DESIGNPROOF_DESIGN_DATA;
   });
 });

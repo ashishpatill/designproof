@@ -1,4 +1,4 @@
-import { StalenessReport, type ReceiptV1, type StalenessReason } from "@tell/schema";
+import { StalenessReport, type ReceiptV1, type StalenessReason } from "@designproof/schema";
 
 /**
  * Receipt staleness. A receipt is bound to `subject.commit`, `subject.contractHash`,

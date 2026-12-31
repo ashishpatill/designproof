@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Finding, Reconciliation } from "@tell/schema";
+import type { Finding, Reconciliation } from "@designproof/schema";
 import type { LlmSheet, RestyleMode, RestyleStatus } from "@/lib/use-llm-restyle";
 
 const SLANT = 5;
@@ -23,7 +23,7 @@ function CropMark({ corner }: { corner: "tl" | "tr" | "bl" | "br" }) {
 /** Inject a stylesheet last so it wins the cascade in the "after" render. */
 function injectReconcile(html: string, sheet?: { css: string; fontImport: string }): string {
   if (!sheet) return html;
-  const style = `<style data-tell-reconcile>\n${sheet.fontImport}\n${sheet.css}\n</style>`;
+  const style = `<style data-designproof-reconcile>\n${sheet.fontImport}\n${sheet.css}\n</style>`;
   if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, `${style}</body>`);
   if (/<\/html>/i.test(html)) return html.replace(/<\/html>/i, `${style}</html>`);
   return html + style;

@@ -18,11 +18,11 @@ function labelsFor(packs: readonly MotionPackId[]) {
   const labels = [
     { id: "hero-enter", atMs: 0, durationMs: 260, note: "Brief claim enters its first-screen composition." },
   ];
-  if (packs.includes("tell-physics-fold")) {
+  if (packs.includes("designproof-physics-fold")) {
     labels.push({ id: "page-shape-settle", atMs: 320, durationMs: 560, note: "The metaphor-owned fold settles into its reading order." });
   }
   labels.push({ id: "proof-stack", atMs: 960, durationMs: 420, note: "Proof matter takes its declared place." });
-  if (packs.includes("tell-audio-caption")) {
+  if (packs.includes("designproof-audio-caption")) {
     labels.push({ id: "chapter-close", atMs: 1_520, durationMs: 360, note: "The closing beat holds for caption and frame review." });
   }
   return labels;

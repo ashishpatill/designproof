@@ -1,4 +1,4 @@
-import type { Severity } from "@tell/schema";
+import type { Severity } from "@designproof/schema";
 
 export interface ScanRuleDefinition {
   ruleId: string;

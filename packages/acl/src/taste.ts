@@ -6,7 +6,7 @@ import {
   type TasteDimension,
   type TasteFactor,
   type TastePreference,
-} from "@tell/schema";
+} from "@designproof/schema";
 import {
   ALL_TASTE_DIMENSIONS,
   TASTE_DIMENSION_META,
@@ -14,7 +14,7 @@ import {
   contrastRatio,
   createDefaultPosterior,
   posteriorToPreferences,
-} from "@tell/memory";
+} from "@designproof/memory";
 
 /**
  * Taste checkpoint + Taste Posterior.

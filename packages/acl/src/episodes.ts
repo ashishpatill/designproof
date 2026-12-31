@@ -1,7 +1,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { DesignEpisode, EpisodeCompleteness } from "@tell/schema";
-import { canonicalJson, canonicalSha256, sha256Hex } from "@tell/memory";
+import { DesignEpisode, EpisodeCompleteness } from "@designproof/schema";
+import { canonicalJson, canonicalSha256, sha256Hex } from "@designproof/memory";
 
 /**
  * Local Episode Recorder.

@@ -7,7 +7,7 @@
  * Required env vars (see .env.example):
  *   OTEL_EXPORTER_OTLP_ENDPOINT   https://otlp-gateway-prod-<region>.grafana.net/otlp
  *   OTEL_EXPORTER_OTLP_HEADERS    Authorization=Basic <base64(instanceId:token)>
- *   OTEL_SERVICE_NAME              tell  (default: tell)
+ *   OTEL_SERVICE_NAME              designproof  (default: designproof)
  */
 
 export async function register() {
@@ -19,7 +19,7 @@ export async function register() {
   const { registerOTel } = await import("@vercel/otel");
 
   registerOTel({
-    serviceName: process.env.OTEL_SERVICE_NAME ?? "tell",
+    serviceName: process.env.OTEL_SERVICE_NAME ?? "designproof",
     attributes: {
       "deployment.environment": process.env.VERCEL_ENV ?? process.env.RENDER_SERVICE_NAME ? "production" : "development",
       "service.version": process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.RENDER_GIT_COMMIT ?? "local",

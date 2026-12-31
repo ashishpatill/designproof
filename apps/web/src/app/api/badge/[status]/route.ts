@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { renderBadgeSvg } from "@tell/trust";
+import { renderBadgeSvg } from "@designproof/trust";
 
 export const dynamic = "force-dynamic";
 

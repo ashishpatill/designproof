@@ -1,6 +1,6 @@
 import { readLedger, type MemoryStore } from "./ledger";
 import { canonicalSha256 } from "./util";
-import type { LedgerEntry } from "@tell/schema";
+import type { LedgerEntry } from "@designproof/schema";
 
 /**
  * Opt-in sync hooks. Local-first: nothing leaves the machine unless a caller

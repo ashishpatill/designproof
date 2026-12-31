@@ -114,8 +114,8 @@
     {
       "path": "llms.txt",
       "kind": "llms",
-      "sha256": "a52eb8d3da3a340b5ba86a1ad3c5a63475968117c43842078a19eef7fbfcdb00",
-      "bytes": 1957
+      "sha256": "8a4947cc9512eb9c716623bfac5f4f796ae42ef97afc22a612cd9fc6e6c1a3b8",
+      "bytes": 1964
     },
     {
       "path": "requirements.graph.json",

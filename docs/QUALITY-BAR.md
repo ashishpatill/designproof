@@ -2,7 +2,7 @@
 
 > **Plan of Record:** DesignProof 2.0 ([`plans/README.md`](./plans/README.md)) governs new roadmap work. Historical sections below (October 2026 template locks and the proposed BIM-203 8-stage split) are kept for context. The ACL + staged receipts model in the [2.0 addendum](./plans/2026-12-27-designproof-2.0-addendum-adaptive-creative-loop-and-data-foundry.md) governs new creative-loop design. Section at the bottom of this file lists the additional 2.0 quality gates.
 
-> **Redesign plan (BIM-203 decided in Phase 0):** DesignProof is moving to a concept-first, step-by-step design process: eight reviewed stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, refinement), colour from a theme setting, an automatic swap test, and Awwwards-weighted review with Open Design as the bar. Plan: [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3). **Decision ([BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the)):** one `tell_stage` dispatcher with per-stage receipts replaces the proposed 19-tool split; it is CLI-first and **not registered in MCP** (catalog stays 11); the 8-stage order in `packages/design-skills/src/staged.ts` is unchanged. Template keep, merge or drop calls remain **proposals**; nothing has been dropped.
+> **Redesign plan (BIM-203 decided in Phase 0):** DesignProof is moving to a concept-first, step-by-step design process: eight reviewed stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, refinement), colour from a theme setting, an automatic swap test, and Awwwards-weighted review with Open Design as the bar. Plan: [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3). **Decision ([BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the)):** one `designproof_stage` dispatcher with per-stage receipts replaces the proposed 19-tool split; it is CLI-first and **not registered in MCP** (catalog stays 11); the 8-stage order in `packages/design-skills/src/staged.ts` is unchanged. Template keep, merge or drop calls remain **proposals**; nothing has been dropped.
 >
 > Motion gets its own review between art direction and refinement; it is not a separate stage.
 
@@ -20,7 +20,7 @@ We do **not** clone their Mac desktop app. Our wedge is **DesignProof web + Curs
 ## DesignProof bar (must pass before more showcase paint)
 
 ### Product site ([designproof.site](https://designproof.site))
-- Rename chrome: **DesignProof** everywhere user-facing (drop leftover “Tell” marketing voice).
+- Rename chrome: **DesignProof** everywhere user-facing (drop leftover “DesignProof” marketing voice).
 - Hero shows **one** golden path: open Studio → pick/generate from the golden template → see a clickable preview → open Report (or honest empty if Report is not ready).
   - Proposed under the redesign plan (pending BIM-203): Hero shows **one** honest path: open Studio → start from a brief → step through the reviewed stages (or an honest empty state where a stage isn't built yet) → open Report.
 - No hallucinated controls (buttons that look live but do nothing). Every primary control either works or is clearly disabled with why.
@@ -64,7 +64,7 @@ The 2026-10-01 lock ("golden = Crease, Baseline runner-up, Keel out") is **super
 ## Freeze
 - No new showcase skins.
 - Keel is out of the golden track (`/showcase/keel` 404 / not in tree).
-- Design + Web Designer own site IA / README visual bar against Crease; Frontend owns PR 1 (Crease + honesty) then PR 2 (DesignProof rename); MCP owns plugin try-path docs (local `tell_*` only).
+- Design + Web Designer own site IA / README visual bar against Crease; Frontend owns PR 1 (Crease + honesty) then PR 2 (DesignProof rename); MCP owns plugin try-path docs (local `designproof_*` only).
 
 
 ---
@@ -119,4 +119,4 @@ Phase-by-phase results, exit-gate measurements, fixture counts and honest limits
 - Phase 4 — Design Data Foundry, Skill Intelligence, ablation ([feature](./features/design-data-foundry.md), [record](./plans/README.md#phase-4-record-2026-12-27--design-data-foundry-skill-intelligence-first-trained-components--held-out-ablation))
 - Phase 5 — DesignBench, trusted replay, team/SDK scaffolding ([features](./features/designbench.md), [record](./plans/README.md#phase-5-record-2026-12-27--public-designbench-signed-attestations--verification-network-ecosystemsdk))
 
-All Phase 0–5 evidence is **local working-tree, fixture-scale and uncommitted**; hosted/external items remain user-provided. See [`VISION.md`](./VISION.md#8-current-state--what-is-shipped-vs-validated-vs-planned-vs-external).
+All Phase 0–5 evidence is **committed on `master`, fixture-scale and locally validated**; hosted/external items remain user-provided. See [`VISION.md`](./VISION.md#8-current-state--what-is-shipped-vs-validated-vs-planned-vs-external).

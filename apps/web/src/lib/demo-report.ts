@@ -1,10 +1,10 @@
-// Auto-generated from fixtures/reports/tell-report.json (the deliberately-generic sample app).
+// Auto-generated from fixtures/reports/designproof-report.json (the deliberately-generic sample app).
 // Real capture so the on-load demo shows a genuine scorecard + working before/after seam.
 // Screenshot and probe PNGs omitted to keep the client bundle small; live capture fills them in.
 // Regenerate: pnpm sync:demo-report
-import type { TellReport } from "@tell/schema";
+import type { DesignProofReport } from "@designproof/schema";
 
-export const demoReport: TellReport = {
+export const demoReport: DesignProofReport = {
   "capture": {
     "url": "http://localhost:3001",
     "capturedAt": "2026-07-07T13:38:20.057Z",
@@ -2821,4 +2821,4 @@ export const demoReport: TellReport = {
     "tellScore": 0.8,
     "scoredAgainst": "baseline"
   }
-} as TellReport;
+} as DesignProofReport;

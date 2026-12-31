@@ -1,5 +1,5 @@
 {
-  "name": "@tell/probe",
+  "name": "@designproof/probe",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "test": "vitest run src"
   },
   "dependencies": {
-    "@tell/schema": "workspace:*",
+    "@designproof/schema": "workspace:*",
     "axe-core": "4.14.1",
     "playwright": "^1.61.1"
   },

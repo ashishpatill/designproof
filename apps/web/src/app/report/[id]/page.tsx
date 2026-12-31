@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import type { TellReport } from "@tell/schema";
+import type { DesignProofReport } from "@designproof/schema";
 import "../report.css";
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -39,7 +39,7 @@ function StateActions() {
 }
 
 export default function SharedReportPage({ params }: { params: { id: string } }) {
-  const [report, setReport] = useState<TellReport | null>(null);
+  const [report, setReport] = useState<DesignProofReport | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {

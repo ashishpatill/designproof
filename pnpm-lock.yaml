@@ -35,25 +35,25 @@ importers:
       '@opentelemetry/exporter-trace-otlp-http':
         specifier: ^0.220.0
         version: 0.220.0(@opentelemetry/api@1.9.1)
-      '@tell/core':
+      '@designproof/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@tell/design-skills':
+      '@designproof/design-skills':
         specifier: workspace:*
         version: link:../../packages/design-skills
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../../packages/receipt
-      '@tell/redesign':
+      '@designproof/redesign':
         specifier: workspace:*
         version: link:../../packages/redesign
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../../packages/schema
-      '@tell/taste':
+      '@designproof/taste':
         specifier: workspace:*
         version: link:../../packages/taste
-      '@tell/trust':
+      '@designproof/trust':
         specifier: workspace:*
         version: link:../../packages/trust
       '@vercel/blob':
@@ -135,16 +135,16 @@ importers:
 
   packages/acl:
     dependencies:
-      '@tell/contract':
+      '@designproof/contract':
         specifier: workspace:*
         version: link:../contract
-      '@tell/design-skills':
+      '@designproof/design-skills':
         specifier: workspace:*
         version: link:../design-skills
-      '@tell/memory':
+      '@designproof/memory':
         specifier: workspace:*
         version: link:../memory
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -166,16 +166,16 @@ importers:
 
   packages/bench:
     dependencies:
-      '@tell/eval':
+      '@designproof/eval':
         specifier: workspace:*
         version: link:../eval
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../receipt
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
-      '@tell/trust':
+      '@designproof/trust':
         specifier: workspace:*
         version: link:../trust
       zod:
@@ -197,7 +197,7 @@ importers:
 
   packages/budget:
     dependencies:
-      '@tell/probe':
+      '@designproof/probe':
         specifier: workspace:*
         version: link:../probe
       playwright:
@@ -219,55 +219,55 @@ importers:
 
   packages/cli:
     dependencies:
-      '@tell/acl':
+      '@designproof/acl':
         specifier: workspace:*
         version: link:../acl
-      '@tell/bench':
+      '@designproof/bench':
         specifier: workspace:*
         version: link:../bench
-      '@tell/budget':
+      '@designproof/budget':
         specifier: workspace:*
         version: link:../budget
-      '@tell/contract':
+      '@designproof/contract':
         specifier: workspace:*
         version: link:../contract
-      '@tell/core':
+      '@designproof/core':
         specifier: workspace:*
         version: link:../core
-      '@tell/design-skills':
+      '@designproof/design-skills':
         specifier: workspace:*
         version: link:../design-skills
-      '@tell/foundry':
+      '@designproof/foundry':
         specifier: workspace:*
         version: link:../foundry
-      '@tell/kit':
+      '@designproof/kit':
         specifier: workspace:*
         version: link:../kit
-      '@tell/memory':
+      '@designproof/memory':
         specifier: workspace:*
         version: link:../memory
-      '@tell/probe':
+      '@designproof/probe':
         specifier: workspace:*
         version: link:../probe
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../receipt
-      '@tell/scan':
+      '@designproof/scan':
         specifier: workspace:*
         version: link:../scan
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
-      '@tell/sdk':
+      '@designproof/sdk':
         specifier: workspace:*
         version: link:../sdk
-      '@tell/taste':
+      '@designproof/taste':
         specifier: workspace:*
         version: link:../taste
-      '@tell/team':
+      '@designproof/team':
         specifier: workspace:*
         version: link:../team
-      '@tell/trust':
+      '@designproof/trust':
         specifier: workspace:*
         version: link:../trust
       zod:
@@ -289,7 +289,7 @@ importers:
 
   packages/contract:
     dependencies:
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -311,13 +311,13 @@ importers:
 
   packages/core:
     dependencies:
-      '@tell/redesign':
+      '@designproof/redesign':
         specifier: workspace:*
         version: link:../redesign
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
-      '@tell/taste':
+      '@designproof/taste':
         specifier: workspace:*
         version: link:../taste
       playwright:
@@ -345,7 +345,7 @@ importers:
 
   packages/design-skills:
     dependencies:
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -370,46 +370,46 @@ importers:
 
   packages/eval:
     dependencies:
-      '@tell/acl':
+      '@designproof/acl':
         specifier: workspace:*
         version: link:../acl
-      '@tell/bench':
+      '@designproof/bench':
         specifier: workspace:*
         version: link:../bench
-      '@tell/budget':
+      '@designproof/budget':
         specifier: workspace:*
         version: link:../budget
-      '@tell/contract':
+      '@designproof/contract':
         specifier: workspace:*
         version: link:../contract
-      '@tell/foundry':
+      '@designproof/foundry':
         specifier: workspace:*
         version: link:../foundry
-      '@tell/kit':
+      '@designproof/kit':
         specifier: workspace:*
         version: link:../kit
-      '@tell/memory':
+      '@designproof/memory':
         specifier: workspace:*
         version: link:../memory
-      '@tell/probe':
+      '@designproof/probe':
         specifier: workspace:*
         version: link:../probe
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../receipt
-      '@tell/scan':
+      '@designproof/scan':
         specifier: workspace:*
         version: link:../scan
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
-      '@tell/sdk':
+      '@designproof/sdk':
         specifier: workspace:*
         version: link:../sdk
-      '@tell/team':
+      '@designproof/team':
         specifier: workspace:*
         version: link:../team
-      '@tell/trust':
+      '@designproof/trust':
         specifier: workspace:*
         version: link:../trust
       playwright:
@@ -431,10 +431,10 @@ importers:
 
   packages/foundry:
     dependencies:
-      '@tell/memory':
+      '@designproof/memory':
         specifier: workspace:*
         version: link:../memory
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -456,13 +456,13 @@ importers:
 
   packages/kit:
     dependencies:
-      '@tell/contract':
+      '@designproof/contract':
         specifier: workspace:*
         version: link:../contract
-      '@tell/memory':
+      '@designproof/memory':
         specifier: workspace:*
         version: link:../memory
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -487,22 +487,22 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(zod@3.25.76)
-      '@tell/core':
+      '@designproof/core':
         specifier: workspace:*
         version: link:../core
-      '@tell/design-skills':
+      '@designproof/design-skills':
         specifier: workspace:*
         version: link:../design-skills
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../receipt
-      '@tell/redesign':
+      '@designproof/redesign':
         specifier: workspace:*
         version: link:../redesign
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
-      '@tell/taste':
+      '@designproof/taste':
         specifier: workspace:*
         version: link:../taste
       zod:
@@ -524,7 +524,7 @@ importers:
 
   packages/memory:
     dependencies:
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -546,7 +546,7 @@ importers:
 
   packages/probe:
     dependencies:
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       axe-core:
@@ -571,7 +571,7 @@ importers:
 
   packages/receipt:
     dependencies:
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -590,7 +590,7 @@ importers:
 
   packages/redesign:
     dependencies:
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
     devDependencies:
@@ -606,7 +606,7 @@ importers:
 
   packages/scan:
     dependencies:
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       postcss:
@@ -638,13 +638,13 @@ importers:
 
   packages/sdk:
     dependencies:
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../receipt
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
-      '@tell/trust':
+      '@designproof/trust':
         specifier: workspace:*
         version: link:../trust
       zod:
@@ -669,7 +669,7 @@ importers:
       '@google/generative-ai':
         specifier: ^0.21.0
         version: 0.21.0
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -685,10 +685,10 @@ importers:
 
   packages/team:
     dependencies:
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../receipt
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:
@@ -710,10 +710,10 @@ importers:
 
   packages/trust:
     dependencies:
-      '@tell/receipt':
+      '@designproof/receipt':
         specifier: workspace:*
         version: link:../receipt
-      '@tell/schema':
+      '@designproof/schema':
         specifier: workspace:*
         version: link:../schema
       zod:

@@ -7,7 +7,7 @@ import {
 
 export const MOTION_PACKS = [
   {
-    id: "tell-motion-timeline",
+    id: "designproof-motion-timeline",
     title: "Motion timeline",
     purpose: "Seek-safe beats bound to the brief metaphor and page shape.",
     inputs: ["DesignBrief", "ConceptSpec", "siteKind", "specimen.motion.json"],
@@ -17,7 +17,7 @@ export const MOTION_PACKS = [
     motionLevels: ["subtle-micro", "light-scroll-reveals", "scroll-narrative", "immersive"],
   },
   {
-    id: "tell-physics-fold",
+    id: "designproof-physics-fold",
     title: "Physics fold",
     purpose: "Bounded fold, stack, settle, and crease-line page-shape motion.",
     inputs: ["concept metaphor", "layout regions", "motion budget"],
@@ -36,7 +36,7 @@ export const MOTION_PACKS = [
     motionLevels: ["light-scroll-reveals", "scroll-narrative", "immersive"],
   },
   {
-    id: "tell-shader-band",
+    id: "designproof-shader-band",
     title: "Shader band",
     purpose: "One lazy immersive material band with an honest still fallback.",
     inputs: ["concept material", "DesignProof accent", "performance budget"],
@@ -46,7 +46,7 @@ export const MOTION_PACKS = [
     motionLevels: ["immersive"],
   },
   {
-    id: "tell-audio-caption",
+    id: "designproof-audio-caption",
     title: "Audio caption",
     purpose: "Optional caption cues synced to the specimen seek clock.",
     inputs: ["approved script", "timeline labels", "locale"],
@@ -56,7 +56,7 @@ export const MOTION_PACKS = [
     motionLevels: ["subtle-micro", "light-scroll-reveals", "scroll-narrative", "immersive"],
   },
   {
-    id: "tell-render-ship",
+    id: "designproof-render-ship",
     title: "Render ship",
     purpose: "Frame review and repeatable poster, contact sheet, and MP4 handoff.",
     inputs: ["verified specimen", "specimen.motion.json", "proof-verify pass id"],

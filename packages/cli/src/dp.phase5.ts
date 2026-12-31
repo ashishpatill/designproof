@@ -7,8 +7,8 @@ import {
   verifyReceipt,
   type TrustedOidcClaims,
   type TrustedReplayEvidence,
-} from "@tell/receipt";
-import type { BenchRunReport, HumanReviewRecord, ReceiptV1, RuleRegistry, TrustPolicy } from "@tell/schema";
+} from "@designproof/receipt";
+import type { BenchRunReport, HumanReviewRecord, ReceiptV1, RuleRegistry, TrustPolicy } from "@designproof/schema";
 import {
   PR_COMMENT_MARKER,
   badgeStatusFor,
@@ -22,7 +22,7 @@ import {
   signTrustedReplay,
   validateHumanReview,
   verifyTrustedReceipt,
-} from "@tell/trust";
+} from "@designproof/trust";
 import {
   buildBenchReceipt,
   buildLeaderboard,
@@ -35,7 +35,7 @@ import {
   sealHoldoutSuite,
   unsealHoldoutManifest,
   verifySuiteIntegrity,
-} from "@tell/bench";
+} from "@designproof/bench";
 import {
   aggregateUsage,
   appendTeamOp,
@@ -50,7 +50,7 @@ import {
   resolveFeatureFlags,
   validateSsoIdentity,
   verifyAuditArchiveManifest,
-} from "@tell/team";
+} from "@designproof/team";
 import {
   admissionVerdict,
   createRulePackStore,
@@ -63,7 +63,7 @@ import {
   verifyPackAgainstLock,
   verifyRulePackSignature,
   type PublicKeyMap,
-} from "@tell/sdk";
+} from "@designproof/sdk";
 
 /**
  * Phase 5 CLI surfaces (CLI-only; MCP catalog stays at 11 tools):

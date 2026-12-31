@@ -1,6 +1,6 @@
-import { BenchSubmission, type BenchMetrics, type BenchRunGates, type BenchSubmission as Submission, type BenchSuiteManifest as Suite } from "@tell/schema";
-import type { BinaryConfusionCounts } from "@tell/eval";
-import { canonicalSha256 } from "@tell/receipt";
+import { BenchSubmission, type BenchMetrics, type BenchRunGates, type BenchSubmission as Submission, type BenchSuiteManifest as Suite } from "@designproof/schema";
+import type { BinaryConfusionCounts } from "@designproof/eval";
+import { canonicalSha256 } from "@designproof/receipt";
 import { suiteSha256 } from "./manifest";
 
 /**

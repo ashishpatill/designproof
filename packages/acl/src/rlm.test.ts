@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RlmBudgets, type MicroProofCheck } from "@tell/schema";
+import { RlmBudgets, type MicroProofCheck } from "@designproof/schema";
 import { planRlmTree, runRlmBuild, type NodeBuildOutput, type PlannedNode, type RlmNodeInput } from "./rlm";
 import { distinctivenessBudgetFor, getGrammarPack } from "./grammars";
 

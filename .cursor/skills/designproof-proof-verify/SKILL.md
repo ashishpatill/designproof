@@ -1,13 +1,13 @@
 ---
-name: tell-proof-verify
-description: Runs Tell Proof verification after UI changes — patch mode (apply patch + recapture URL) or preview mode (generated previewHtml). Returns pass/review/fail. Use when verifying agent UI edits, generated Studio previews, before merge, or when tell_proof_verify MCP is available.
+name: designproof-proof-verify
+description: Runs DesignProof verification after UI changes — patch mode (apply patch + recapture URL) or preview mode (generated previewHtml). Returns pass/review/fail. Use when verifying agent UI edits, generated Studio previews, before merge, or when designproof_proof_verify MCP is available.
 ---
 
-# Tell Proof verify workflow
+# DesignProof verify workflow
 
 ## When to use
 
-- After drafting a redesign patch with `tell_redesign` / `tell_apply`
+- After drafting a redesign patch with `designproof_redesign` / `designproof_apply`
 - Before merging a frontend PR that changes rendered UI
 - When Ashish asks whether a visual fix actually improved the surface
 
@@ -16,10 +16,10 @@ description: Runs Tell Proof verification after UI changes — patch mode (apply
 ### Patch mode (live URL + candidate diff)
 
 ```
-1. tell_diagnose on the running preview URL
-2. tell_redesign with direction (e.g. "editorial")
-3. tell_apply with projectRoot set to the workspace
-4. tell_proof_verify { url, patch, projectRoot }
+1. designproof_diagnose on the running preview URL
+2. designproof_redesign with direction (e.g. "editorial")
+3. designproof_apply with projectRoot set to the workspace
+4. designproof_proof_verify { url, patch, projectRoot }
 5. Read proof.newTells / proof.bannedTellsAfter before the score delta
 6. Read the critique block: fix frame tells first, one round at a time
 7. If status is "failed" and reverted is true → revise patch and retry
@@ -29,8 +29,8 @@ description: Runs Tell Proof verification after UI changes — patch mode (apply
 ### Preview mode (generated HTML — Phase 5 proof input)
 
 ```
-1. tell_design_from_features → { spec, previewHtml }
-2. tell_proof_verify { previewHtml, spec? }   // do not also pass url+patch
+1. designproof_design_from_features → { spec, previewHtml }
+2. designproof_proof_verify { previewHtml, spec? }   // do not also pass url+patch
 3. HTML budgets run first (transfer ≤2048KB, ≤3 script tags, no http:// assets, viewport meta)
 4. Disposable localhost serve + one capture; mode is "preview"; scoreDelta is 0 (no before baseline)
 5. Honest ceiling is "review" unless a gate ban ships (then "failed") — do not treat review as passed
@@ -84,7 +84,7 @@ The result carries a `critique` block planned by `packages/taste` (`planCritique
 ## Web path
 
 1. Set up repo locally (`/api/setup/start`)
-2. Draft fix in Tell Report UI
+2. Draft fix in DesignProof report UI
 3. Click **Prove patch** — uses `/api/proof/apply`
 4. Compare before/after screenshots and score delta
 
@@ -100,8 +100,8 @@ The result carries a `critique` block planned by `packages/taste` (`planCritique
 
 - Skill: `designproof-anti-slop` — detectors, registry rules, fixture DoD, bounded critique
 - Skill: `designproof-taste-loop` — subject, direction and imagery before the gate
-- Skill: `tell-mcp-tools`
-- Skill: `tell-dogfood-audit`
+- Skill: `designproof-mcp-tools`
+- Skill: `designproof-dogfood-audit`
 - Skill: `gates-until-verified` — acceptance-gate loop around this verify path
 - Skill: `agency-quality-site` — for **new** marketing sites, run typography → spacing → motion → 375px polish *before* proof-verify; keep axes isolated
 - `docs/skills/designproof-tells-registry.md`, `packages/core/src/proof-verify.ts`, `packages/core/src/detectors/frame.ts`, `packages/taste/src/critique-loop.ts`

@@ -6,9 +6,9 @@
 // `after` values — emitting genuine unified diffs with true surrounding context.
 //
 // Matching on VALUES (not structure) covers plain-CSS, CSS-vars, and Tailwind-config projects
-// with one deterministic, zero-LLM strategy — consistent with Tell's trustworthy core.
+// with one deterministic, zero-LLM strategy — consistent with DesignProof's trustworthy core.
 
-import type { BrandDNA, CapturePayload, DesignFingerprint, Reconciliation } from "@tell/schema";
+import type { BrandDNA, CapturePayload, DesignFingerprint, Reconciliation } from "@designproof/schema";
 import { parseColor } from "./color";
 import { resolveDirection } from "./scales";
 import { buildRestylePlan } from "./restyle";
@@ -225,12 +225,12 @@ export function buildAppendedOverridePatch(reconciliation: Reconciliation, sourc
   // global/variable selectors.
   const stableCss = reconciliation.css
     .replace(/\[data-tell-id="[^"]+"\]\{[^}]*\}\n?/g, "")
-    .replace(/^\s*--tell-(display|body|mono):.*$/gm, "")
+    .replace(/^\s*--designproof-(display|body|mono):.*$/gm, "")
     .replace(/\s*font-family:[^;]+!important;?/g, "")
     .trim();
   const addition = [
     "",
-    "/* Tell Proof · candidate repair (verified in a disposable checkout) */",
+    "/* DesignProof · candidate repair (verified in a disposable checkout) */",
     stableCss,
   ].filter((line) => line !== "").join("\n").split("\n");
   const context = originalLines.slice(Math.max(0, originalLines.length - 3));

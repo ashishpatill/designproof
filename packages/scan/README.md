@@ -1,4 +1,4 @@
-# @tell/scan — Static design-contract scanner (Phase 1)
+# @designproof/scan — Static design-contract scanner (Phase 1)
 
 Deterministic static scanner using the TypeScript compiler API (TS/TSX/JS/JSX)
 and PostCSS (CSS). Zero LLM calls. 12 rules, each with `ruleId` (`DP-AREA-NNN`),

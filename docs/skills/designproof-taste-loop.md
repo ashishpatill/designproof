@@ -1,10 +1,10 @@
 # designproof-taste-loop: subject-first direction, art direction, imagery
-> **DesignProof-owned stub.** Learned from public patterns only ([Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT). Nothing vendored, forked, submoduled, or copied. Not a Tell MCP (Model Context Protocol) tool; the catalog stays eleven today and nineteen by replacement. No public MCP endpoint.
+> **DesignProof-owned stub.** Learned from public patterns only ([Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT). Nothing vendored, forked, submoduled, or copied. Not a DesignProof MCP (Model Context Protocol) tool; the catalog stays eleven today and nineteen by replacement. No public MCP endpoint.
 
 **Status:** near-term (learn). **Inspiration:** Leonxlnx/taste-skill (art direction + real-browser inspect + look-and-fix).
 
 ## Purpose
-Make DesignProof's staged design and proof loop decide a look from the **subject**, then **measure** and **critique** the result — so generate does not default to the average landing page. Extends existing Crease first-screen bar, swap test, and `tell_proof_verify`; does not replace `designFromFeatures`.
+Make DesignProof's staged design and proof loop decide a look from the **subject**, then **measure** and **critique** the result — so generate does not default to the average landing page. Extends existing Crease first-screen bar, swap test, and `designproof_proof_verify`; does not replace `designFromFeatures`.
 
 ## Learned (the pattern, not the code)
 - Models invent a category default unless a stage **deals a shortlist of researched directions** and the agent must pick one tied to this client's inventory (name, place, materials, numbers that competitors lack).

@@ -193,7 +193,7 @@ function motionScale(): Record<string, string> {
   };
 }
 
-/** Locked control-plane specimen palette — cool void, not Tell terracotta. */
+/** Locked control-plane specimen palette — cool void, not DesignProof terracotta. */
 function keelColors() {
   const paper = "#0e1114";
   const ink = "#e8eef4";
@@ -309,7 +309,7 @@ export function buildTokens(
   };
 }
 
-/** Map aesthetic lean → Tell redesign direction id for seam/reconcile reuse. */
+/** Map aesthetic lean → DesignProof redesign direction id for seam/reconcile reuse. */
 export function tellDirectionForLean(lean: AestheticLean): string {
   switch (lean) {
     case "minimal-clean":

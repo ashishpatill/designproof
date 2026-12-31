@@ -33,8 +33,8 @@
   4. Backblaze B2 account/bucket + Postgres/DuckDB catalogue ownership;
   5. first model-training target — Design Critic reward model + repair adapter before RLVR planner, open-weight bases, rented GPU at Silver/Gold thresholds;
   6. external skill ingest — permissive licences only, attribution ledger, sandbox review.
-- **What changes in emphasis:** (i) the 2026-12-27 decisions are the floor; §8–§9 of this addendum add consent tiers, purpose separation, holdout and revocation rules **on top** of decision 3; (ii) decision 5's "first trained model" is unchanged, but no GPU/LLM training starts until the real-data ablation gate in §10 is met; (iii) `@tell/foundry`'s deterministic `linear-pairwise-logistic` critic remains the baseline, not a substitute for a human study.
-- **Unchanged guardrails:** deterministic core (`packages/core`, baseline `packages/redesign`) has zero LLM calls; `VERIFIED_PROOF`, `PROVISIONAL_ESTIMATE`, `TASTE_JUDGMENT` never merge; `tell_apply` returns patch text only and never writes files; humans approve merges; local CI only; no secrets, `.env`, training data or personal absolute paths in git; tested status claims only.
+- **What changes in emphasis:** (i) the 2026-12-27 decisions are the floor; §8–§9 of this addendum add consent tiers, purpose separation, holdout and revocation rules **on top** of decision 3; (ii) decision 5's "first trained model" is unchanged, but no GPU/LLM training starts until the real-data ablation gate in §10 is met; (iii) `@designproof/foundry`'s deterministic `linear-pairwise-logistic` critic remains the baseline, not a substitute for a human study.
+- **Unchanged guardrails:** deterministic core (`packages/core`, baseline `packages/redesign`) has zero LLM calls; `VERIFIED_PROOF`, `PROVISIONAL_ESTIMATE`, `TASTE_JUDGMENT` never merge; `designproof_apply` returns patch text only and never writes files; humans approve merges; local CI only; no secrets, `.env`, training data or personal absolute paths in git; tested status claims only.
 
 ---
 
@@ -149,7 +149,7 @@ Do not let a receipt carry an "approved" flag that agents can mint. Introduce a 
 - Hash binding proves integrity of the bytes and determinism of the measurement, **not** that the verifier was honest, that the build is deployable, or that the page is good in unmeasured states. Trusted proof still needs external clean-checkout re-execution and signing (not shipped).
 - Local receipts are self-attested; none of this prevents an agent from fabricating a local receipt. The cap stays.
 - `artifactRoot` covers what the probe captured; states not in the matrix remain unverified gaps and must be reported as such.
-- Schema-first rule: any implementation must add `@tell/schema` types + tests, update `@tell/receipt` canonicalisation/verification, update adapters/CLI, keep the MCP catalog at 11 (extend payloads, not tools), and document the migration for v1 fixtures.
+- Schema-first rule: any implementation must add `@designproof/schema` types + tests, update `@designproof/receipt` canonicalisation/verification, update adapters/CLI, keep the MCP catalog at 11 (extend payloads, not tools), and document the migration for v1 fixtures.
 
 ### 5.5 Exit gate (for a future phase card)
 
@@ -192,14 +192,14 @@ A signal (e.g., "visual hierarchy", "distinctiveness", "tone consistency") is ad
 
 ### 6.4 Where it lives / exit gate
 
-- Code: admission harness and fixtures in `@tell/eval`; registry types in `@tell/schema`; panel runner and reading in `@tell/taste`; ACL tournament consumes only admitted signals. No MCP catalog change.
+- Code: admission harness and fixtures in `@designproof/eval`; registry types in `@designproof/schema`; panel runner and reading in `@designproof/taste`; ACL tournament consumes only admitted signals. No MCP catalog change.
 - Exit gate: fixture suite with paired defect/repair cases and canary attacks; published admission report where failures are reported; a judge-change test proving re-admission is required; tournament test proving unadmitted signals cannot affect a gate; calibration numbers limited to fixtures until a real designer study exists. A human-designer calibration study is a separate budgeted task, not claimed here.
 
 ---
 
 ## 7. Proposal C — Memory: raw events, pairwise preferences and version-keyed re-derivation
 
-> **Status:** proposal. `packages/memory` exists (profile, brand DNA, house tells, anti-rut, ledger, sync). `packages/foundry/src/training.ts` already builds pairwise rows from episodes and trains a deterministic `linear-pairwise-logistic` critic. `packages/acl/src/taste.ts` uses ≤3 pairwise trade-off cards. The `@tell/memory` ledger has no raw-event append-only contract, no derivation-version keying, and no portable preference export described here.
+> **Status:** proposal. `packages/memory` exists (profile, brand DNA, house tells, anti-rut, ledger, sync). `packages/foundry/src/training.ts` already builds pairwise rows from episodes and trains a deterministic `linear-pairwise-logistic` critic. `packages/acl/src/taste.ts` uses ≤3 pairwise trade-off cards. The `@designproof/memory` ledger has no raw-event append-only contract, no derivation-version keying, and no portable preference export described here.
 
 ### 7.1 Contract
 
@@ -225,8 +225,8 @@ A signal (e.g., "visual hierarchy", "distinctiveness", "tone consistency") is ad
 
 | Piece | Today | Proposal |
 |---|---|---|
-| Pairwise rows from episodes | `@tell/foundry` builds pairs and trains deterministic critic | Add rationale/observation schema, link to memory events; keep foundry as consumer |
-| Taste cards | ≤3 pairwise cards (`@tell/acl`) | Persist choices as `PreferenceObservationV1`; feed memory |
+| Pairwise rows from episodes | `@designproof/foundry` builds pairs and trains deterministic critic | Add rationale/observation schema, link to memory events; keep foundry as consumer |
+| Taste cards | ≤3 pairwise cards (`@designproof/acl`) | Persist choices as `PreferenceObservationV1`; feed memory |
 | Memory ledger | Profile/brand DNA/house tells/anti-rut, local | Append-only raw events, version-keyed derivations, tombstones/re-derive, export |
 | Recipe for per-user model | Not explicit | Mixture-of-users posterior from few pairwise choices; minimum-evidence rule |
 | Unary labels | Present in sources | Demoted to weak telemetry / contrast-only |
@@ -237,7 +237,7 @@ A signal (e.g., "visual hierarchy", "distinctiveness", "tone consistency") is ad
 
 ## 8. Proposal D — Consent-first Verified Work Flywheel (S0–S3)
 
-> **Status:** proposal (policy + additive code). `@tell/foundry` exists with episodes, consent records (`WorkspaceConsentRecord`: workspaceId, trainingConsent, scope `none|anonymized|full`, policyVersion, grantedBy/At, expiresAt, revokedAt/By/reason), tombstones, redaction reports, B2/object-store adapters and a dataset gate. There has been **no live S1 launch, no real customer dataset, no B2 upload, no commercial licensing, no DPIA.** All numbers in the Phase 4 record are fixture-scale.
+> **Status:** proposal (policy + additive code). `@designproof/foundry` exists with episodes, consent records (`WorkspaceConsentRecord`: workspaceId, trainingConsent, scope `none|anonymized|full`, policyVersion, grantedBy/At, expiresAt, revokedAt/By/reason), tombstones, redaction reports, B2/object-store adapters and a dataset gate. There has been **no live S1 launch, no real customer dataset, no B2 upload, no commercial licensing, no DPIA.** All numbers in the Phase 4 record are fixture-scale.
 
 ### 8.1 Four tiers
 
@@ -282,17 +282,17 @@ Mapping to the existing schema: S0 = `scope: "none"` (trainingConsent false); S1
 
 ### 8.5 Additive changes that would implement this (later cards)
 
-- `@tell/schema`: consent purpose/licensing split, `MemoryEventV1`, `PreferenceObservationV1`, `DerivedMemoryView`, deletion audit entries; keep v1 valid.
-- `@tell/memory`: append-only event store, derivation engine with version keys, tombstones/re-derive, export/import.
-- `@tell/foundry`: consent policy version bump, purpose scope checks, deletion propagation, provenance manifest fields, dataset build rejects missing consent/redaction/holdout; redaction tests; no live upload by default.
-- `@tell/acl` / `@tell/taste`: persist taste choices and eliminations as observations; consume per-user posterior; never turn unary outcomes into labels.
+- `@designproof/schema`: consent purpose/licensing split, `MemoryEventV1`, `PreferenceObservationV1`, `DerivedMemoryView`, deletion audit entries; keep v1 valid.
+- `@designproof/memory`: append-only event store, derivation engine with version keys, tombstones/re-derive, export/import.
+- `@designproof/foundry`: consent policy version bump, purpose scope checks, deletion propagation, provenance manifest fields, dataset build rejects missing consent/redaction/holdout; redaction tests; no live upload by default.
+- `@designproof/acl` / `@designproof/taste`: persist taste choices and eliminations as observations; consume per-user posterior; never turn unary outcomes into labels.
 - CLI/UX: explicit "what leaves this machine" preview; export; forget; consent state visible; no new MCP tools.
 
 ---
 
 ## 9. Proposal E — DesignBench integrity and verification environments
 
-> **Status:** proposal. `@tell/bench`, `@tell/trust`, DesignBench open suite, sealed holdout, scoring, State-of-UI reports, badges and Ed25519 attestations exist at Phase 5 local-only scope. External hosted leaderboard/verify store, Sigstore/OIDC and real CI are not shipped.
+> **Status:** proposal. `@designproof/bench`, `@designproof/trust`, DesignBench open suite, sealed holdout, scoring, State-of-UI reports, badges and Ed25519 attestations exist at Phase 5 local-only scope. External hosted leaderboard/verify store, Sigstore/OIDC and real CI are not shipped.
 
 ### 9.1 DesignBench integrity
 
@@ -319,16 +319,16 @@ A public report from a fixture-scale environment suite: planted defects detected
 **First 90 days (no new MCP tools, additive schema/tests/docs first)**
 
 1. Approve strategy and the six decisions (§14). Publish this addendum as the plan-of-record extension and refresh the stale plan index status line (landed, committed baseline).
-2. `@tell/schema` additive v2 sketches + tests: Receipt V2 fields (artifact root, intent hash, per-gate evidence, before/after, taste evidence block), `ChangeAuthorizationV1`, `PreferenceObservationV1`, `MemoryEventV1`, `DerivedMemoryView`, consent purpose/licensing split; v1 fixtures must remain valid.
-3. `@tell/receipt`/`@tell/probe`: canonical artifact snapshot manifest + root hashing; tamper/staleness tests; `ChangeAuthorizationV1` validation (still self-attested locally; trusted replay stays external).
-4. Judge admission fixtures and harness in `@tell/eval`; registry shape in schema; report even if signals fail admission.
+2. `@designproof/schema` additive v2 sketches + tests: Receipt V2 fields (artifact root, intent hash, per-gate evidence, before/after, taste evidence block), `ChangeAuthorizationV1`, `PreferenceObservationV1`, `MemoryEventV1`, `DerivedMemoryView`, consent purpose/licensing split; v1 fixtures must remain valid.
+3. `@designproof/receipt`/`@designproof/probe`: canonical artifact snapshot manifest + root hashing; tamper/staleness tests; `ChangeAuthorizationV1` validation (still self-attested locally; trusted replay stays external).
+4. Judge admission fixtures and harness in `@designproof/eval`; registry shape in schema; report even if signals fail admission.
 5. Start S0 dogfood instrumentation and partner recruitment (S2); draft DPIA/legal brief before any S1.
 6. Metrics baseline: define the scorecard in §11 and capture current numbers (most will be zero — record them honestly).
 
 **Days 90–180**
 
 7. Memory derivation engine + pairwise persistence from taste cards/tournaments; export/forget tests; synthetic personalisation test.
-8. `@tell/foundry` consent-v2 enforcement, provenance, deletion propagation; holdout lock test; dataset build rejects missing fields.
+8. `@designproof/foundry` consent-v2 enforcement, provenance, deletion propagation; holdout lock test; dataset build rejects missing fields.
 9. **Gate G1 (data ablation):** on a frozen holdout, real dogfood/partner-derived pairs beat matched synthetic/generic rows and random on the deterministic critic. If not, report the negative result and do not proceed to S1/GPU.
 10. Verification environment v1 with planted defects, decoys and canaries; DesignBench re-execution integrity test.
 

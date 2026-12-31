@@ -7,7 +7,7 @@
 // depth → accent → recipes → layout. Everything ships as !important element/role rules that
 // win in the sandboxed "after" iframe.
 
-import type { BrandDNA, CapturePayload, ComputedStyleSample, DesignFingerprint } from "@tell/schema";
+import type { BrandDNA, CapturePayload, ComputedStyleSample, DesignFingerprint } from "@designproof/schema";
 import { clamp, contrastRatio, hslHex, parseColor, px, pxList, rgbToHsl, type Hsl } from "./color";
 import { ELEVATION, snapSpace, snapType, tameAccent } from "./scales";
 import type { Direction } from "./directions";
@@ -439,18 +439,18 @@ function counterUnsampledLightText(snapshotHtml: string, p: Palette): EmittedRul
 
 export function emitRestyleCss(plan: RestylePlan): string {
   const p = plan.palette;
-  const header = `/* Tell · ${plan.direction.label} — v2 art-directed restyle of the captured page */
+  const header = `/* DesignProof · ${plan.direction.label} — v2 art-directed restyle of the captured page */
 :root{
-  --tell-display:"${plan.display}";
-  --tell-body:"${plan.body}";
-  --tell-mono:"${plan.mono}";
-  --tell-accent:${plan.accentAfter};
-  --tell-accent-ink:${plan.accentInk};
-  --tell-accent-text:${p.accentText};
-  --tell-radius:${plan.radius};
-  --tell-paper:${plan.surface};
-  --tell-paper-alt:${p.paperAlt};
-  --tell-ink:${plan.ink};
+  --designproof-display:"${plan.display}";
+  --designproof-body:"${plan.body}";
+  --designproof-mono:"${plan.mono}";
+  --designproof-accent:${plan.accentAfter};
+  --designproof-accent-ink:${plan.accentInk};
+  --designproof-accent-text:${p.accentText};
+  --designproof-radius:${plan.radius};
+  --designproof-paper:${plan.surface};
+  --designproof-paper-alt:${p.paperAlt};
+  --designproof-ink:${plan.ink};
 }`;
   const remap = plan.remapVars.length
     ? `\n:root{\n${plan.remapVars.map((v) => `  ${v.name}: ${plan.accentAfter} !important;`).join("\n")}\n}`

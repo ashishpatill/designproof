@@ -1,11 +1,11 @@
-import { canonicalSha256 } from "@tell/receipt";
+import { canonicalSha256 } from "@designproof/receipt";
 import {
   BenchRunReport,
   Leaderboard,
   type BenchRunReport as Report,
   type Leaderboard as LeaderboardT,
   type LeaderboardEntry,
-} from "@tell/schema";
+} from "@designproof/schema";
 
 /**
  * Reproducible leaderboard spec.

@@ -16,7 +16,7 @@ import {
   type ControlProps,
   type PaintedControl,
 } from "./index";
-import { decodePng } from "@tell/probe";
+import { decodePng } from "@designproof/probe";
 
 const PROPS: ControlProps = {
   bg: "rgb(20, 30, 40)",

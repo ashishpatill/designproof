@@ -1,20 +1,20 @@
 #!/usr/bin/env tsx
 /**
- * Compare two TellReport JSON files (or a live preview vs a committed baseline)
+ * Compare two DesignProofReport JSON files (or a live preview vs a committed baseline)
  * using the same compareProofReports verdict as /api/proof/verify mode=compare.
  *
  * Env:
- *   TELL_BEFORE_REPORT  path to before TellReport JSON (default: fixtures/reports/tell-report.json)
- *   TELL_AFTER_REPORT   path to after TellReport JSON (optional if TELL_PREVIEW_URL set)
- *   TELL_PREVIEW_URL    if set and TELL_AFTER_REPORT unset, diagnose this URL as "after"
- *   TELL_PROOF_URL      URL label recorded in proof (defaults to preview or before capture url)
- *   TELL_FAIL_ON        comma list of statuses that fail the job (default: failed)
+ *   DESIGNPROOF_BEFORE_REPORT  path to before DesignProofReport JSON (default: fixtures/reports/designproof-report.json)
+ *   DESIGNPROOF_AFTER_REPORT   path to after DesignProofReport JSON (optional if DESIGNPROOF_PREVIEW_URL set)
+ *   DESIGNPROOF_PREVIEW_URL    if set and DESIGNPROOF_AFTER_REPORT unset, diagnose this URL as "after"
+ *   DESIGNPROOF_PROOF_URL      URL label recorded in proof (defaults to preview or before capture url)
+ *   DESIGNPROOF_FAIL_ON        comma list of statuses that fail the job (default: failed)
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { captureUrl, compareProofReports, diagnoseCapture, loadDesignDoc, shouldApplyDesignDoc } from "@tell/core";
-import { TellReport } from "@tell/schema";
+import { captureUrl, compareProofReports, diagnoseCapture, loadDesignDoc, shouldApplyDesignDoc } from "@designproof/core";
+import { DesignProofReport } from "@designproof/schema";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(scriptDir, "..");
@@ -26,29 +26,29 @@ function resolveRepoPath(p: string): string {
   return join(repoRoot, p);
 }
 
-async function loadReport(path: string): Promise<TellReport> {
-  return TellReport.parse(JSON.parse(readFileSync(resolveRepoPath(path), "utf8")));
+async function loadReport(path: string): Promise<DesignProofReport> {
+  return DesignProofReport.parse(JSON.parse(readFileSync(resolveRepoPath(path), "utf8")));
 }
 
 async function main(): Promise<void> {
-  const beforePath = process.env.TELL_BEFORE_REPORT ?? "fixtures/reports/tell-report.json";
-  const afterPath = process.env.TELL_AFTER_REPORT;
-  const previewUrl = process.env.TELL_PREVIEW_URL ?? process.env.PREVIEW_URL ?? "";
+  const beforePath = process.env.DESIGNPROOF_BEFORE_REPORT ?? "fixtures/reports/designproof-report.json";
+  const afterPath = process.env.DESIGNPROOF_AFTER_REPORT;
+  const previewUrl = process.env.DESIGNPROOF_PREVIEW_URL ?? process.env.PREVIEW_URL ?? "";
   const failOn = new Set(
-    (process.env.TELL_FAIL_ON ?? "failed")
+    (process.env.DESIGNPROOF_FAIL_ON ?? "failed")
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean),
   );
 
-  const compareSelf = process.env.TELL_COMPARE_SELF === "1" || process.env.TELL_COMPARE_SELF === "true";
+  const compareSelf = process.env.DESIGNPROOF_COMPARE_SELF === "1" || process.env.DESIGNPROOF_COMPARE_SELF === "true";
 
-  let beforeReport: TellReport;
-  let afterReport: TellReport;
+  let beforeReport: DesignProofReport;
+  let afterReport: DesignProofReport;
 
   if (compareSelf && previewUrl) {
     // Live smoke: diagnose the preview once and compare the report to itself.
-    // Avoid scoring the generic-app fixture against an unrelated Tell web preview.
+    // Avoid scoring the generic-app fixture against an unrelated DesignProof web preview.
     const capture = await captureUrl(previewUrl);
     const designDoc = shouldApplyDesignDoc(previewUrl) ? await loadDesignDoc() : undefined;
     const live = diagnoseCapture(capture, undefined, designDoc);
@@ -63,19 +63,19 @@ async function main(): Promise<void> {
       const designDoc = shouldApplyDesignDoc(previewUrl) ? await loadDesignDoc() : undefined;
       afterReport = diagnoseCapture(capture, undefined, designDoc);
     } else {
-      console.error("Set TELL_AFTER_REPORT or TELL_PREVIEW_URL for the after report.");
+      console.error("Set DESIGNPROOF_AFTER_REPORT or DESIGNPROOF_PREVIEW_URL for the after report.");
       process.exit(1);
     }
   }
 
-  const url = process.env.TELL_PROOF_URL || previewUrl || afterReport.capture.url || beforeReport.capture.url;
+  const url = process.env.DESIGNPROOF_PROOF_URL || previewUrl || afterReport.capture.url || beforeReport.capture.url;
   const { status, proof } = compareProofReports(beforeReport, afterReport, url);
 
-  const outPath = resolveRepoPath(process.env.TELL_PROOF_REPORT_PATH ?? "tell-proof-compare.json");
+  const outPath = resolveRepoPath(process.env.DESIGNPROOF_PROOF_REPORT_PATH ?? "designproof-proof-compare.json");
   writeFileSync(outPath, JSON.stringify({ status, proof, beforeScore: proof.beforeScore, afterScore: proof.afterScore }, null, 2));
 
   const lines = [
-    "## Tell Proof — report compare",
+    "## DesignProof — report compare",
     "",
     `**Status:** \`${status}\``,
     `**URL:** ${url}`,
@@ -93,7 +93,7 @@ async function main(): Promise<void> {
   }
 
   if (failOn.has(status)) {
-    console.error(`Proof compare status "${status}" is in TELL_FAIL_ON (${[...failOn].join(", ")}).`);
+    console.error(`Proof compare status "${status}" is in DESIGNPROOF_FAIL_ON (${[...failOn].join(", ")}).`);
     process.exit(1);
   }
 }

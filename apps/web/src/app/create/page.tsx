@@ -11,9 +11,9 @@ import {
   MicOff,
   Wand2,
 } from "lucide-react";
-import type { BrandDNA, RedesignProposal, TellReport, UserDesignProfile, Verdict } from "@tell/schema";
-import { DIRECTION_PRESETS, parseDirectionPlan, type DirectionPlan } from "@tell/taste";
-import { RECONCILE_DIRECTIONS, buildOverridesPatch, learnBrandDNA, reconcile, resolveDirection } from "@tell/redesign";
+import type { BrandDNA, RedesignProposal, DesignProofReport, UserDesignProfile, Verdict } from "@designproof/schema";
+import { DIRECTION_PRESETS, parseDirectionPlan, type DirectionPlan } from "@designproof/taste";
+import { RECONCILE_DIRECTIONS, buildOverridesPatch, learnBrandDNA, reconcile, resolveDirection } from "@designproof/redesign";
 import { demoReport } from "@/lib/demo-report";
 import { emptyReport } from "@/lib/empty-report";
 import dynamic from "next/dynamic";
@@ -113,7 +113,7 @@ const PRESET_CHIPS: { key: string; label: string }[] = [
 ];
 
 export default function HomePage() {
-  const [report, setReport] = useState<TellReport>(emptyReport);
+  const [report, setReport] = useState<DesignProofReport>(emptyReport);
   const [inputUrl, setInputUrl] = useState("");
   const [captureMeta, setCaptureMeta] = useState<CaptureMeta | null>(null);
   const [selectedId, setSelectedId] = useState("");
@@ -189,7 +189,7 @@ export default function HomePage() {
   const [userProfile, setUserProfile] = useState<UserDesignProfile | null>(null);
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("tell:brand-dna");
+      const raw = localStorage.getItem("designproof:brand-dna");
       if (raw) setBrandDna(JSON.parse(raw) as BrandDNA);
     } catch {
       /* ignore malformed cache */
@@ -370,7 +370,7 @@ export default function HomePage() {
     const dna = learnBrandDNA(report.capture, report.fingerprint, siteLabel(report.capture.url));
     setBrandDna(dna);
     try {
-      localStorage.setItem("tell:brand-dna", JSON.stringify(dna));
+      localStorage.setItem("designproof:brand-dna", JSON.stringify(dna));
     } catch {
       /* storage unavailable — keep it in memory for this session */
     }
@@ -386,7 +386,7 @@ export default function HomePage() {
   const clearDna = useCallback(() => {
     setBrandDna(null);
     try {
-      localStorage.removeItem("tell:brand-dna");
+      localStorage.removeItem("designproof:brand-dna");
     } catch {
       /* ignore */
     }
@@ -437,7 +437,7 @@ export default function HomePage() {
           body: JSON.stringify({ url: target }),
         });
         const payload = (await res.json()) as {
-          report: TellReport | null;
+          report: DesignProofReport | null;
           meta: CaptureMeta;
         };
 
@@ -788,9 +788,9 @@ export default function HomePage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const pending = sessionStorage.getItem("tell-pending-create")?.trim();
+    const pending = sessionStorage.getItem("designproof-pending-create")?.trim();
     if (!pending) return;
-    sessionStorage.removeItem("tell-pending-create");
+    sessionStorage.removeItem("designproof-pending-create");
     const id = newSessionId();
     const title = sessionTitleFromBrief(pending);
     setDesignBrief(pending);
@@ -1128,7 +1128,7 @@ export default function HomePage() {
           id: reconciliation.directionId,
           label: reconciliation.label,
           keywords: [],
-          tokenOverrides: { "--tell-accent": reconciliation.accentAfter, "--tell-paper": reconciliation.surfaceAfter },
+          tokenOverrides: { "--designproof-accent": reconciliation.accentAfter, "--designproof-paper": reconciliation.surfaceAfter },
           summary: reconciliation.summary,
         },
         reconciliation,

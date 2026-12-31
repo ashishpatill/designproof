@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
-import { RlmNodeKind, type GrammarId, type RequirementGraph, type RequirementQuestion } from "@tell/schema";
+import { RlmNodeKind, type GrammarId, type RequirementGraph, type RequirementQuestion } from "@designproof/schema";
 import {
   DECIDE_FOR_ME,
   applyRequirementAnswers,
@@ -29,7 +29,7 @@ import {
   type AmbiguityInput,
   type RlmNodeInput,
   type UiMapping,
-} from "@tell/acl";
+} from "@designproof/acl";
 import {
   buildHistory,
   colorHue,
@@ -38,8 +38,8 @@ import {
   houseTellCheck,
   houseTellPass,
   recordBuild,
-} from "@tell/memory";
-import { generateKit, SAMPLE_PROJECT_TOKENS, verifyKit } from "@tell/kit";
+} from "@designproof/memory";
+import { generateKit, SAMPLE_PROJECT_TOKENS, verifyKit } from "@designproof/kit";
 
 /**
  * Phase 3 eval: Adaptive Creative Loop v1, Design Memory & Genome, Project

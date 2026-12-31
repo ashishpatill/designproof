@@ -1,11 +1,11 @@
-import type { TellDetector } from "@tell/schema";
+import type { TellDetector } from "@designproof/schema";
 
 /**
  * Dated DesignProof tells registry.
  *
  * One row per `TellDetector`. `status` says how the tell should be treated
  * (`ban` — do not ship; `warn` — judge in context). `enforcedInProof` says what
- * `tell_proof_verify` actually does today: only enforced rows fail the gate on
+ * `designproof_proof_verify` actually does today: only enforced rows fail the gate on
  * their own. Never claim enforcement the code does not perform.
  *
  * `fixProcedure` is a *procedure* — derive the replacement from the subject,

@@ -1,5 +1,5 @@
 {
-  "name": "@tell/receipt",
+  "name": "@designproof/receipt",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "verify-receipt": "node scripts/verify-receipt.mjs"
   },
   "dependencies": {
-    "@tell/schema": "workspace:*",
+    "@designproof/schema": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

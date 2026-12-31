@@ -1,4 +1,4 @@
-# @tell/eval — Eval v1 harness (Phase 1)
+# @designproof/eval — Eval v1 harness (Phase 1)
 
 Fixture-backed evaluation for the DesignProof 2.0 proof core. Measured baseline
 lives in `fixtures/v2/eval-baseline.v1.json`; run the gate with

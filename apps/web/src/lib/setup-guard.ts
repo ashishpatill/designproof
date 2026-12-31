@@ -16,13 +16,13 @@ export function assertRepoSetupEnabled(request?: Request) {
   if (!isRepoSetupEnabled()) {
     return repoSetupDisabledResponse();
   }
-  const token = process.env.TELL_REPO_SETUP_TOKEN?.trim();
+  const token = process.env.DESIGNPROOF_REPO_SETUP_TOKEN?.trim();
   if (process.env.NODE_ENV === "production" && !token) {
     return repoSetupDisabledResponse(
-      "GitHub repo setup needs TELL_REPO_SETUP_TOKEN in production so only the trusted Vercel proxy can run clone-and-run jobs.",
+      "GitHub repo setup needs DESIGNPROOF_REPO_SETUP_TOKEN in production so only the trusted Vercel proxy can run clone-and-run jobs.",
     );
   }
-  if (token && request?.headers.get("x-tell-repo-setup-token") !== token) {
+  if (token && request?.headers.get("x-designproof-repo-setup-token") !== token) {
     return repoSetupDisabledResponse("This repo setup endpoint requires the trusted DesignProof proxy.", 401);
   }
   return null;

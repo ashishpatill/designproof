@@ -1,5 +1,5 @@
-import { canonicalizeJcs, sha256Hex } from "@tell/receipt";
-import type { BenchRunReport as Report, Leaderboard as LeaderboardT } from "@tell/schema";
+import { canonicalizeJcs, sha256Hex } from "@designproof/receipt";
+import type { BenchRunReport as Report, Leaderboard as LeaderboardT } from "@designproof/schema";
 
 /**
  * Deterministic Markdown renderers: per-run DesignBench report and the

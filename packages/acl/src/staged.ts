@@ -2,8 +2,8 @@ import {
   StageGateResult,
   StageReceipt,
   type GateStatus,
-} from "@tell/schema";
-import { canonicalSha256 } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalSha256 } from "@designproof/memory";
 import {
   approveStage,
   assertStageCanRun,
@@ -17,15 +17,15 @@ import {
   type StagedStageId,
   type SwapTestInput,
   type SwapTestResult,
-} from "@tell/design-skills";
-import type { TasteControls } from "@tell/design-skills";
-import { recordSwap, type MemoryStore } from "@tell/memory";
-import type { TraceabilityReport } from "@tell/schema";
+} from "@designproof/design-skills";
+import type { TasteControls } from "@designproof/design-skills";
+import { recordSwap, type MemoryStore } from "@designproof/memory";
+import type { TraceabilityReport } from "@designproof/schema";
 import { traceabilityReceiptGate } from "./traceability";
 
 /**
  * Staged authoring with receipts — the accepted Phase 0 catalog decision:
- * a single `tell_stage` dispatcher with per-stage receipts. MCP catalog stays 11.
+ * a single `designproof_stage` dispatcher with per-stage receipts. MCP catalog stays 11.
  *
  * Wraps the existing 8-stage primitives in `packages/design-skills/src/staged.ts`
  * without forking them, and enforces stage gates including the swap test and
@@ -216,7 +216,7 @@ export function dispatchStage(run: StagedRun, options: StageDispatchOptions): St
     gates: evaluated.gates,
     payloadHash,
     attestation: "self-attested-local",
-    dispatcher: "tell_stage",
+    dispatcher: "designproof_stage",
   });
   let nextRun = run;
   let advanced = false;

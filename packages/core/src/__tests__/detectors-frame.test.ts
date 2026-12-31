@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CapturePayload, type ComputedStyleSample, type FirstFold } from "@tell/schema";
+import { CapturePayload, type ComputedStyleSample, type FirstFold } from "@designproof/schema";
 import { buildFingerprint } from "../fingerprint/build-fingerprint";
 import { detectFindings } from "../detectors";
 import { detectFrameFindings } from "../detectors/frame";

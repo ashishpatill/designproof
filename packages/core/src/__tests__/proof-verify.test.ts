@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { mkdtempSync, existsSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { CapturePayload, DesignFingerprint, Finding, ScenarioMatrix } from "@tell/schema";
+import { CapturePayload, DesignFingerprint, Finding, ScenarioMatrix } from "@designproof/schema";
 import { buildProofCritique, compareProofMatrices, compareProofReports } from "../proof-verify";
 import { buildScenario } from "../capture/scenario-matrix";
-import { MAX_CRITIQUE_ROUNDS } from "@tell/taste";
+import { MAX_CRITIQUE_ROUNDS } from "@designproof/taste";
 
 function axis(key: "contrast" | "typescale" | "spacing" | "depth" | "accent" | "identity", before: number, after: number) {
   return {
@@ -166,7 +166,7 @@ describe("compareProofReports", () => {
 
 describe("buildProofCritique", () => {
   it("writes before/after PNGs and cites their paths in the round notes", async () => {
-    const dir = mkdtempSync(path.join(tmpdir(), "tell-critique-test-"));
+    const dir = mkdtempSync(path.join(tmpdir(), "designproof-critique-test-"));
     try {
       const before = stubReport("before", 8, 0.8, 5, 4, 20);
       const after = {

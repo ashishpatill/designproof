@@ -4,7 +4,7 @@
 // sibling rects) for gap normalization. Everything guards `rect` (it is z.optional): with no
 // rects we degrade to non-layout recipes and touch nothing structural.
 
-import type { ComputedStyleSample } from "@tell/schema";
+import type { ComputedStyleSample } from "@designproof/schema";
 
 export type Rect = { x: number; y: number; w: number; h: number };
 

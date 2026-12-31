@@ -1,7 +1,7 @@
 // The 6-axis genericness scorecard (docs/05_GENERICNESS_METHODOLOGY.md §8).
 // Every sub-score is measured from the grounded per-element capture — no vibes.
 
-import type { BrandDNA, CapturePayload, ComputedStyleSample, DesignFingerprint, Scorecard, ScoreAxis } from "@tell/schema";
+import type { BrandDNA, CapturePayload, ComputedStyleSample, DesignFingerprint, Scorecard, ScoreAxis } from "@designproof/schema";
 import {
   clamp, contrastRatio, parseColor, px, pxList, rgbToHsl, round1, type Hsl,
 } from "./color";

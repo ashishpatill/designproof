@@ -1,4 +1,4 @@
-# tell-render-ship
+# designproof-render-ship
 
 DesignProof-owned pack stub for verified specimen render and artifact handoff.
 

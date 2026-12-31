@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import { canonicalSha256, sha256Hex } from "@tell/receipt";
+import { canonicalSha256, sha256Hex } from "@designproof/receipt";
 import {
   AuditArchiveManifest,
   type AuditArchiveEntry,
   type AuditArchiveManifest as Manifest,
-} from "@tell/schema";
+} from "@designproof/schema";
 
 /**
  * Audit archive manifests: a deterministic chain root over every archived

@@ -6,8 +6,8 @@ import {
   RepoContextCensus,
   type RequirementNode,
   type RequirementQuestion,
-} from "@tell/schema";
-import { canonicalSha256 } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalSha256 } from "@designproof/memory";
 
 /**
  * Requirement loop (RLM-R).

@@ -5,14 +5,14 @@ import { parseDesignDoc, parseDesignTokens, type DesignDocSpec } from "./detecto
 
 const defaultRepoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
-/** Only apply Tell's root DESIGN.md when diagnosing Tell's own surfaces. */
+/** Only apply DesignProof's root DESIGN.md when diagnosing DesignProof's own surfaces. */
 export function shouldApplyDesignDoc(url: string): boolean {
   try {
     const parsed = new URL(url);
     const host = parsed.hostname.toLowerCase();
     const port = parsed.port || (parsed.protocol === "https:" ? "443" : "80");
     if ((host === "localhost" || host === "127.0.0.1") && port === "3000") return true;
-    if (host === "tell-five.vercel.app") return true;
+    if (host === "designproof.site") return true;
     return false;
   } catch {
     return false;

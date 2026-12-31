@@ -1,4 +1,4 @@
-import { CapturePayload, Finding, type FirstFold } from "@tell/schema";
+import { CapturePayload, Finding, type FirstFold } from "@designproof/schema";
 import { fixHintFor } from "./tells-registry";
 
 /**

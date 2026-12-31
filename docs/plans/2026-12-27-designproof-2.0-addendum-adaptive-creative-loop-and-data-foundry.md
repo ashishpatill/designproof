@@ -17,7 +17,7 @@ This adds a **sixth flagship** to the five in the main plan: **the Adaptive Crea
 | **Self-Improvement Loop (SIL)** | L0 episodes → L1 memory/retrieval → L2 skill/graph evolution → L3 model training → L4 meta-optimization | Improves pipeline with use without drift or reward hacking |
 | **Design Data Foundry** | Immutable episode capture → Backblaze B2 lakehouse → curated datasets → preference/reward models → fine-tuned design models | Turns every project run into defensible, verifiable training data no scraped corpus can produce |
 
-Existing repo seeds: `staged.ts` (8-stage primitives), `UserDesignProfile` (localStorage taste profile), `training-data-sink.ts` / `.mcp-prove-sink`, `emit-training-episode`, `agency:learn`, `tell-design-data`. Evolve these, don't fork a parallel system.
+Existing repo seeds: `staged.ts` (8-stage primitives), `UserDesignProfile` (localStorage taste profile), `training-data-sink.ts` / `.mcp-prove-sink`, `emit-training-episode`, `agency:learn`, `designproof-design-data`. Evolve these, don't fork a parallel system.
 
 ---
 
@@ -174,7 +174,7 @@ Why high signal: paired requirement → alternatives → critiques → choices �
 ### 4.2 Storage & pipeline
 
 - **Backblaze B2** (S3-compatible) buckets: `dp-raw` (Object Lock, immutable, SSE), `dp-artifacts` (screenshots, video/motion, tile sheets), `dp-curated` (Parquet/JSONL datasets). Tenant-prefixed isolation, least-privilege application keys.
-- **Metadata/index:** Postgres/Neon catalog + DuckDB over Parquet; manifests with SHA-256, dataset versions, lineage (episode → model → eval → release). Backblaze is the database/store, not a git repo. Existing git `tell-design-data` remains dev corpus; migrate useful parts.
+- **Metadata/index:** Postgres/Neon catalog + DuckDB over Parquet; manifests with SHA-256, dataset versions, lineage (episode → model → eval → release). Backblaze is the database/store, not a git repo. Existing git `designproof-design-data` remains dev corpus; migrate useful parts.
 - **Local-first sync:** CLI writes to local outbox; `designproof data sync` uploads opt-in, redacted episodes with retries. No secrets, source dumps or PII; redaction before upload; deletion propagates.
 
 ### 4.3 Data quality tiers
@@ -236,7 +236,7 @@ Additional metrics: question efficiency (answered ambiguities ÷ questions), hid
 3. **Elevated requirement-to-pixel traceability** — proves design adapts to each feature/component.
 4. **"Unique" = measured distinctiveness with node-level novelty budgets** — high on brand/hero surfaces, low on forms/settings; keep accessible library primitives where users expect them.
 5. **Self-improvement is staged** — immediate L1 memory, eval-gated L2 skills, periodic L3 training; no per-iteration weight updates.
-6. **Design Data Foundry is consent-first and object-store-first** — Backblaze B2 with object lock + Postgres/DuckDB catalog; legacy `tell-design-data` git corpus dev-only; redaction before sync.
+6. **Design Data Foundry is consent-first and object-store-first** — Backblaze B2 with object lock + Postgres/DuckDB catalog; legacy `designproof-design-data` git corpus dev-only; redaction before sync.
 7. **"Better than common-crawl data" is a testable claim** — ablation required before publishing.
 8. **Training data includes negatives and rejected alternatives** — higher preference signal; holdout projects permanently locked.
 9. **Skill ingestion has security and license gates** — sandbox, provenance, trials, human approval; no raw third-party skill vendoring.

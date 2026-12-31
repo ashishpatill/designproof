@@ -9,14 +9,14 @@
 |---|---|
 | `since` | ISO date the row entered this registry, or `baseline` for detectors that predate it. Dates are how a tell gets retired. |
 | `status` | `ban` — should not ship. `warn` — judge in context; the taste verdict may keep it as intentional. |
-| `enforcedInProof` | What `tell_proof_verify` does **today**. Only enforced rows fail the gate on their own. Never read `ban` as enforcement. |
+| `enforcedInProof` | What `designproof_proof_verify` does **today**. Only enforced rows fail the gate on their own. Never read `ban` as enforcement. |
 | `fixProcedure` | A procedure: derive the replacement from this subject, then re-measure. |
 
 **No fixed recipes.** The registry never says "use this font", "use this colour" or "use this gradient instead". A fixed remedy becomes the next tell within a season. Every row points back to the subject — its inventory, materials, place, numbers — and to a measurement, not a taste preference.
 
 ## Rows
 
-| Since | Detector | Finding id | Status | In proof gate | Tell |
+| Since | Detector | Finding id | Status | In proof gate | DesignProof |
 |---|---|---|---|---|---|
 | baseline | `SystemFontTell` | `tell-system-font` | warn | no | One default-class typeface carries most roles. |
 | baseline | `GradientCrutchTell` | `tell-gradient-crutch` | warn | no | A decorative gradient stands in for an idea. |
@@ -45,7 +45,7 @@ These are the four rows added on 2026-10-24. The full procedure text lives in th
 
 ## Adding or retiring a row
 
-1. Add the detector to `TellDetector` in `@tell/schema`, then a registry row with a real `since` date and a procedure.
+1. Add the detector to `TellDetector` in `@designproof/schema`, then a registry row with a real `since` date and a procedure.
 2. Add a failing fixture and a clean specimen in `packages/core/src/__tests__/detectors-frame.test.ts` (or the matching detector test).
 3. Set `enforcedInProof` only when `verdictFromProof` actually fails on it, and say so here.
 4. To retire a tell, keep the row, mark it retired in the same commit that removes the detector, and note the replacement. Do not delete history — a tell that returns should be recognised as one.

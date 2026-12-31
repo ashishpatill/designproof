@@ -10,8 +10,8 @@ the Python standard library only against the committed fixtures in `fixtures/v2/
 
 | Check | Command |
 | --- | --- |
-| Foundry unit tests (redaction, consent/sync, object stores incl. local S3 mock, tiers/dedupe/leakage, reward model, SFT/RLVR builders, skills, ablation) | `pnpm -F @tell/foundry test` |
-| CLI (data record/consent/sync/build/train/ablate, skill ingest/trial/approve/promote/rollback) | `pnpm -F @tell/cli test` |
+| Foundry unit tests (redaction, consent/sync, object stores incl. local S3 mock, tiers/dedupe/leakage, reward model, SFT/RLVR builders, skills, ablation) | `pnpm -F @designproof/foundry test` |
+| CLI (data record/consent/sync/build/train/ablate, skill ingest/trial/approve/promote/rollback) | `pnpm -F @designproof/cli test` |
 | Eval gate + committed baseline | `pnpm eval:gate:phase4` |
 | Python data contract validation (stdlib only) | see below |
 | Deterministic dataset-value ablation (linear policy head, synthetic fixtures) | `pnpm eval:gate:phase4` (honest limits printed in report/checks) |

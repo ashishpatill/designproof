@@ -1,12 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { verifyReceipt, type RuleRegistry } from "@tell/receipt";
+import { verifyReceipt, type RuleRegistry } from "@designproof/receipt";
 import { runFixtureEngine, findingKey, type FixtureEngineResult, type NormalizedFinding } from "./engine";
 import { jaccard, type BinaryConfusionCounts } from "./metrics";
 import { parseEvalSuite } from "./manifest";
 import { buildTamperPack } from "./tamper";
-import type { EvalSuiteManifest } from "@tell/schema";
+import type { EvalSuiteManifest } from "@designproof/schema";
 
 export interface EvalThresholds {
   precisionMin: number;
@@ -136,7 +136,7 @@ export async function runEvalSuite(options: RunEvalOptions = {}): Promise<EvalRe
   const started = Date.now();
   const repoRoot = options.repoRoot ?? findEvalRepoRoot();
   const suite = loadEvalSuiteV2();
-  const registry = options.registry ?? (await import("@tell/receipt")).loadBundledRuleRegistry();
+  const registry = options.registry ?? (await import("@designproof/receipt")).loadBundledRuleRegistry();
   const thresholds = options.thresholds ?? EVAL_V1_THRESHOLDS;
 
   const tamperControls = suite.controls.filter((control) => control.kind === "tamper");

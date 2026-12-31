@@ -1,20 +1,20 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { RequirementGraph } from "@tell/schema";
+import { RequirementGraph } from "@designproof/schema";
 import {
   STAGED_STAGES,
   createStagedRun,
   type StagedRun,
   type StagedStageId,
-} from "@tell/design-skills";
+} from "@designproof/design-skills";
 import {
   createEpisodeOutbox,
   dispatchStage,
   recordEpisode,
   verifyEpisodeOutbox,
   type StageDispatchInput,
-} from "@tell/acl";
-import { generateKit, SAMPLE_PROJECT_TOKENS, verifyKit } from "@tell/kit";
+} from "@designproof/acl";
+import { generateKit, SAMPLE_PROJECT_TOKENS, verifyKit } from "@designproof/kit";
 import {
   buildHistory,
   createMemoryStore,
@@ -22,7 +22,7 @@ import {
   readAndVerifyLedger,
   swapLedger,
   type MemoryStore,
-} from "@tell/memory";
+} from "@designproof/memory";
 
 /**
  * Phase 3 CLI verbs: staged authoring (`stage`), Project Design Kit (`kit`),

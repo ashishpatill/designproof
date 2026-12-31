@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { generateEd25519KeyPair } from "@tell/trust";
+import { generateEd25519KeyPair } from "@designproof/trust";
 import {
   MAX_PREDICATE_DEPTH,
   PredicateLimitError,
@@ -24,7 +24,7 @@ import {
   verifyRulePackSignature,
   verifyRulePackStore,
 } from "./index";
-import type { DeclarativePredicate } from "@tell/schema";
+import type { DeclarativePredicate } from "@designproof/schema";
 
 const tempDirs: string[] = [];
 afterEach(() => {

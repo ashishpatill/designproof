@@ -124,8 +124,8 @@ fidelity re-checked at 0 mismatches.
 
 | Gate | Result at branch head |
 |---|---|
-| `pnpm -F @tell/design-skills test` | 40 files, **515 tests passed** |
-| `pnpm -F @tell/design-skills exec tsc --noEmit` | clean |
+| `pnpm -F @designproof/design-skills test` | 40 files, **515 tests passed** |
+| `pnpm -F @designproof/design-skills exec tsc --noEmit` | clean |
 | `pnpm eval:gate` | exit 0 (28 gates, 0 budget violations) |
 | `pnpm eval:gate:phase3` | exit 0 (sample kit 20 files, 0 issues) |
 | `pnpm verify:crease-scorecard` | PASS |

@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { keyIdFromPublicKey, buildVerifyPageData, checkStaleness, verifyTrustedReceipt } from "@tell/trust";
-import { parseRuleRegistry } from "@tell/receipt";
-import type { HumanReviewRecord, ReceiptV1, RuleRegistry, VerifyPageData } from "@tell/schema";
+import { keyIdFromPublicKey, buildVerifyPageData, checkStaleness, verifyTrustedReceipt } from "@designproof/trust";
+import { parseRuleRegistry } from "@designproof/receipt";
+import type { HumanReviewRecord, ReceiptV1, RuleRegistry, VerifyPageData } from "@designproof/schema";
 
 /**
  * Public verify-page data loader (local files, no hosted database).

@@ -1,10 +1,10 @@
 # designproof-demo-promo: specimen demo and promo video
-> **DesignProof-owned stub.** Learned from public patterns only (PR #106 tip `4a55640`, plan §2b). Nothing vendored, forked, submoduled, or copied. Not a Tell MCP (Model Context Protocol) tool; the catalog stays eleven today and nineteen by replacement (BIM-203). No public MCP endpoint.
+> **DesignProof-owned stub.** Learned from public patterns only (PR #106 tip `4a55640`, plan §2b). Nothing vendored, forked, submoduled, or copied. Not a DesignProof MCP (Model Context Protocol) tool; the catalog stays eleven today and nineteen by replacement (BIM-203). No public MCP endpoint.
 
 **Status:** near-term (Keep, learn). **Inspiration:** video-shotcraft, HyperFrames, Remotion (+ its skills).
 
 ## Purpose
-A DesignProof-native pipeline under Demo Director / `tell-demo-script` that films **verified** specimens for the open-source demo-video gate. It runs outside `POST /api/design`, outside Studio stages, and outside the eleven-tool catalog.
+A DesignProof-native pipeline under Demo Director / `designproof-demo-script` that films **verified** specimens for the open-source demo-video gate. It runs outside `POST /api/design`, outside Studio stages, and outside the eleven-tool catalog.
 
 ## Learned
 - Shot recipes (scroll, hover, reveal, hold) turn a page capture into a watchable demo.

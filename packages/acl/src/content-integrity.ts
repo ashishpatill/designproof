@@ -1,5 +1,5 @@
-import { ContentFinding, type Severity } from "@tell/schema";
-import { canonicalSha256 } from "@tell/memory";
+import { ContentFinding, type Severity } from "@designproof/schema";
+import { canonicalSha256 } from "@designproof/memory";
 
 /**
  * Content & brand-asset integrity.

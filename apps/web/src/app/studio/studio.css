@@ -747,15 +747,15 @@
   border-top: 1px solid rgb(var(--border) / 0.55);
 }
 
-.st-taste .tell-dc {
+.st-taste .designproof-dc {
   width: 100%;
 }
 
-.st-taste .tell-dc__chip-wrap {
+.st-taste .designproof-dc__chip-wrap {
   width: 100%;
 }
 
-.st-taste .tell-dc__chip {
+.st-taste .designproof-dc__chip {
   width: 100%;
   justify-content: space-between;
   min-height: 38px;
@@ -764,17 +764,17 @@
   background: rgb(var(--bg) / 0.5);
 }
 
-.st-taste .tell-dc__chip-label {
+.st-taste .designproof-dc__chip-label {
   font-size: 0.68rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-.st-taste .tell-dc__chip-value {
+.st-taste .designproof-dc__chip-value {
   font-size: 0.82rem;
 }
 
-.st-taste .tell-dc__menu {
+.st-taste .designproof-dc__menu {
   width: 100%;
   min-width: 0;
 }
@@ -1222,7 +1222,7 @@
   }
 
   .st-swatch,
-  .st-taste .tell-dc__chip,
+  .st-taste .designproof-dc__chip,
   .st-seg button,
   .st-btn--small {
     min-height: 44px;

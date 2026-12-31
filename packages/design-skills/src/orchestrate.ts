@@ -336,7 +336,7 @@ export function designFromFeatures(
 }
 
 export type DesignFromFeaturesAuthorOptions = DesignFromFeaturesOptions & {
-  /** Gate like taste / tell_voice — omit or empty → deterministic copy.ts. */
+  /** Gate like taste / designproof_voice — omit or empty → deterministic copy.ts. */
   apiKey?: string;
   author?: ContentAuthor;
   fetchImpl?: typeof fetch;

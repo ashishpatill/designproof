@@ -1,5 +1,5 @@
 {
-  "name": "@tell/memory",
+  "name": "@designproof/memory",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -18,7 +18,7 @@
     "test": "cd ../.. && vitest run packages/memory/src"
   },
   "dependencies": {
-    "@tell/schema": "workspace:*",
+    "@designproof/schema": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

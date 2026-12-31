@@ -32,7 +32,7 @@ export interface ChromiumLaunchOptions {
  */
 export function resolveChromiumExecutable(override?: string): string | undefined {
   if (override) return override;
-  const fromEnv = process.env.DESIGNPROOF_CHROMIUM_PATH ?? process.env.TELL_CHROMIUM_PATH;
+  const fromEnv = process.env.DESIGNPROOF_CHROMIUM_PATH ?? process.env.DESIGNPROOF_CHROMIUM_PATH;
   if (fromEnv) return fromEnv;
   const cacheDir = process.env.PLAYWRIGHT_BROWSERS_PATH || join(homedir(), ".cache", "ms-playwright");
   let entries: string[];

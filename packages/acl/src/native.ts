@@ -4,9 +4,9 @@ import {
   NativeLaneReport,
   type GrammarId,
   type NativePlatform,
-} from "@tell/schema";
-import { canonicalJson, sha256Hex } from "@tell/memory";
-import type { GrammarBundle } from "@tell/contract";
+} from "@designproof/schema";
+import { canonicalJson, sha256Hex } from "@designproof/memory";
+import type { GrammarBundle } from "@designproof/contract";
 
 /**
  * Native / app platform lanes.

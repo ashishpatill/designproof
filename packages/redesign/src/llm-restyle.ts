@@ -7,7 +7,7 @@
 //     -> { ok: true, css, fontImport, notes } | { ok: false, reason }
 // Never throws. Deterministic recipes path always ships if this fails or is skipped.
 
-import type { BrandDNA, CapturePayload, ComputedStyleSample, DesignFingerprint } from "@tell/schema";
+import type { BrandDNA, CapturePayload, ComputedStyleSample, DesignFingerprint } from "@designproof/schema";
 
 // ── Direction (local, minimal shape — do not import scales.ts's richer Direction type) ──
 
@@ -138,7 +138,7 @@ export function buildRestylePrompt(
     : "No brand DNA supplied — invent a coherent, distinctive system consistent with the direction below.";
 
   return [
-    `You are Tell's senior art director. You are given the REAL captured, rendered state of a web page`,
+    `You are DesignProof's senior art director. You are given the REAL captured, rendered state of a web page`,
     `(exact element ids, rects, and computed styles) and must write ONE complete CSS stylesheet that`,
     `art-directs it into the "${direction.label}" direction (mood: ${direction.mood}).`,
     `Direction brief: ${direction.summary}`,
@@ -285,11 +285,11 @@ export function sanitizeLlmSelectors(css: string): string {
       return (base + pseudo).trim();
     }).filter(Boolean);
     // Every selector in the list vanished → mark the rule so the final pass removes it.
-    if (!fixed.length) return `.__tell-drop__ {`;
+    if (!fixed.length) return `.__designproof-drop__ {`;
     return `${fixed.join(", ")} {`;
   })
     // Remove rules whose selector list was emptied by sanitization.
-    .replace(/\.__tell-drop__\s*\{[^{}]*\}/g, "");
+    .replace(/\.__designproof-drop__\s*\{[^{}]*\}/g, "");
 }
 
 /** True when every selector in the list is a ::before/::after decoration rule. */

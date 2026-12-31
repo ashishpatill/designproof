@@ -3,8 +3,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { canonicalJson, compileDesignContract, verifyContractLock } from "@tell/contract";
-import { scanDirectory, scanSource, type ScanFinding, type ScanResult } from "@tell/scan";
+import { canonicalJson, compileDesignContract, verifyContractLock } from "@designproof/contract";
+import { scanDirectory, scanSource, type ScanFinding, type ScanResult } from "@designproof/scan";
 import {
   evaluateParity,
   loadParityFixture,
@@ -23,8 +23,8 @@ import {
   type StateMatrixEnvironment,
   type StateMatrixResult,
   type StateMatrixState,
-} from "@tell/probe";
-import { runBudget, type BudgetReport } from "@tell/budget";
+} from "@designproof/probe";
+import { runBudget, type BudgetReport } from "@designproof/budget";
 import { cmdEpisode, cmdKit, cmdMemory, cmdStage } from "./dp.phase3";
 import { cmdData, cmdSkill } from "./dp.phase4";
 import { cmdBench, cmdPack, cmdTeam, cmdTrust } from "./dp.phase5";
@@ -35,7 +35,7 @@ import {
   sealReceipt,
   verifyReceipt,
   type ReceiptDraft,
-} from "@tell/receipt";
+} from "@designproof/receipt";
 
 /** Exit-code contract shared by every DesignProof verb. */
 export const EXIT = {

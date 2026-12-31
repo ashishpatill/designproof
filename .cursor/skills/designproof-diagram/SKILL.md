@@ -1,6 +1,6 @@
 ---
 name: designproof-diagram
-description: Draws a DesignProof figure by hand as inline SVG and HTML on DesignProof tokens — flow, before/after, layer stack or timeline — for concept cards, proof dossiers and the Tell Report. Use when a page needs a diagram, when a figure has to say something true about the subject, or when a Mermaid/auto-layout drawing is about to ship.
+description: Draws a DesignProof figure by hand as inline SVG and HTML on DesignProof tokens — flow, before/after, layer stack or timeline — for concept cards, proof dossiers and the DesignProof report. Use when a page needs a diagram, when a figure has to say something true about the subject, or when a Mermaid/auto-layout drawing is about to ship.
 ---
 
 # DesignProof diagrams
@@ -15,7 +15,7 @@ A diagram is a claim drawn once. If the sentence under it could be deleted and t
 |---|---|---|
 | Concept card (Studio) | `apps/web/src/app/studio/page.tsx` (`data-testid="concept-card"`) | One flow or before/after that draws the concept's metaphor — not four thumbnails of it |
 | Proof dossier (exported page) | `packages/design-skills/src/templates.ts` (`research-dossier`), plate in `figures.ts` | Layer stack or flow that places every dossier claim on one coordinate |
-| Tell Report | `apps/web/src/app/report/[id]`, `apps/web/src/components/report/`, `BeforeAfterSeam.tsx` | Before/after seam; timeline of critique rounds |
+| DesignProof report | `apps/web/src/app/report/[id]`, `apps/web/src/components/report/`, `BeforeAfterSeam.tsx` | Before/after seam; timeline of critique rounds |
 
 Craft skill first. Where the figure is drawn by hand today, the engine keeps its generated plate until a hand-drawn specimen measurably wins — then a separate change moves it into generate.
 
@@ -36,7 +36,7 @@ DesignProof chrome only — `#181614` paper, `Instrument Serif` / `Source Sans 3
 
 Two token surfaces exist; pick the one the figure actually lands in:
 
-- **Tell app chrome** (Studio, Tell Report): `apps/web/src/app/globals.css` holds channel triplets, so write `rgb(var(--text))`, `rgb(var(--border))`, `rgb(var(--accent))`, and the faces as `var(--font-display|--font-sans|--font-mono)`.
+- **DesignProof app chrome** (Studio, DesignProof report): `apps/web/src/app/globals.css` holds channel triplets, so write `rgb(var(--text))`, `rgb(var(--border))`, `rgb(var(--accent))`, and the faces as `var(--font-display|--font-sans|--font-mono)`.
 - **Exported page HTML** (dossier bodies, report exports): `packages/design-skills/src/figures.ts` uses flat `var(--surface-ink)`, `var(--surface-body)`, `var(--surface-quiet)`, `var(--surface-border)`, `var(--c-accent)`.
 
 **Ink, measured on `#181614`** (ratios computed, not estimated):
@@ -133,7 +133,7 @@ Caption states the claim, not the drawing ("The pipeline", "Our process"). Ordin
 
 ```
 1. Load designproof-anti-slop (findings, registry, triage order)
-2. tell_proof_verify { url, patch, projectRoot } on the page that embeds the figure
+2. designproof_proof_verify { url, patch, projectRoot } on the page that embeds the figure
 3. Read proof.newTells / proof.bannedTellsAfter before the score delta
 4. Figure-side tells that actually fire: tell-gray-mush, tell-radius-monotone,
    tell-blank-stretch, tell-system-font
@@ -144,11 +144,11 @@ The gate measures the page, not the drawing. A figure can pass every detector an
 
 ## Acceptance cues
 
-- One dossier plate and one Tell Report figure redrawn, with a side-by-side against the current figure (`packages/design-skills/src/figures.ts` output) in the run notes.
+- One dossier plate and one DesignProof report figure redrawn, with a side-by-side against the current figure (`packages/design-skills/src/figures.ts` output) in the run notes.
 - Every text role meets 4.5:1 on `#181614`; no label under 11 px rendered at 360 px; page does not overflow sideways.
 - The diff adds **0 KB of JavaScript** and no new dependency.
 - The caption's claim is true of the subject, and the drawing would be missed if deleted.
-- `tell_proof_verify` reports no new tells on the page that embeds it.
+- `designproof_proof_verify` reports no new tells on the page that embeds it.
 
 ## Non-goals
 
@@ -156,13 +156,13 @@ The gate measures the page, not the drawing. A figure can pass every detector an
 - Mermaid, D3, Rough.js, svg.js, Cytoscape, Excalidraw, or any runtime/build-time diagram DSL or auto-layout engine.
 - Off-brand stock diagrams: generic "workflow" chains, cloud-architecture shells, funnels, icon rows, handshake or ladder clip-art.
 - The generate path. `planFigures` / `designFromFeatures` / `figures.ts` keep their drawn plates; promotion into generate needs the measured win first.
-- A Phase 7 / catalog MCP tool, a new `tell_*` tool, or a public MCP host — the catalog stays at eleven today.
+- A Phase 7 / catalog MCP tool, a new `designproof_*` tool, or a public MCP host — the catalog stays at eleven today.
 - Rewriting dossier templates, or adding a fifth diagram kind, in this skill.
 - A figure that would be an improvement if deleted.
 
 ## Related
 
 - Stub and plan: `docs/skills/designproof-diagram.md` (kept as the plan of record)
-- Sibling runtime skills: `designproof-taste-loop` (subject, direction, imagery), `designproof-anti-slop` (detectors, registry, bounded critique), `tell-proof-verify` (the gate)
+- Sibling runtime skills: `designproof-taste-loop` (subject, direction, imagery), `designproof-anti-slop` (detectors, registry, bounded critique), `designproof-proof-verify` (the gate)
 - Contracts: `docs/01_DESIGN_SYSTEM.md` §2–3 (tokens, type), `apps/web/src/app/globals.css` (chrome vars)
 - Current figure quality to beat: `packages/design-skills/src/figures.ts` (`flowDiagram`, `stackDiagram`, `horizonPlot`, `dossierPlate`)

@@ -10,7 +10,7 @@ export type {
   BinaryConfusionCounts,
   EvalScaffoldStatus,
 } from "./metrics";
-export type { EvalControl, EvalControlKind, EvalSuiteManifest } from "@tell/schema";
+export type { EvalControl, EvalControlKind, EvalSuiteManifest } from "@designproof/schema";
 export { startStaticServer } from "./server";
 export type { StaticServer } from "./server";
 export {

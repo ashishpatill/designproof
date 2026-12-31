@@ -40,7 +40,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/designproof"
-          pnpm -F @tell/cli exec tsx src/cli.ts verify --root . --receipt --json \
+          pnpm -F @designproof/cli exec tsx src/cli.ts verify --root . --receipt --json \
             > "$RUNNER_TEMP/designproof/receipt.json"
 
       # Requires user-provided secret: the Ed25519 private key PEM from
@@ -53,13 +53,13 @@ jobs:
           set -euo pipefail
           printf '%s' "$DESIGNPROOF_TRUSTED_SIGNING_KEY" > "$RUNNER_TEMP/designproof-key.pem"
           chmod 600 "$RUNNER_TEMP/designproof-key.pem"
-          pnpm -F @tell/cli exec tsx src/cli.ts trust oidc-claims \
+          pnpm -F @designproof/cli exec tsx src/cli.ts trust oidc-claims \
             --repo "${{ github.repository }}" \
             --workflow-ref "${{ github.ref }}" \
             --run-id "${{ github.run_id }}" \
             --commit "${{ github.sha }}" \
             --out "$RUNNER_TEMP/designproof/oidc.json"
-          pnpm -F @tell/cli exec tsx src/cli.ts trust sign-receipt \
+          pnpm -F @designproof/cli exec tsx src/cli.ts trust sign-receipt \
             --receipt "$RUNNER_TEMP/designproof/receipt.json" \
             --key "$RUNNER_TEMP/designproof-key.pem" \
             --oidc "$RUNNER_TEMP/designproof/oidc.json" \
@@ -69,7 +69,7 @@ jobs:
       - name: Verify trusted replay against pinned public key
         continue-on-error: true
         run: |
-          pnpm -F @tell/cli exec tsx src/cli.ts trust verify-trusted \
+          pnpm -F @designproof/cli exec tsx src/cli.ts trust verify-trusted \
             --receipt "$RUNNER_TEMP/designproof/receipt.json" \
             --evidence "$RUNNER_TEMP/designproof/evidence.json" \
             --public-key .github/designproof-trusted-public.pem \
@@ -80,7 +80,7 @@ jobs:
       # /verify/[id] page + record store and deploy it).
       - name: Render PR comment
         run: |
-          pnpm -F @tell/cli exec tsx src/cli.ts trust comment \
+          pnpm -F @designproof/cli exec tsx src/cli.ts trust comment \
             --receipt "$RUNNER_TEMP/designproof/receipt.json" \
             --evidence "$RUNNER_TEMP/designproof/evidence.json" \
             --public-key .github/designproof-trusted-public.pem \

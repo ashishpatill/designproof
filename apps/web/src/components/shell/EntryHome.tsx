@@ -112,13 +112,13 @@ export function EntryHome({
   const visible = showAllRecent ? recent : recent.slice(0, 6);
 
   return (
-    <div className="tell-home">
-      <div className="tell-home__grid">
-        <div className="tell-home__col">
-          <div className="tell-home__hero">
-            <p className="tell-home__eyebrow">DesignProof studio · New project</p>
-            <h1 className="tell-home__title">What do you want to design?</h1>
-            <p className="tell-home__sub">
+    <div className="designproof-home">
+      <div className="designproof-home__grid">
+        <div className="designproof-home__col">
+          <div className="designproof-home__hero">
+            <p className="designproof-home__eyebrow">DesignProof studio · New project</p>
+            <h1 className="designproof-home__title">What do you want to design?</h1>
+            <p className="designproof-home__sub">
               Describe the product and the surface you want. DesignProof matches the
               niche, routes research, and shows a preview before anything is applied.
               Or paste a live URL to diagnose its tells.
@@ -126,20 +126,20 @@ export function EntryHome({
           </div>
 
           <form
-            className="tell-composer"
+            className="designproof-composer"
             onSubmit={(e) => {
               e.preventDefault();
               if (canSubmit) onSubmit();
             }}
           >
-            <div className="tell-composer__modes" role="group" aria-label="Capture source">
+            <div className="designproof-composer__modes" role="group" aria-label="Capture source">
               {MODES.map((m) => {
                 const Icon = m.icon;
                 return (
                   <button
                     key={m.id}
                     type="button"
-                    className="tell-modes__pill"
+                    className="designproof-modes__pill"
                     data-active={mode === m.id ? "true" : "false"}
                     aria-pressed={mode === m.id}
                     onClick={() => onModeChange(m.id)}
@@ -150,12 +150,12 @@ export function EntryHome({
                 );
               })}
             </div>
-            <label className="tell-composer__label" htmlFor="tell-composer-input">
+            <label className="designproof-composer__label" htmlFor="designproof-composer-input">
               {copy.field}
             </label>
             <textarea
-              id="tell-composer-input"
-              className="tell-composer__input"
+              id="designproof-composer-input"
+              className="designproof-composer__input"
               value={value}
               onChange={(e) => onChange(e.target.value)}
               placeholder={copy.placeholder}
@@ -174,17 +174,17 @@ export function EntryHome({
                 onChange={onDesignControlsChange}
               />
             ) : null}
-            <div className="tell-composer__toolbar">
-              <p className="tell-composer__hint">
+            <div className="designproof-composer__toolbar">
+              <p className="designproof-composer__hint">
                 {mode === "offline" ? (
                   copy.hint
                 ) : (
-                  <span className="tell-composer__shortcut">{copy.hint}</span>
+                  <span className="designproof-composer__shortcut">{copy.hint}</span>
                 )}
               </p>
               <button
                 type="submit"
-                className="tell-composer__submit"
+                className="designproof-composer__submit"
                 disabled={submitting || !canSubmit}
               >
                 <span>{submitting ? "Working…" : copy.submit}</span>
@@ -194,12 +194,12 @@ export function EntryHome({
           </form>
 
           {COMPOSER_STARTER_CHIPS.length > 0 && mode === "design" ? (
-            <div className="tell-modes" role="group" aria-label="Starter templates">
+            <div className="designproof-modes" role="group" aria-label="Starter templates">
               {COMPOSER_STARTER_CHIPS.map((chip) => (
                 <button
                   key={chip.id}
                   type="button"
-                  className="tell-modes__pill"
+                  className="designproof-modes__pill"
                   onClick={() => onChange(chip.brief ?? chip.label)}
                 >
                   {chip.label}
@@ -209,19 +209,19 @@ export function EntryHome({
           ) : null}
         </div>
 
-        <aside className="tell-home__aside" aria-label="What the workspace returns">
-          <div className="tell-sheet">
-            <div className="tell-sheet__head">
-              <span className="tell-sheet__stamp">Inside the workspace</span>
-              <span className="tell-sheet__count">No auto-apply</span>
+        <aside className="designproof-home__aside" aria-label="What the workspace returns">
+          <div className="designproof-sheet">
+            <div className="designproof-sheet__head">
+              <span className="designproof-sheet__stamp">Inside the workspace</span>
+              <span className="designproof-sheet__count">No auto-apply</span>
             </div>
-            <p className="tell-sheet__lede">
+            <p className="designproof-sheet__lede">
               One brief, checked before merge.
             </p>
-            <ol className="tell-sheet__steps">
+            <ol className="designproof-sheet__steps">
               {SHEET_STEPS.map((step) => (
-                <li key={step.num} className="tell-sheet__step">
-                  <span className="tell-sheet__num" aria-hidden>
+                <li key={step.num} className="designproof-sheet__step">
+                  <span className="designproof-sheet__num" aria-hidden>
                     {step.num}
                   </span>
                   <div>
@@ -231,7 +231,7 @@ export function EntryHome({
                 </li>
               ))}
             </ol>
-            <div className="tell-sheet__foot">
+            <div className="designproof-sheet__foot">
               <Link href="/showcase">Browse specimens</Link>
               <Link href="/verify">How proof works</Link>
             </div>
@@ -240,9 +240,9 @@ export function EntryHome({
       </div>
 
       {recent.length > 0 ? (
-        <section className="tell-recent" aria-label="Recent sessions">
-          <div className="tell-recent__head">
-            <h2 className="tell-recent__title">Recent work</h2>
+        <section className="designproof-recent" aria-label="Recent sessions">
+          <div className="designproof-recent__head">
+            <h2 className="designproof-recent__title">Recent work</h2>
             {recent.length > 6 ? (
               <button
                 type="button"
@@ -253,7 +253,7 @@ export function EntryHome({
               </button>
             ) : null}
           </div>
-          <div className="tell-recent__grid">
+          <div className="designproof-recent__grid">
             {visible.map((session) => {
               const thumb =
                 session.thumbDataUrl ||
@@ -276,15 +276,15 @@ export function EntryHome({
               <button
                 key={session.id}
                 type="button"
-                className="tell-recent__card"
+                className="designproof-recent__card"
                 onClick={() => onOpenRecent(session)}
               >
-                <div className="tell-recent__thumb" aria-hidden>
+                <div className="designproof-recent__thumb" aria-hidden>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumb} alt="" className="tell-recent__thumb-img" />
+                  <img src={thumb} alt="" className="designproof-recent__thumb-img" />
                 </div>
-                <span className="tell-recent__meta">{meta}</span>
-                <span className="tell-recent__name">{session.title}</span>
+                <span className="designproof-recent__meta">{meta}</span>
+                <span className="designproof-recent__name">{session.title}</span>
               </button>
               );
             })}

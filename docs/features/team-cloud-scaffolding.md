@@ -3,7 +3,7 @@
 **Status (2026-12-27):** scaffolding only — protocol + schemas + deterministic
 reference implementations + a local-only API stub. There is **no hosted team
 service, database, billing integration, SSO IdP connection or paid tier in
-production**. Anything hosted requires user-provided infrastructure. `@tell/team`
+production**. Anything hosted requires user-provided infrastructure. `@designproof/team`
 (`packages/team`) holds the implementation; schema lives in
 `packages/schema/src/phase5.ts`; CLI is `designproof team ...`.
 
@@ -17,7 +17,7 @@ Append-only op log for team decisions/exceptions/swaps/taste/builds:
 - **Secrets never sync:** bodies are scanned for secret-like keys (`token`, `password`,
   `secret`, `api_key`, `authorization`, `cookie`, `private_key`, `credential`) and
   secret-like values (`sk-…`, `ghp_…`, `AKIA…`, `Bearer …`) and **rejected** (never
-  silently redacted). `@tell/memory`'s personal sync hook keeps its redaction-first
+  silently redacted). `@designproof/memory`'s personal sync hook keeps its redaction-first
   semantics; team sync is stricter (fail closed).
 - **Merge is deterministic + idempotent + order independent:** duplicates by `opId`
   with equal hash are dropped (`duplicate`); same `opId` with a different hash is

@@ -1,5 +1,5 @@
 {
-  "name": "@tell/foundry",
+  "name": "@designproof/foundry",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -19,8 +19,8 @@
     "fixtures": "node scripts/generate-fixtures.mjs"
   },
   "dependencies": {
-    "@tell/memory": "workspace:*",
-    "@tell/schema": "workspace:*",
+    "@designproof/memory": "workspace:*",
+    "@designproof/schema": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

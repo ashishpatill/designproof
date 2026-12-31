@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { DesignEpisodeV1, type DesignEpisodeV1 as FoundryEpisode } from "@tell/schema";
+import { DesignEpisodeV1, type DesignEpisodeV1 as FoundryEpisode } from "@designproof/schema";
 import {
   LocalObjectStore,
   approveSkillTrial,
@@ -38,7 +38,7 @@ import {
   revokeTrainingConsent,
   type FoundryBuckets,
   type ServerSideEncryption,
-} from "@tell/foundry";
+} from "@designproof/foundry";
 
 /**
  * Phase 4 CLI surfaces: `designproof data ...` (local outbox, consent,

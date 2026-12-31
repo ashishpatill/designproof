@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { listTemplates, motionPackIdsFor, type DesignTemplate, type MotionPackId } from "@tell/design-skills";
+import { listTemplates, motionPackIdsFor, type DesignTemplate, type MotionPackId } from "@designproof/design-skills";
 import { ProductShell } from "@/components/shell";
 import { ShowcaseAnthologyReel } from "@/components/showcase/ShowcaseAnthologyReel";
 import { SpecimenPreview } from "@/components/showcase/SpecimenPreview";

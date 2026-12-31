@@ -3,10 +3,10 @@
   "compilerOptions": {
     "outDir": "dist",
     "paths": {
-      "@tell/schema": ["../schema/src"],
-      "@tell/receipt": ["../receipt/src"],
-      "@tell/trust": ["../trust/src"],
-      "@tell/eval": ["../eval/src"]
+      "@designproof/schema": ["../schema/src"],
+      "@designproof/receipt": ["../receipt/src"],
+      "@designproof/trust": ["../trust/src"],
+      "@designproof/eval": ["../eval/src"]
     }
   },
   "include": ["src"],

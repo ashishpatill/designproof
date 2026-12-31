@@ -548,7 +548,7 @@ export const NativeLaneReport = z
   .strict();
 export type NativeLaneReport = z.infer<typeof NativeLaneReport>;
 
-// ── Staged authoring (tell_stage dispatcher + per-stage receipt) ────────────
+// ── Staged authoring (designproof_stage dispatcher + per-stage receipt) ────────────
 
 export const StageGateResult = z
   .object({
@@ -572,7 +572,7 @@ export const StageReceipt = z
     gates: z.array(StageGateResult),
     payloadHash: Sha256Hex,
     attestation: z.literal("self-attested-local"),
-    dispatcher: z.literal("tell_stage"),
+    dispatcher: z.literal("designproof_stage"),
   })
   .strict();
 export type StageReceipt = z.infer<typeof StageReceipt>;

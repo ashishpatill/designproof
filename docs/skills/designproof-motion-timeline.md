@@ -1,4 +1,4 @@
-# tell-motion-timeline
+# designproof-motion-timeline
 
 DesignProof-owned pack stub for seek-safe motion bound to a specimen brief.
 
@@ -18,7 +18,7 @@ The concept has a named beat sequence: hero enter, proof stack, chapter turn, or
 - a `window.__dpSeek(timeSeconds)` registration plan
 - a reduced-motion replacement that settles the same content without travel
 
-The JSON shape is provided by `createSpecimenMotionJson` in `@tell/design-skills`. `autoplay` is false in the seek contract; a capture or gallery controller owns the clock.
+The JSON shape is provided by `createSpecimenMotionJson` in `@designproof/design-skills`. `autoplay` is false in the seek contract; a capture or gallery controller owns the clock.
 
 ## Acceptance
 

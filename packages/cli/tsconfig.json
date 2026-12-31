@@ -7,58 +7,58 @@
       "node"
     ],
     "paths": {
-      "@tell/schema": [
+      "@designproof/schema": [
         "../schema/src"
       ],
-      "@tell/core": [
+      "@designproof/core": [
         "../core/src"
       ],
-      "@tell/taste": [
+      "@designproof/taste": [
         "../taste/src"
       ],
-      "@tell/redesign": [
+      "@designproof/redesign": [
         "../redesign/src"
       ],
-      "@tell/contract": [
+      "@designproof/contract": [
         "../contract/src"
       ],
-      "@tell/scan": [
+      "@designproof/scan": [
         "../scan/src"
       ],
-      "@tell/probe": [
+      "@designproof/probe": [
         "../probe/src"
       ],
-      "@tell/budget": [
+      "@designproof/budget": [
         "../budget/src"
       ],
-      "@tell/receipt": [
+      "@designproof/receipt": [
         "../receipt/src"
       ],
-      "@tell/acl": [
+      "@designproof/acl": [
         "../acl/src"
       ],
-      "@tell/kit": [
+      "@designproof/kit": [
         "../kit/src"
       ],
-      "@tell/memory": [
+      "@designproof/memory": [
         "../memory/src"
       ],
-      "@tell/foundry": [
+      "@designproof/foundry": [
         "../foundry/src"
       ],
-      "@tell/design-skills": [
+      "@designproof/design-skills": [
         "../design-skills/src"
       ],
-      "@tell/trust": [
+      "@designproof/trust": [
         "../trust/src"
       ],
-      "@tell/bench": [
+      "@designproof/bench": [
         "../bench/src"
       ],
-      "@tell/team": [
+      "@designproof/team": [
         "../team/src"
       ],
-      "@tell/sdk": [
+      "@designproof/sdk": [
         "../sdk/src"
       ]
     }

@@ -3,8 +3,8 @@
   "compilerOptions": {
     "outDir": "dist",
     "paths": {
-      "@tell/schema": ["../schema/src"],
-      "@tell/receipt": ["../receipt/src"]
+      "@designproof/schema": ["../schema/src"],
+      "@designproof/receipt": ["../receipt/src"]
     }
   },
   "include": ["src"],

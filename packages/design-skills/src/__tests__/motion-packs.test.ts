@@ -12,11 +12,11 @@ import {
 describe("DesignProof motion pack registry", () => {
   it("keeps the five pack ids stable and serializable", () => {
     expect(listMotionPacks().map((pack) => pack.id)).toEqual([
-      "tell-motion-timeline",
-      "tell-physics-fold",
-      "tell-shader-band",
-      "tell-audio-caption",
-      "tell-render-ship",
+      "designproof-motion-timeline",
+      "designproof-physics-fold",
+      "designproof-shader-band",
+      "designproof-audio-caption",
+      "designproof-render-ship",
     ]);
     expect(listMotionPacks().every((pack) => pack.surfaces.length > 0)).toBe(true);
   });
@@ -24,12 +24,12 @@ describe("DesignProof motion pack registry", () => {
   it("routes packs by motion level and page shape", () => {
     expect(
       motionPackIdsFor({ siteKind: "research-dossier", taste: { motion: "scroll-narrative" } }),
-    ).toEqual(["tell-motion-timeline", "tell-physics-fold", "tell-audio-caption", "tell-render-ship"]);
+    ).toEqual(["designproof-motion-timeline", "designproof-physics-fold", "designproof-audio-caption", "designproof-render-ship"]);
     expect(
       motionPackIdsFor({ siteKind: "signal-observatory", taste: { motion: "immersive" } }),
-    ).toContain("tell-shader-band");
+    ).toContain("designproof-shader-band");
     expect(motionPackIdsFor({ siteKind: "saas-marketing", taste: { motion: "none" } })).toEqual([
-      "tell-render-ship",
+      "designproof-render-ship",
     ]);
   });
 
@@ -37,7 +37,7 @@ describe("DesignProof motion pack registry", () => {
     const motion = createSpecimenMotionJson({
       brief: { productName: "Dossier", siteKind: "research-dossier" },
       concept: { metaphor: "a folio opening across a hard center seam" },
-      packs: ["tell-motion-timeline", "tell-physics-fold", "tell-render-ship"],
+      packs: ["designproof-motion-timeline", "designproof-physics-fold", "designproof-render-ship"],
     });
     expect(motion.seek).toEqual({
       global: "window.__dpSeek",
@@ -69,14 +69,14 @@ describe("DesignProof motion pack registry", () => {
     });
     const { spec, previewHtml } = designFromFeatures(brief);
     expect(spec.motionPacks).toEqual([
-      "tell-motion-timeline",
-      "tell-shader-band",
-      "tell-audio-caption",
-      "tell-render-ship",
+      "designproof-motion-timeline",
+      "designproof-shader-band",
+      "designproof-audio-caption",
+      "designproof-render-ship",
     ]);
     expect(spec.specimenMotion?.seek.global).toBe("window.__dpSeek");
     expect(previewHtml).toContain('name="specimen.motion.json"');
     expect(previewHtml).toContain('data-motion-seek="window.__dpSeek"');
-    expect(previewHtml).toContain("tell-shader-band");
+    expect(previewHtml).toContain("designproof-shader-band");
   });
 });

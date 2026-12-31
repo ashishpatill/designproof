@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Finding, type CritiqueScreenshot } from "@tell/schema";
+import { Finding, type CritiqueScreenshot } from "@designproof/schema";
 import {
   MAX_CRITIQUE_ROUNDS,
   MAX_FIXES_PER_ROUND,
@@ -26,8 +26,8 @@ function finding(input: {
 }
 
 const screenshots: CritiqueScreenshot[] = [
-  { label: "before/primary", viewport: "primary", phase: "before", path: "/tmp/tell/before-primary.png" },
-  { label: "after/mobile", viewport: "mobile", phase: "after", path: "/tmp/tell/after-mobile.png" },
+  { label: "before/primary", viewport: "primary", phase: "before", path: "/tmp/designproof/before-primary.png" },
+  { label: "after/mobile", viewport: "mobile", phase: "after", path: "/tmp/designproof/after-mobile.png" },
 ];
 
 describe("planCritiqueRounds", () => {
@@ -41,7 +41,7 @@ describe("planCritiqueRounds", () => {
     expect(critique.source).toBe("screenshots");
     expect(critique.rounds).toHaveLength(1);
     expect(critique.rounds[0]!.status).toBe("open");
-    expect(critique.rounds[0]!.notes.join(" ")).toContain("/tmp/tell/after-mobile.png");
+    expect(critique.rounds[0]!.notes.join(" ")).toContain("/tmp/designproof/after-mobile.png");
     expect(critique.rounds[0]!.notes.join(" ")).not.toContain(".ts");
     expect(critique.nextAction).toContain(`of ${MAX_CRITIQUE_ROUNDS}`);
   });

@@ -123,26 +123,26 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
   const captureOk = captureHealthState === "idle" && captureHealth?.ok === true;
 
   return (
-    <div className="tell-dialog-backdrop" role="presentation" onClick={onClose}>
+    <div className="designproof-dialog-backdrop" role="presentation" onClick={onClose}>
       <div
-        className="tell-dialog"
+        className="designproof-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="tell-dialog__head">
+        <div className="designproof-dialog__head">
           <div>
-            <h2 id={titleId} className="tell-dialog__title">
+            <h2 id={titleId} className="designproof-dialog__title">
               Settings
             </h2>
-            <p className="tell-dialog__sub">
+            <p className="designproof-dialog__sub">
               Your plan and profile, plus optional keys kept only in this browser.
             </p>
           </div>
           <button
             type="button"
-            className="tell-dialog__close"
+            className="designproof-dialog__close"
             aria-label="Close settings"
             onClick={onClose}
           >
@@ -150,23 +150,23 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
           </button>
         </div>
 
-        <div className="tell-dialog__body" ref={bodyRef}>
+        <div className="designproof-dialog__body" ref={bodyRef}>
           <AccountPanel>
-            <section className="tell-dialog__section" aria-labelledby="tell-settings-keys-title">
-            <div className="tell-dialog__section-head">
-              <h3 id="tell-settings-keys-title" className="tell-dialog__section-title">
+            <section className="designproof-dialog__section" aria-labelledby="designproof-settings-keys-title">
+            <div className="designproof-dialog__section-head">
+              <h3 id="designproof-settings-keys-title" className="designproof-dialog__section-title">
                 Keys &amp; integrations
               </h3>
-              <p className="tell-dialog__section-copy">
+              <p className="designproof-dialog__section-copy">
                 Bring your own keys for richer taste verdicts and patch drafts. They stay in this
                 browser; capture and diagnosis work without them.
               </p>
             </div>
 
-            <label className="tell-dialog__label" htmlFor="tell-byok-gemini">
+            <label className="designproof-dialog__label" htmlFor="designproof-byok-gemini">
               <span>Gemini API key</span>
               <input
-                id="tell-byok-gemini"
+                id="designproof-byok-gemini"
                 type="password"
                 autoComplete="off"
                 spellCheck={false}
@@ -176,10 +176,10 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
               />
             </label>
 
-            <label className="tell-dialog__label" htmlFor="tell-byok-cursor">
+            <label className="designproof-dialog__label" htmlFor="designproof-byok-cursor">
               <span>Cursor API key</span>
               <input
-                id="tell-byok-cursor"
+                id="designproof-byok-cursor"
                 type="password"
                 autoComplete="off"
                 spellCheck={false}
@@ -189,11 +189,11 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
               />
             </label>
 
-            <div className="tell-dialog__actions">
+            <div className="designproof-dialog__actions">
               <button
                 type="button"
                 onClick={save}
-                className="tell-dialog__btn tell-dialog__btn--primary"
+                className="designproof-dialog__btn designproof-dialog__btn--primary"
               >
                 {saved ? "Saved" : "Save keys"}
               </button>
@@ -203,7 +203,7 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                   void testVoice();
                 }}
                 disabled={testState === "testing"}
-                className="tell-dialog__btn"
+                className="designproof-dialog__btn"
               >
                 {testState === "testing" ? "Testing…" : "Test voice"}
               </button>
@@ -214,21 +214,21 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                   setConfig({});
                   setSaved(false);
                 }}
-                className="tell-dialog__linkbtn"
+                className="designproof-dialog__linkbtn"
               >
                 Clear keys
               </button>
             </div>
             {testMessage ? (
               <p
-                className="tell-dialog__msg"
+                className="designproof-dialog__msg"
                 data-error={testState === "error" ? "true" : "false"}
               >
                 {testMessage}
               </p>
             ) : null}
             <p
-              className="tell-dialog__status"
+              className="designproof-dialog__status"
               data-ok={captureOk ? "true" : "false"}
               data-loading={captureHealthState === "loading" ? "true" : "false"}
               role="status"
@@ -236,13 +236,13 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
             >
               {captureLine}
             </p>
-            <details className="tell-dialog__notes">
+            <details className="designproof-dialog__notes">
               <summary>How keys are handled</summary>
-              <p className="tell-dialog__note">
-              Live capture uses server Playwright (or <code>TELL_CAPTURE_API_URL</code>). Browser
+              <p className="designproof-dialog__note">
+              Live capture uses server Playwright (or <code>DESIGNPROOF_CAPTURE_API_URL</code>). Browser
               settings do not override that URL.
             </p>
-            <p className="tell-dialog__note tell-dialog__note--boxed">
+            <p className="designproof-dialog__note designproof-dialog__note--boxed">
               Deterministic core (capture → fingerprint → detect → reconcile) makes zero LLM calls.
               Missing Gemini or Cursor keys fall back to local parsers — not a live-capture
               substitute. Offline fixture is opt-in only.
@@ -252,8 +252,8 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
           </AccountPanel>
         </div>
         {canScrollDown ? (
-          <div className="tell-dialog__morebar">
-            <button type="button" className="tell-dialog__more" onClick={scrollDown}>
+          <div className="designproof-dialog__morebar">
+            <button type="button" className="designproof-dialog__more" onClick={scrollDown}>
               More below
               <ChevronDown className="h-4 w-4" aria-hidden="true" />
             </button>

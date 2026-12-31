@@ -17,7 +17,7 @@ DSS/WSS and Design Proof are complementary. DSS (Design Synthesis System) plans 
 
 Design Proof plugs into DSS/WSS as an MCP server. That is the primary seam, for five reasons.
 
-1. It already exists in that shape. Design Proof is an MCP server with 11 typed `tell_*` tools and a schema package, with Cursor and Codex plugin packages shipped 2026-11-09. OpenHarness already lives in an MCP world. The integration work is one adapter, not a port of the engine.
+1. It already exists in that shape. Design Proof is an MCP server with 11 typed `designproof_*` tools and a schema package, with Cursor and Codex plugin packages shipped 2026-11-09. OpenHarness already lives in an MCP world. The integration work is one adapter, not a port of the engine.
 2. The auditor's independence demands it. DSS/WSS verification is independent by design: the auditor runs on a different model class from the architect. If the design detectors were copied into the WSS codebase, the judged and the judge would share a release, a version, and a maintainer's blind spots. Over MCP the design judge stays a separate system, and its deterministic detectors stay model independent by construction.
 3. Capture is a hosting problem, not a library problem. Capture needs a real browser, Playwright, screenshots and state probes. Design Proof's own deployment already splits the web UI from the capture host. Over MCP, capture runs on its own host and a capture failure is a clean tool error, not a crashed orchestrator.
 4. Failure isolation protects atomicity. The FeatureOrchestrator's promise is all or nothing. A separate MCP server cannot corrupt that transaction. Worst case it times out or returns a bad verdict, the gate treats that as a failed check, and the feature rolls back, which is exactly the behaviour already designed for gate failures.
@@ -33,7 +33,7 @@ How the combined engine serves SuperLearn: the component library arrives as a pa
 ## Where Design Proof sits in DSS (planning)
 
 - Stage 1, requirements: the FeatureSpec gains a design section, written in the same testable style as every other requirement, naming banned patterns from the brand contract, so design intent is checkable later instead of being a vibe.
-- Stage 4, architecture and visual strategy: Design Proof's home in planning. Stage 4 now produces or confirms the project's brand contract (tokens, type, banned patterns, voice rules), calls `tell_resolve_intent` to turn the brief into a named direction, and, where an existing app is being changed, calls `tell_capture` on the current pages so the plan starts from the real fingerprint of what exists.
+- Stage 4, architecture and visual strategy: Design Proof's home in planning. Stage 4 now produces or confirms the project's brand contract (tokens, type, banned patterns, voice rules), calls `designproof_resolve_intent` to turn the brief into a named direction, and, where an existing app is being changed, calls `designproof_capture` on the current pages so the plan starts from the real fingerprint of what exists.
 - Stage 5, deliberation: for significant screens, Design Proof's staged authoring flow (concepts, mood board, art direction, key screen) runs as Stage 5 sub steps, each approved before the next. The adversarial reviewer stays on a different model class, which is already the DSS rule.
 - Stage 6, contracts: component contracts carry design obligations next to function contracts: which catalogue component is used, which tokens it consumes, which states (empty, loading, error) it must render.
 
@@ -47,16 +47,16 @@ WSS generators stay deterministic and model free. Design Proof does not write ge
 
 ## Where Design Proof sits in verification, and the rollback rule
 
-The auditor gains a fourth leg. Today it checks behaviour (Playwright), accessibility (axe), and performance (Lighthouse). It now also produces a design verdict: capture the built app in the sandbox across the scenario matrix (route, viewport, theme, interaction, auth state), run `tell_diagnose`, and, where a fix is claimed, `tell_proof_verify`.
+The auditor gains a fourth leg. Today it checks behaviour (Playwright), accessibility (axe), and performance (Lighthouse). It now also produces a design verdict: capture the built app in the sandbox across the scenario matrix (route, viewport, theme, interaction, auth state), run `designproof_diagnose`, and, where a fix is claimed, `designproof_proof_verify`.
 
 The integrity pipeline gains a design rule, enforced in tiers (gate, warn, off), like the tells registry already supports. On failure it splits by lane:
 
 - Generated lane (the normal case): the whole feature rolls back, and the fix goes upstream. Design Proof must not patch deterministic generator output inside the transaction, because a hand patch would break byte determinism and the next regeneration would silently lose the fix. A gate tier design failure produces structured violations, the orchestrator rolls back the entire diff exactly as it does for any gate failure, and the violations feed a spec revision: the contract, the catalogue component, or the generator is fixed, then the feature is regenerated. The fix lands where it will survive regeneration.
-- Freehand lane (business logic inside generated shells): patch and proof are allowed. The auditor may run the Design Proof patch flow in the disposable checkout, then `tell_proof_verify`. If the proof passes and all other gates still pass, the transaction commits. If the proof fails, Design Proof's own revert runs first, and if anything is still red, the orchestrator's full rollback runs. Two safety nets, in that order.
+- Freehand lane (business logic inside generated shells): patch and proof are allowed. The auditor may run the Design Proof patch flow in the disposable checkout, then `designproof_proof_verify`. If the proof passes and all other gates still pass, the transaction commits. If the proof fails, Design Proof's own revert runs first, and if anything is still red, the orchestrator's full rollback runs. Two safety nets, in that order.
 
 ## The shared brand contract
 
-- Schema lives in the shared schema package, versioned, alongside the tell tool schemas.
+- Schema lives in the shared schema package, versioned, alongside the designproof tool schemas.
 - One instance per project: a `designproof.contract.json` checked into that project's repo root.
 - DSS writes or confirms it at Stage 4. WSS consumes it when emitting tokens and components. Design Proof reads it as the authority on intentional versus generic, which ends fixed confidence guessing for anything the contract blesses or bans. SuperLearn reads the same instance for its platform pages, and lesson components reference its tokens, so a lesson and the page around it can never drift into two visual identities.
 - One `contract check` command validates the file, the plugin wiring, and capture host reachability, with stable exit codes for CI. It is built once and shared by both plans.
@@ -134,7 +134,7 @@ Verify: a full clean room run: fresh install, demo brief to a published quality 
 ## Decisions that stay Ashish's
 
 - The public flip itself. OpenHarness is private, its changelog says "not a public ship", and the flip has never been authorised. Nothing in this roadmap publishes anything. Phase 7 prepares, Ashish decides.
-- What ships: DSS/WSS packs alone, or DeepHarness whole. Whether the catalogue ships at v1 or waits. Whether the tell-proof steering feature and the DSS/WSS naming collision get resolved before or after any flip (worth doing before, since public docs cannot carry the ambiguity).
+- What ships: DSS/WSS packs alone, or DeepHarness whole. Whether the catalogue ships at v1 or waits. Whether the designproof-proof steering feature and the DSS/WSS naming collision get resolved before or after any flip (worth doing before, since public docs cannot carry the ambiguity).
 - The licence and provenance audit, in particular the shadcn derived seed code in WSS generators and the catalogue's first harvest, before any public release.
 - The hosted capture question: whether a public OpenHarness offers Design Proof only as a local MCP server, or also a hosted endpoint (also the outstanding piece for ChatGPT), with its cost and abuse implications.
 - Claims discipline: which battery numbers, if any, are published, under the rule that claims must be backed by evidence he can open.

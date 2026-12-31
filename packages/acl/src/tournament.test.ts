@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CandidateCritique, type DirectionThesis } from "@tell/schema";
+import { CandidateCritique, type DirectionThesis } from "@designproof/schema";
 import {
   CLICHE_SILHOUETTES,
   deterministicCritique,
@@ -11,7 +11,7 @@ import {
   type PrecheckContext,
 } from "./tournament";
 import { getGrammarPack } from "./grammars";
-import { planAntiRut, colorHue, hueInWindows, seededRandom } from "@tell/memory";
+import { planAntiRut, colorHue, hueInWindows, seededRandom } from "@designproof/memory";
 import {
   applyTasteChoice,
   applyTasteChoices,
@@ -23,7 +23,7 @@ import {
   shardDimensionScore,
   tastePreferencesFromPosterior,
 } from "./taste";
-import { contrastRatio } from "@tell/memory";
+import { contrastRatio } from "@designproof/memory";
 
 const BRIEF = "Field notes for carbon removal procurement teams comparing durable suppliers across price and delivery risk.";
 const REQS = [

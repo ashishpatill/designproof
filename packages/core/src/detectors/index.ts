@@ -1,4 +1,4 @@
-import { CapturePayload, DesignFingerprint, Finding } from "@tell/schema";
+import { CapturePayload, DesignFingerprint, Finding } from "@designproof/schema";
 import { hexToRgb, saturation } from "../fingerprint/build-fingerprint";
 import { detectDesignSystemDrift, parseDesignDoc, type DesignDocSpec } from "./design-system-drift";
 import { detectFrameFindings } from "./frame";

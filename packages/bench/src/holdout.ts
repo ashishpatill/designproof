@@ -1,12 +1,12 @@
 import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from "node:crypto";
-import { canonicalSha256 } from "@tell/receipt";
+import { canonicalSha256 } from "@designproof/receipt";
 import {
   BenchSuiteManifest,
   SealedHoldoutManifest,
   type BenchFixture,
   type BenchSuiteManifest as Suite,
   type SealedHoldoutManifest as SealedManifest,
-} from "@tell/schema";
+} from "@designproof/schema";
 import { verifySuiteIntegrity } from "./manifest";
 
 /**

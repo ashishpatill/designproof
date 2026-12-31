@@ -7,7 +7,7 @@ import {
   TournamentResult,
   type GrammarPack as GrammarPackType,
   type PrecheckDimension,
-} from "@tell/schema";
+} from "@designproof/schema";
 import {
   accentHueDistance,
   colorHue,
@@ -20,8 +20,8 @@ import {
   shuffleDeterministic,
   type AntiRutPlan,
   type RecentBuildLike,
-} from "@tell/memory";
-import { type GrammarPack } from "@tell/schema";
+} from "@designproof/memory";
+import { type GrammarPack } from "@designproof/schema";
 
 /**
  * Hidden Design Tournament.

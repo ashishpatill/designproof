@@ -131,7 +131,7 @@ export type InteractionState = z.infer<typeof InteractionState>;
 /**
  * Auth dimension for scenario cells.
  * Authenticated captures load a Playwright storage state (cookies / localStorage)
- * from `TELL_AUTH_STORAGE_STATE` or `CaptureUrlOptions.storageState` — no product login UI.
+ * from `DESIGNPROOF_AUTH_STORAGE_STATE` or `CaptureUrlOptions.storageState` — no product login UI.
  */
 export const AuthRole = z.enum(["anonymous", "authenticated"]);
 export type AuthRole = z.infer<typeof AuthRole>;
@@ -351,7 +351,7 @@ export const ScoreAxis = z.object({
   label: z.string(),
   weight: z.number(),
   before: z.number(),       // 0..1 quality of the captured page
-  after: z.number(),        // 0..1 quality after Tell's redesign
+  after: z.number(),        // 0..1 quality after DesignProof's redesign
   beforeText: z.string(),   // human-readable measured value, e.g. "1 family · Inter"
   afterText: z.string(),
   rationale: z.string(),    // the rule that justifies the move (cites the methodology)
@@ -371,7 +371,7 @@ export type Scorecard = z.infer<typeof Scorecard>;
 /**
  * A project's distinctive design fingerprint — learned once (from a reference URL or explicit
  * choices) and used as the TARGET the redesign steers toward and the yardstick the scorecard
- * measures against. When absent, Tell scores against the generic baseline.
+ * measures against. When absent, DesignProof scores against the generic baseline.
  */
 export const BrandDNA = z.object({
   displayFont: z.string(),
@@ -440,7 +440,7 @@ export const RedesignProposal = z.object({
 });
 export type RedesignProposal = z.infer<typeof RedesignProposal>;
 
-export const TellReport = z.object({
+export const DesignProofReport = z.object({
   /** Session id for redesign → apply chains (MCP / CLI). Additive; offline fixtures omit it. */
   id: z.string().optional(),
   capture: CapturePayload,
@@ -458,7 +458,7 @@ export const TellReport = z.object({
   measures: Scorecard.optional(),
   activeDirection: ArtDirection.optional(),
 });
-export type TellReport = z.infer<typeof TellReport>;
+export type DesignProofReport = z.infer<typeof DesignProofReport>;
 
 /**
  * Per-user design learning — browser/local only (Ashish's machine or future account).

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   CONSENT_POLICY_VERSION,
   DATA_FOUNDRY_VERSION,
-} from "@tell/schema";
+} from "@designproof/schema";
 import {
   buildFoundryDataset,
   buildPlannerSftDataset,

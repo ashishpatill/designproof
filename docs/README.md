@@ -164,11 +164,11 @@ executed or claimed). Phases 0–5 of DesignProof 2.0 are **committed on `master
   [`designproof-taste-loop.md`](./skills/designproof-taste-loop.md),
   [`designproof-diagram.md`](./skills/designproof-diagram.md),
   [`designproof-demo-promo.md`](./skills/designproof-demo-promo.md),
-  [`tell-motion-timeline.md`](./skills/tell-motion-timeline.md),
-  [`tell-physics-fold.md`](./skills/tell-physics-fold.md),
-  [`tell-shader-band.md`](./skills/tell-shader-band.md),
-  [`tell-audio-caption.md`](./skills/tell-audio-caption.md),
-  [`tell-render-ship.md`](./skills/tell-render-ship.md),
+  [`designproof-motion-timeline.md`](./skills/designproof-motion-timeline.md),
+  [`designproof-physics-fold.md`](./skills/designproof-physics-fold.md),
+  [`designproof-shader-band.md`](./skills/designproof-shader-band.md),
+  [`designproof-audio-caption.md`](./skills/designproof-audio-caption.md),
+  [`designproof-render-ship.md`](./skills/designproof-render-ship.md),
   [`later/README.md`](./skills/later/README.md).
 - Runtime skills (when present locally) live under `.cursor/skills/` and
   `agent-skills/web-design/`; see [`TOOLS-AND-SKILLS.md`](./TOOLS-AND-SKILLS.md).

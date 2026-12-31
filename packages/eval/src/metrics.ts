@@ -1,4 +1,4 @@
-import type { EvalSuiteManifest } from "@tell/schema";
+import type { EvalSuiteManifest } from "@designproof/schema";
 import { parseEvalSuite } from "./manifest";
 
 /**

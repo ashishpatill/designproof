@@ -10,17 +10,17 @@ import {
   type ProofCritique,
   type ScenarioMatrix,
   type TellDetector,
-  type TellReport,
-} from "@tell/schema";
-import { MAX_CRITIQUE_ROUNDS, planCritiqueRounds } from "@tell/taste";
+  type DesignProofReport,
+} from "@designproof/schema";
+import { MAX_CRITIQUE_ROUNDS, planCritiqueRounds } from "@designproof/taste";
 import { captureUrl } from "./capture/capture-url";
 import { diagnoseCapture } from "./diagnose";
 import { PROOF_GATE_BANS } from "./detectors/tells-registry";
 
 export type ProofVerifyResult = {
   status: "passed" | "review" | "failed";
-  beforeReport: TellReport;
-  afterReport: TellReport;
+  beforeReport: DesignProofReport;
+  afterReport: DesignProofReport;
   proof: {
     beforeScore: number;
     afterScore: number;
@@ -65,7 +65,7 @@ export type ProofVerifyOptions = {
   maxCritiqueRounds?: number;
 };
 
-function bannedTells(report: TellReport): string[] {
+function bannedTells(report: DesignProofReport): string[] {
   return report.findings
     .filter((finding) => PROOF_GATE_BANS.has(finding.detector as TellDetector))
     .map((finding) => finding.id);
@@ -73,8 +73,8 @@ function bannedTells(report: TellReport): string[] {
 
 async function persistScreenshots(
   dir: string,
-  before: TellReport,
-  after: TellReport,
+  before: DesignProofReport,
+  after: DesignProofReport,
 ): Promise<CritiqueScreenshot[]> {
   const shots: CritiqueScreenshot[] = [];
   const mkdir = await fs.mkdir(dir, { recursive: true }).then(() => true).catch(() => false);
@@ -102,8 +102,8 @@ async function persistScreenshots(
 }
 
 export async function buildProofCritique(input: {
-  before: TellReport;
-  after: TellReport;
+  before: DesignProofReport;
+  after: DesignProofReport;
   screenshotDir?: string;
   maxRounds?: number;
   status: ProofVerifyResult["status"];
@@ -126,7 +126,7 @@ export async function buildProofCritique(input: {
   return critique;
 }
 
-function scoreOf(report: TellReport): number {
+function scoreOf(report: DesignProofReport): number {
   return report.measures?.score ?? Math.min(100, report.score.generic * 12 + report.score.drift * 7);
 }
 
@@ -152,9 +152,9 @@ export async function verifyProofPatch(input: {
   const revertOnFail = input.revertOnFail ?? true;
   const screenshotDir =
     input.screenshotDir ??
-    path.join(tmpdir(), "tell-critique", createHash("sha1").update(projectRoot).digest("hex").slice(0, 8));
+    path.join(tmpdir(), "designproof-critique", createHash("sha1").update(projectRoot).digest("hex").slice(0, 8));
   const maxCritiqueRounds = input.maxCritiqueRounds ?? MAX_CRITIQUE_ROUNDS;
-  const patchMarker = path.join(projectRoot, ".git", "tell-proof-mcp.patch");
+  const patchMarker = path.join(projectRoot, ".git", "designproof-proof-mcp.patch");
 
   const beforeCapture = await captureUrl(input.url);
   const beforeReport = diagnoseCapture(beforeCapture);
@@ -229,7 +229,7 @@ export async function verifyProofPatch(input: {
 
 export async function revertProofPatch(projectRoot: string, patch?: string): Promise<boolean> {
   const root = path.resolve(projectRoot);
-  const marker = path.join(root, ".git", "tell-proof-mcp.patch");
+  const marker = path.join(root, ".git", "designproof-proof-mcp.patch");
   const patchText = patch ?? await fs.readFile(marker, "utf8").catch(() => "");
   if (!patchText) return false;
   const reverted = await gitApply(["-R", "--whitespace=nowarn"], root, patchText);
@@ -240,7 +240,7 @@ export async function revertProofPatch(projectRoot: string, patch?: string): Pro
 /**
  * Serve generated preview HTML on an ephemeral 127.0.0.1 listener, capture +
  * diagnose once, and return a proof verdict. No git patch, no second generate
- * path — agents pass the HTML from tell_design_from_features (or any specimen).
+ * path — agents pass the HTML from designproof_design_from_features (or any specimen).
  *
  * Without a before baseline, scoreDelta is 0 so the honest ceiling is "review"
  * unless a gate ban ships (then "failed"). Callers may tighten further (budgets).
@@ -250,12 +250,12 @@ export async function verifyProofPreview(input: {
 } & ProofVerifyOptions): Promise<ProofVerifyResult> {
   const html = input.previewHtml?.trim() ?? "";
   if (!html) {
-    throw new Error("previewHtml is required for preview-mode tell_proof_verify.");
+    throw new Error("previewHtml is required for preview-mode designproof_proof_verify.");
   }
 
   const screenshotDir =
     input.screenshotDir ??
-    path.join(tmpdir(), "tell-critique", createHash("sha1").update(html.slice(0, 512)).digest("hex").slice(0, 8));
+    path.join(tmpdir(), "designproof-critique", createHash("sha1").update(html.slice(0, 512)).digest("hex").slice(0, 8));
   const maxCritiqueRounds = input.maxCritiqueRounds ?? MAX_CRITIQUE_ROUNDS;
 
   const { url, close } = await listenPreviewHtml(html);
@@ -332,8 +332,8 @@ export async function listenPreviewHtml(previewHtml: string): Promise<{ url: str
 
 
 export function compareProofReports(
-  before: TellReport,
-  after: TellReport,
+  before: DesignProofReport,
+  after: DesignProofReport,
   url: string,
   opts: ProofVerifyOptions = {},
 ) {
@@ -425,7 +425,7 @@ export function compareProofMatrices(before: ScenarioMatrix, after: ScenarioMatr
   });
 }
 
-function buildProof(before: TellReport, after: TellReport, url: string) {
+function buildProof(before: DesignProofReport, after: DesignProofReport, url: string) {
   const beforeScore = scoreOf(before);
   const afterScore = scoreOf(after);
   const focusBefore = before.fingerprint.focusRingCoverage;

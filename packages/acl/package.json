@@ -1,5 +1,5 @@
 {
-  "name": "@tell/acl",
+  "name": "@designproof/acl",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -18,10 +18,10 @@
     "test": "cd ../.. && vitest run packages/acl/src"
   },
   "dependencies": {
-    "@tell/contract": "workspace:*",
-    "@tell/design-skills": "workspace:*",
-    "@tell/memory": "workspace:*",
-    "@tell/schema": "workspace:*",
+    "@designproof/contract": "workspace:*",
+    "@designproof/design-skills": "workspace:*",
+    "@designproof/memory": "workspace:*",
+    "@designproof/schema": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

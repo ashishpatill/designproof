@@ -5,7 +5,7 @@ import {
   verifyReceipt,
   type ReceiptV1,
   type RuleRegistry,
-} from "@tell/receipt";
+} from "@designproof/receipt";
 import { EVAL_V1_THRESHOLDS, buildTamperPack, loadEvalSuiteV2 } from "./index";
 import { runEvalSuite } from "./suite";
 

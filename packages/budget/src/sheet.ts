@@ -1,4 +1,4 @@
-import { cropImage, encodePng, srgbRelativeLuminance, type ClipRect, type RgbaImage } from "@tell/probe";
+import { cropImage, encodePng, srgbRelativeLuminance, type ClipRect, type RgbaImage } from "@designproof/probe";
 
 export interface TileSource {
   id: string;

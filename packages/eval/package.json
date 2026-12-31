@@ -1,5 +1,5 @@
 {
-  "name": "@tell/eval",
+  "name": "@designproof/eval",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,22 +16,22 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tell/acl": "workspace:*",
-    "@tell/budget": "workspace:*",
-    "@tell/contract": "workspace:*",
-    "@tell/kit": "workspace:*",
-    "@tell/memory": "workspace:*",
-    "@tell/foundry": "workspace:*",
-    "@tell/probe": "workspace:*",
-    "@tell/receipt": "workspace:*",
-    "@tell/scan": "workspace:*",
-    "@tell/schema": "workspace:*",
+    "@designproof/acl": "workspace:*",
+    "@designproof/budget": "workspace:*",
+    "@designproof/contract": "workspace:*",
+    "@designproof/kit": "workspace:*",
+    "@designproof/memory": "workspace:*",
+    "@designproof/foundry": "workspace:*",
+    "@designproof/probe": "workspace:*",
+    "@designproof/receipt": "workspace:*",
+    "@designproof/scan": "workspace:*",
+    "@designproof/schema": "workspace:*",
     "playwright": "^1.61.1",
     "zod": "^3.24.1",
-    "@tell/trust": "workspace:*",
-    "@tell/bench": "workspace:*",
-    "@tell/team": "workspace:*",
-    "@tell/sdk": "workspace:*"
+    "@designproof/trust": "workspace:*",
+    "@designproof/bench": "workspace:*",
+    "@designproof/team": "workspace:*",
+    "@designproof/sdk": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

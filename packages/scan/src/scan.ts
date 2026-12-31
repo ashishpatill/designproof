@@ -3,7 +3,7 @@ import { extname, join, relative, basename } from "node:path";
 import { performance } from "node:perf_hooks";
 import ts from "typescript";
 import postcss, { type AtRule, type Declaration, type Rule } from "postcss";
-import type { Severity } from "@tell/schema";
+import type { Severity } from "@designproof/schema";
 import {
   BOILERPLATE_PATTERNS,
   MODAL_SCROLL_RE,

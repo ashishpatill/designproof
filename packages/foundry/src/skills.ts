@@ -12,8 +12,8 @@ import {
   type SkillTrialCaseResult,
   type SkillTrialReport as SkillTrialReportType,
   type SkillVersionRecord as SkillVersionRecordType,
-} from "@tell/schema";
-import { canonicalJson, sha256Hex } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, sha256Hex } from "@designproof/memory";
 
 /**
  * Skill Intelligence (addendum §2.6/§3): permissive-license OSS skill

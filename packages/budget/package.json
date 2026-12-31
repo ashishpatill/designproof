@@ -1,5 +1,5 @@
 {
-  "name": "@tell/budget",
+  "name": "@designproof/budget",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "test": "vitest run src"
   },
   "dependencies": {
-    "@tell/probe": "workspace:*",
+    "@designproof/probe": "workspace:*",
     "playwright": "^1.61.1"
   },
   "devDependencies": {

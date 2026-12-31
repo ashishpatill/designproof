@@ -1,4 +1,4 @@
-import { FeatureFlagMap, type FeatureFlagMap as Flags } from "@tell/schema";
+import { FeatureFlagMap, type FeatureFlagMap as Flags } from "@designproof/schema";
 
 /**
  * Server-side feature flags for team/cloud scaffolding. Every flag defaults to

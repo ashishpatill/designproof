@@ -2,8 +2,8 @@ import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { AccessibilityEvidencePack } from "@tell/schema";
-import { runAccessibilityEvidencePack } from "@tell/probe";
+import { AccessibilityEvidencePack } from "@designproof/schema";
+import { runAccessibilityEvidencePack } from "@designproof/probe";
 import { startStaticServer } from "./server";
 
 const REPO_ROOT = path.resolve(process.cwd());

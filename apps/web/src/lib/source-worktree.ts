@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import type { SourceFile } from "@tell/redesign";
-import type { TellReport } from "@tell/schema";
+import type { SourceFile } from "@designproof/redesign";
+import type { DesignProofReport } from "@designproof/schema";
 import { getJob, getJobWorkspace } from "./repo-runner";
 
 const SOURCE_EXTENSIONS = new Set([
@@ -14,7 +14,7 @@ const SKIP_DIRS = new Set([".git", ".next", ".nuxt", ".output", "node_modules", 
 const MAX_FILES = 180;
 const MAX_FILE_BYTES = 140_000;
 const MAX_TOTAL_BYTES = 1_400_000;
-const PROOF_PATCH_MARKER = "tell-proof.patch";
+const PROOF_PATCH_MARKER = "designproof.patch";
 
 type AppliedPatch = {
   patch: string;
@@ -86,7 +86,7 @@ export async function collectProjectSources(jobId: string): Promise<{
 }
 
 /** Rank source by literal evidence observed in the rendered page, then by likely UI ownership. */
-export function rankSourcesForReport(files: SourceFile[], report: TellReport): {
+export function rankSourcesForReport(files: SourceFile[], report: DesignProofReport): {
   files: SourceFile[];
   matchedFiles: number;
 } {

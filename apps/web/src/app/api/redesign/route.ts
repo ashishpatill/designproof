@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { trace, SpanStatusCode, type Span } from "@opentelemetry/api";
-import { BrandDNA, TellReport } from "@tell/schema";
-import { parseDirection, type DirectionPlan } from "@tell/taste";
+import { BrandDNA, DesignProofReport } from "@designproof/schema";
+import { parseDirection, type DirectionPlan } from "@designproof/taste";
 import { proposeWithCursorAgent } from "@/lib/cursor-redesign";
 import { collectProjectSources, rankSourcesForReport } from "@/lib/source-worktree";
 import { fetchRemoteBackend, hasRemoteBackend } from "@/lib/remote-api";
@@ -9,7 +9,7 @@ import { assertRepoSetupEnabled } from "@/lib/setup-guard";
 import { requireHostedGenerationAccess } from "@/lib/hosted-access";
 import { recordTrainingEvent } from "@/lib/training-data-sink";
 
-const tracer = trace.getTracer("tell.redesign");
+const tracer = trace.getTracer("designproof.redesign");
 
 export const runtime = "nodejs";
 
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
       const blocked = assertRepoSetupEnabled(request);
       if (blocked) return blocked;
     }
-    const parsedReport = TellReport.safeParse(body.report);
+    const parsedReport = DesignProofReport.safeParse(body.report);
     if (!parsedReport.success) {
       return NextResponse.json(
         {
@@ -65,11 +65,11 @@ export async function POST(request: Request) {
     const parsedDna = BrandDNA.safeParse(body.dna);
     const dna = parsedDna.success ? parsedDna.data : undefined;
 
-    return await tracer.startActiveSpan("tell.redesign", async (span: Span) => {
+    return await tracer.startActiveSpan("designproof.redesign", async (span: Span) => {
       span.setAttributes({
-        "tell.direction": directionText,
-        "tell.finding_id": findingId ?? "(all)",
-        "tell.has_dna": dna !== undefined,
+        "designproof.direction": directionText,
+        "designproof.finding_id": findingId ?? "(all)",
+        "designproof.has_dna": dna !== undefined,
       });
 
       try {
@@ -89,9 +89,9 @@ export async function POST(request: Request) {
           accessCtx.keys.cursor,
         );
         span.setAttributes({
-          "tell.source_files": sourceContext?.files.length ?? 0,
-          "tell.source_bytes": sourceContext?.totalBytes ?? 0,
-          "tell.patch_source": patchSource,
+          "designproof.source_files": sourceContext?.files.length ?? 0,
+          "designproof.source_bytes": sourceContext?.totalBytes ?? 0,
+          "designproof.patch_source": patchSource,
         });
         span.setStatus({ code: SpanStatusCode.OK });
         span.end();

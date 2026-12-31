@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Regenerates the committed DesignBench + trusted-proof fixtures.
- * Run from the repo root after building @tell/{schema,receipt,trust,bench}:
+ * Run from the repo root after building @designproof/{schema,receipt,trust,bench}:
  *   node packages/bench/scripts/generate-designbench.mjs
  *
  * The reference run actually executes the deterministic DesignProof engine

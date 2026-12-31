@@ -9,7 +9,7 @@ import {
   runPhase3Eval,
   toPhase3Baseline,
 } from "./phase3";
-import { verifyKit } from "@tell/kit";
+import { verifyKit } from "@designproof/kit";
 
 const repoRoot = resolve(__dirname, "../../..");
 

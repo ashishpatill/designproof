@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { CapturePayload } from "@tell/schema";
+import { CapturePayload } from "@designproof/schema";
 
 /**
  * Browserless CI (`pnpm test` in the verify job) does not install Playwright
@@ -58,7 +58,7 @@ const MINIMAL_PREVIEW = `<!doctype html>
 <body>
   <main>
     <h1>Preview proof fixture</h1>
-    <p class="card">Generated HTML under tell_proof_verify preview mode.</p>
+    <p class="card">Generated HTML under designproof_proof_verify preview mode.</p>
     <button type="button">Primary action</button>
     <nav><a href="#more">More</a></nav>
     <section id="more"><h2>Details</h2><p>Second block for capture probes.</p></section>

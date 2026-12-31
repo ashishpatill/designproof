@@ -6,8 +6,8 @@ import {
   type DatasetGateCheck,
   type DefectCategory,
   type DesignEpisodeV1 as FoundryEpisode,
-} from "@tell/schema";
-import { canonicalJson, sha256Hex } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, sha256Hex } from "@designproof/memory";
 import { redactEpisode, verifyEpisodeRedaction } from "./redaction.js";
 import { trainingEligibility, type TrainingDatasetOptions } from "./training.js";
 

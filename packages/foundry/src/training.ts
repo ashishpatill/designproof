@@ -16,8 +16,8 @@ import {
   type RewardModelArtifact as RewardModelArtifactType,
   type RewardPairRow as RewardPairRowType,
   type RlvrRow as RlvrRowType,
-} from "@tell/schema";
-import { canonicalJson, canonicalSha256, seededRandom, sha256Hex } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, canonicalSha256, seededRandom, sha256Hex } from "@designproof/memory";
 import { redactEpisode, verifyEpisodeRedaction } from "./redaction.js";
 
 /**

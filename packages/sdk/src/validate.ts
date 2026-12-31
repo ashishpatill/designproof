@@ -3,9 +3,9 @@ import {
   type RulePackInput,
   type RulePackManifest as Manifest,
   type RulePackRule,
-} from "@tell/schema";
-import { canonicalSha256 } from "@tell/receipt";
-import { signBytesEd25519, verifyBytesEd25519, type Ed25519KeyPair } from "@tell/trust";
+} from "@designproof/schema";
+import { canonicalSha256 } from "@designproof/receipt";
+import { signBytesEd25519, verifyBytesEd25519, type Ed25519KeyPair } from "@designproof/trust";
 import { hasUnsafeKeys, inspectPredicate } from "./predicate";
 
 /**

@@ -4,8 +4,8 @@ import {
   type RulePackFinding,
   type RulePackInput as PackInput,
   type RulePackManifest as Manifest,
-} from "@tell/schema";
-import { canonicalSha256 } from "@tell/receipt";
+} from "@designproof/schema";
+import { canonicalSha256 } from "@designproof/receipt";
 import { evaluatePredicate, PredicateLimitError } from "./predicate";
 import { rulePackDigest, verifyRulePackSignature, type PublicKeyMap } from "./validate";
 

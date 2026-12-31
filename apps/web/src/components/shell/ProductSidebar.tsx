@@ -19,7 +19,7 @@ import type { WorkspaceTab } from "./WorkspaceTabsBar";
 export type ProductNavId = "home" | "showcase" | "studio" | "pricing";
 
 const COLLAPSE_DELAY_MS = 320;
-const PIN_KEY = "tell:rail-pinned";
+const PIN_KEY = "designproof:rail-pinned";
 
 /** Below 700px the rail is a fixed bottom tab bar; hover/focus must not expand it. */
 function isCompactTabBar() {
@@ -105,7 +105,7 @@ export function ProductSidebar({
 
   return (
     <nav
-      className="tell-rail"
+      className="designproof-rail"
       aria-label="DesignProof app"
       data-testid="product-sidebar"
       data-expanded={open ? "true" : "false"}
@@ -121,88 +121,88 @@ export function ProductSidebar({
     >
       <Link
         href="/"
-        className="tell-rail__brand"
+        className="designproof-rail__brand"
         aria-label="DesignProof home"
         title="DesignProof"
         onClick={onHome}
       >
-        <span className="tell-rail__mark" aria-hidden>
+        <span className="designproof-rail__mark" aria-hidden>
           ⊕
         </span>
-        <span className="tell-rail__brand-text">
-          <span className="tell-rail__brand-name">DesignProof</span>
-          <span className="tell-rail__brand-meta">Studio</span>
+        <span className="designproof-rail__brand-text">
+          <span className="designproof-rail__brand-name">DesignProof</span>
+          <span className="designproof-rail__brand-meta">Studio</span>
         </span>
       </Link>
 
-      <div className="tell-rail__section" aria-label="Features">
+      <div className="designproof-rail__section" aria-label="Features">
         <Link
           href="/"
-          className="tell-rail__link"
+          className="designproof-rail__link"
           data-active={active === "home" ? "true" : "false"}
           aria-current={active === "home" ? "page" : undefined}
           aria-label="Home"
           title="Home"
           onClick={onHome}
         >
-          <Home className="tell-rail__icon" aria-hidden />
-          <span className="tell-rail__label">Home</span>
+          <Home className="designproof-rail__icon" aria-hidden />
+          <span className="designproof-rail__label">Home</span>
         </Link>
         <Link
           href="/showcase"
-          className="tell-rail__link"
+          className="designproof-rail__link"
           data-active={active === "showcase" ? "true" : "false"}
           aria-current={active === "showcase" ? "page" : undefined}
           aria-label="Showcase"
           title="Showcase"
         >
-          <FolderKanban className="tell-rail__icon" aria-hidden />
-          <span className="tell-rail__label">Showcase</span>
+          <FolderKanban className="designproof-rail__icon" aria-hidden />
+          <span className="designproof-rail__label">Showcase</span>
         </Link>
         <Link
           href="/studio"
-          className="tell-rail__link"
+          className="designproof-rail__link"
           data-active={active === "studio" ? "true" : "false"}
           aria-current={active === "studio" ? "page" : undefined}
           aria-label="Studio"
           title="Studio"
         >
-          <Sparkles className="tell-rail__icon" aria-hidden />
-          <span className="tell-rail__label">Studio</span>
+          <Sparkles className="designproof-rail__icon" aria-hidden />
+          <span className="designproof-rail__label">Studio</span>
         </Link>
         <Link
           href="/pricing"
-          className="tell-rail__link"
+          className="designproof-rail__link"
           data-active={active === "pricing" ? "true" : "false"}
           aria-current={active === "pricing" ? "page" : undefined}
           aria-label="Pricing"
           title="Pricing"
         >
-          <Tag className="tell-rail__icon" aria-hidden />
-          <span className="tell-rail__label">Pricing</span>
+          <Tag className="designproof-rail__icon" aria-hidden />
+          <span className="designproof-rail__label">Pricing</span>
         </Link>
       </div>
 
       {sessions && sessions.length > 0 ? (
-        <div className="tell-rail__sessions" aria-label="Open sessions">
-          <p className="tell-rail__section-label">Sessions</p>
-          <ul className="tell-rail__session-list">
+        <div className="designproof-rail__sessions" aria-label="Open sessions">
+          <p className="designproof-rail__section-label">Sessions</p>
+          <ul className="designproof-rail__session-list">
             {sessions.map((tab) => (
               <li key={tab.id}>
                 <button
                   type="button"
-                  className="tell-rail__session"
+                  className="designproof-rail__session"
                   data-active={activeSessionId === tab.id ? "true" : "false"}
                   aria-current={activeSessionId === tab.id ? "true" : undefined}
                   title={tab.title}
                   onClick={() => onSelectSession?.(tab.id)}
                 >
-                  <span className="tell-rail__session-title">{tab.title}</span>
+                  <span className="designproof-rail__session-title">{tab.title}</span>
                   {!tab.pinned ? (
                     <span
                       role="button"
                       tabIndex={0}
-                      className="tell-rail__session-close"
+                      className="designproof-rail__session-close"
                       aria-label={`Close ${tab.title}`}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -226,49 +226,49 @@ export function ProductSidebar({
         </div>
       ) : null}
 
-      <div className="tell-rail__spacer" />
+      <div className="designproof-rail__spacer" />
 
-      <div className="tell-rail__footer">
+      <div className="designproof-rail__footer">
         <button
           type="button"
-          className="tell-rail__link"
+          className="designproof-rail__link"
           aria-label={pinned ? "Unpin sidebar" : "Pin sidebar open"}
           aria-pressed={pinned}
           title={pinned ? "Unpin sidebar" : "Pin sidebar open"}
           onClick={togglePin}
         >
           {pinned ? (
-            <PanelLeftClose className="tell-rail__icon" aria-hidden />
+            <PanelLeftClose className="designproof-rail__icon" aria-hidden />
           ) : (
-            <PanelLeft className="tell-rail__icon" aria-hidden />
+            <PanelLeft className="designproof-rail__icon" aria-hidden />
           )}
-          <span className="tell-rail__label">{pinned ? "Unpin" : "Pin open"}</span>
+          <span className="designproof-rail__label">{pinned ? "Unpin" : "Pin open"}</span>
         </button>
         {onToggleFocus ? (
           <button
             type="button"
-            className="tell-rail__link"
+            className="designproof-rail__link"
             aria-label={focusCanvas ? "Show critic pane" : "Focus canvas"}
             title={focusCanvas ? "Show critic pane" : "Focus canvas"}
             onClick={onToggleFocus}
           >
             {focusCanvas ? (
-              <Minimize2 className="tell-rail__icon" aria-hidden />
+              <Minimize2 className="designproof-rail__icon" aria-hidden />
             ) : (
-              <Maximize2 className="tell-rail__icon" aria-hidden />
+              <Maximize2 className="designproof-rail__icon" aria-hidden />
             )}
-            <span className="tell-rail__label">{focusCanvas ? "Split view" : "Focus canvas"}</span>
+            <span className="designproof-rail__label">{focusCanvas ? "Split view" : "Focus canvas"}</span>
           </button>
         ) : null}
         <button
           type="button"
-          className="tell-rail__link"
+          className="designproof-rail__link"
           aria-label="Settings and keys"
           title="Settings"
           onClick={onSettings}
         >
-          <Settings className="tell-rail__icon" aria-hidden />
-          <span className="tell-rail__label">Settings</span>
+          <Settings className="designproof-rail__icon" aria-hidden />
+          <span className="designproof-rail__label">Settings</span>
         </button>
       </div>
     </nav>

@@ -1,13 +1,13 @@
 ---
 name: designproof-taste-loop
-description: Directs a page from its subject instead of a house style — subject inventory, one-sentence idea, one dealt art direction, credited imagery — then hands the result to tell_proof_verify for measurement. Use when starting a new site or a notable redesign, when the first screen reads like a category default, or when choosing imagery for a specimen or demo.
+description: Directs a page from its subject instead of a house style — subject inventory, one-sentence idea, one dealt art direction, credited imagery — then hands the result to designproof_proof_verify for measurement. Use when starting a new site or a notable redesign, when the first screen reads like a category default, or when choosing imagery for a specimen or demo.
 ---
 
 # DesignProof taste loop
 
 > **Plan link (proposed, not shipped):** the staged version of this loop (a dealt direction set recorded in the run, an explicit `theme`, imagery as its own reviewed stage) is proposed in the [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) and waits on Ashish in [BIM-203](https://linear.app/bimlabz/issue/BIM-203/decide-designproof-redesign-plan-concept-first-step-by-step-and-the). Until it ships, this file is the procedure an agent follows by hand and records in the run notes. Nothing here is an MCP tool; the catalog stays at eleven.
 
-Generate defaults to the average landing page unless a direction is **decided from the subject** before layout starts. Removing slop is not the same as having taste: a thin page loses to a richer page that still carries a tell. This skill owns subject, direction and imagery. Detectors, frame checks and screenshot critique live in `designproof-anti-slop` and arrive through `tell_proof_verify`.
+Generate defaults to the average landing page unless a direction is **decided from the subject** before layout starts. Removing slop is not the same as having taste: a thin page loses to a richer page that still carries a tell. This skill owns subject, direction and imagery. Detectors, frame checks and screenshot critique live in `designproof-anti-slop` and arrive through `designproof_proof_verify`.
 
 ## When to use
 
@@ -16,7 +16,7 @@ Generate defaults to the average landing page unless a direction is **decided fr
 - Choosing imagery for a specimen, dossier, demo or showcase page
 - Reviewing a design that passed the gate but still feels anonymous
 
-Not for a one-line patch to an existing, already-directed page — go straight to `tell_proof_verify`.
+Not for a one-line patch to an existing, already-directed page — go straight to `designproof_proof_verify`.
 
 ## 1. Subject inventory
 
@@ -71,7 +71,7 @@ The loop is not done when the page looks intentional — it is done when it is m
 
 ```
 1. Capture the page (baseline) at desktop and phone widths
-2. tell_proof_verify { url, patch, projectRoot }
+2. designproof_proof_verify { url, patch, projectRoot }
 3. Read proof.newTells / bannedTellsAfter and the critique rounds
 4. Fix frame tells first (see designproof-anti-slop), one idea per round
 5. Recapture the same URL and look again — the critique is capped at 3 rounds
@@ -85,7 +85,7 @@ Critique notes cite screenshot paths. If a fix changes the chosen direction or t
 - The run records: subject inventory, the one-sentence idea, the chosen direction and why, and each image's source.
 - The cover-the-logo and swap-the-name tests were answered, not skipped.
 - A page with no credible imagery ships honest empty, not grey bars.
-- `tell_proof_verify` passes on the directed result, with no new frame or gate tells.
+- `designproof_proof_verify` passes on the directed result, with no new frame or gate tells.
 
 ## Non-goals
 
@@ -98,5 +98,5 @@ Critique notes cite screenshot paths. If a fix changes the chosen direction or t
 ## Related
 
 - Stub and plan: `docs/skills/designproof-taste-loop.md`
-- Sibling runtime skills: `designproof-anti-slop` (detectors, frame checks, critique), `tell-proof-verify` (the gate)
+- Sibling runtime skills: `designproof-anti-slop` (detectors, frame checks, critique), `designproof-proof-verify` (the gate)
 - Contracts: `DESIGN.md` (DesignProof chrome only), `docs/08_AI_DESIGN_METHODS.md`, `packages/taste/src/presets.ts`

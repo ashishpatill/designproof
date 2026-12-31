@@ -2,7 +2,7 @@ import {
   TraceabilityReport,
   TraceabilityRow,
   type RequirementGraph,
-} from "@tell/schema";
+} from "@designproof/schema";
 
 /**
  * Requirement-to-Pixel Traceability.

@@ -14,7 +14,7 @@ import {
   type ReceiptFinding as ReceiptFindingType,
   type ReceiptGate as ReceiptGateType,
   type ReceiptVerdictStatus,
-} from "@tell/schema";
+} from "@designproof/schema";
 import { z } from "zod";
 import { canonicalSha256 } from "./jcs";
 import { hashRuleRegistry, parseRuleRegistry } from "./registry";

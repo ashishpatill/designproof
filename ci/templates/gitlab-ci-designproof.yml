@@ -15,13 +15,13 @@ designproof-trusted-replay:
   script:
     - mkdir -p designproof-out
     - |
-      pnpm -F @tell/cli exec tsx src/cli.ts verify --root . --receipt --json \
+      pnpm -F @designproof/cli exec tsx src/cli.ts verify --root . --receipt --json \
         > designproof-out/receipt.json || true
     - |
       set -eu
       printf '%s' "$DESIGNPROOF_TRUSTED_SIGNING_KEY" > designproof-key.pem
       chmod 600 designproof-key.pem
-      pnpm -F @tell/cli exec tsx src/cli.ts trust oidc-claims \
+      pnpm -F @designproof/cli exec tsx src/cli.ts trust oidc-claims \
         --provider gitlab \
         --repo "$CI_PROJECT_PATH" \
         --workflow-ref "$CI_COMMIT_REF_NAME" \
@@ -29,21 +29,21 @@ designproof-trusted-replay:
         --commit "$CI_COMMIT_SHA" \
         --issuer "$CI_SERVER_URL" \
         --out designproof-out/oidc.json
-      pnpm -F @tell/cli exec tsx src/cli.ts trust sign-receipt \
+      pnpm -F @designproof/cli exec tsx src/cli.ts trust sign-receipt \
         --receipt designproof-out/receipt.json \
         --key designproof-key.pem \
         --oidc designproof-out/oidc.json \
         --out designproof-out/evidence.json
       rm -f designproof-key.pem
     - |
-      pnpm -F @tell/cli exec tsx src/cli.ts trust verify-trusted \
+      pnpm -F @designproof/cli exec tsx src/cli.ts trust verify-trusted \
         --receipt designproof-out/receipt.json \
         --evidence designproof-out/evidence.json \
         --public-key .gitlab/designproof-trusted-public.pem \
         --at "$(date -u +%FT%TZ)" \
         --out designproof-out/verification.json || true
     - |
-      pnpm -F @tell/cli exec tsx src/cli.ts trust comment \
+      pnpm -F @designproof/cli exec tsx src/cli.ts trust comment \
         --receipt designproof-out/receipt.json \
         --evidence designproof-out/evidence.json \
         --public-key .gitlab/designproof-trusted-public.pem \

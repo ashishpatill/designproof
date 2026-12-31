@@ -3,7 +3,7 @@ import {
   BrandDnaVerification,
   type BrandDnaField,
   type BrandDnaProvenance,
-} from "@tell/schema";
+} from "@designproof/schema";
 import {
   colorSaturation,
   hexToRgb,

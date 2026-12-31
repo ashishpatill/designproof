@@ -5,14 +5,14 @@ import {
   jaccard,
   runFixtureEngine,
   type FixtureEngineResult,
-} from "@tell/eval";
+} from "@designproof/eval";
 import {
   canonicalSha256,
   loadBundledRuleRegistry,
   parseRuleRegistry,
   sealReceipt,
   verifyReceipt,
-} from "@tell/receipt";
+} from "@designproof/receipt";
 import {
   BenchRunReport,
   BenchSubmission,
@@ -23,8 +23,8 @@ import {
   type ReceiptV1,
   type RuleRegistry,
   type TrustPolicy,
-} from "@tell/schema";
-import { verifyTrustedReceipt, type TrustedReceiptVerification } from "@tell/trust";
+} from "@designproof/schema";
+import { verifyTrustedReceipt, type TrustedReceiptVerification } from "@designproof/trust";
 import { suiteSha256 } from "./manifest";
 import { scoreSubmission, type BenchScoreResult } from "./scoring";
 

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { RewardModelArtifact, type DesignEpisodeV1 as FoundryEpisode } from "@tell/schema";
+import { RewardModelArtifact, type DesignEpisodeV1 as FoundryEpisode } from "@designproof/schema";
 import {
   REWARD_FEATURE_NAMES,
   buildPlannerSftDataset,

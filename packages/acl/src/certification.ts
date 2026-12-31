@@ -1,4 +1,4 @@
-import { ComponentCertification } from "@tell/schema";
+import { ComponentCertification } from "@designproof/schema";
 
 /**
  * Born-verified component catalogue certification.

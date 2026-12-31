@@ -5,7 +5,7 @@ import {
   sealReceipt,
   type ReceiptV1,
   type RuleRegistry,
-} from "@tell/receipt";
+} from "@designproof/receipt";
 
 export interface TamperCase {
   id: string;

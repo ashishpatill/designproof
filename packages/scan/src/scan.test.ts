@@ -9,7 +9,7 @@ const slugs = (file: string, text: string, options = {}) =>
 
 const tsx = (src: string) => `export function Demo() {\n  return (\n    ${src}\n  );\n}\n`;
 
-describe("@tell/scan", () => {
+describe("@designproof/scan", () => {
   it("flags raw hex in CSS and JSX, ignoring urls and safe attributes", () => {
     expect(slugs("a.css", ".card { color: #7c3aed; }")).toContain("raw-hex");
     expect(slugs("a.tsx", tsx(`<div style={{ color: "#fff" }} />`))).toContain("raw-hex");

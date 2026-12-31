@@ -33,7 +33,7 @@ import {
   type RoundingDepth,
   type SiteKind,
   type TypeWeight,
-} from "@tell/design-skills";
+} from "@designproof/design-skills";
 import { DesignControls } from "@/components/design-controls";
 import { ProductShell } from "@/components/shell";
 import "./studio.css";

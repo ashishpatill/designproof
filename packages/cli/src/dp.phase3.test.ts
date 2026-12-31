@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runDpVerb } from "./dp";
-import { recordDecision, recordException, createMemoryStore } from "@tell/memory";
+import { recordDecision, recordException, createMemoryStore } from "@designproof/memory";
 
 const temps: string[] = [];
 function tempDir() {
@@ -109,7 +109,7 @@ describe("designproof Phase 3 CLI verbs", () => {
     expect(passed.value).toBe(0);
     const passOut = JSON.parse(passed.stdout);
     expect(passOut.receipt.status).toBe("PASS");
-    expect(passOut.receipt.dispatcher).toBe("tell_stage");
+    expect(passOut.receipt.dispatcher).toBe("designproof_stage");
     expect(passOut.advanced).toBe(true);
     expect(passOut.swap.gate).toBe("string+structure");
 

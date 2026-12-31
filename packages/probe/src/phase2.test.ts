@@ -2,7 +2,7 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MotionQaReport, ParityReport, StateMatrixReport } from "@tell/schema";
+import { MotionQaReport, ParityReport, StateMatrixReport } from "@designproof/schema";
 import {
   aggregateStateRules,
   evaluateParity,

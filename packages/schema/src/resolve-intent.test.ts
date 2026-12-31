@@ -33,7 +33,7 @@ describe("resolveIntent", () => {
   });
 
   it("routes mcp install to mcp-setup", () => {
-    const result = resolveIntent("install tell mcp in cursor");
+    const result = resolveIntent("install designproof mcp in cursor");
     expect(result.scenario).toBe("mcp-setup");
   });
 

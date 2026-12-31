@@ -9,8 +9,8 @@ import {
   type StateMatrixResult,
   type AgentUiResult,
   type ParityResult,
-} from "@tell/probe";
-import { loadRuleRegistryFile, type RuleRegistry } from "@tell/receipt";
+} from "@designproof/probe";
+import { loadRuleRegistryFile, type RuleRegistry } from "@designproof/receipt";
 import { startStaticServer } from "./server";
 
 /**

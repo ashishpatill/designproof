@@ -1,5 +1,5 @@
-import { canonicalSha256 } from "@tell/receipt";
-import { HumanReviewRecord, type HumanReviewRecord as ReviewRecord, type HumanReviewer } from "@tell/schema";
+import { canonicalSha256 } from "@designproof/receipt";
+import { HumanReviewRecord, type HumanReviewRecord as ReviewRecord, type HumanReviewer } from "@designproof/schema";
 
 /**
  * Human review metadata for contract diffs and exception waivers.

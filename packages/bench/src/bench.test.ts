@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
-import { loadBundledRuleRegistry } from "@tell/receipt";
+import { loadBundledRuleRegistry } from "@designproof/receipt";
 import {
   BENCH_THRESHOLDS,
   STATE_OF_UI_LIMITATIONS,
@@ -143,7 +143,7 @@ describe("receipts, reports, leaderboard and State of AI-Built UI", () => {
   it("verifies the committed trusted report and rejects tampering", async () => {
     const report = JSON.parse(readFileSync(path.join(repoRoot, "fixtures/v2/bench/report.designproof.trusted.json"), "utf8"));
     const publicPem = readFileSync(path.join(repoRoot, "fixtures/v2/verify/keys/demo-public.pem"), "utf8");
-    const { keyIdFromPublicKey } = await import("@tell/trust");
+    const { keyIdFromPublicKey } = await import("@designproof/trust");
     const verified = await verifyBenchReport(report, { registry, publicKeys: { [keyIdFromPublicKey(publicPem)]: publicPem }, at: AT });
     expect(verified.ok).toBe(true);
     expect(verified.trusted).toBe(true);

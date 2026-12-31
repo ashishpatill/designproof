@@ -4,15 +4,15 @@ Back: [`../FEATURE-MAP.md`](../FEATURE-MAP.md) · Entry: [`../AGENT-GUIDE.md`](.
 
 ## Goal
 
-Tell ships as skills + CLI + **stdio MCP** that Cursor and Grok Build (and other hosts) consume. That plugin loop **is** the product. Not a Studio web app.
+DesignProof ships as skills + CLI + **stdio MCP** that Cursor and Grok Build (and other hosts) consume. That plugin loop **is** the product. Not a Studio web app.
 
 ## Done
 
-- Eleven `tell_*` tools; docs ≡ `@tell/schema` `MCP_TOOL_NAMES` (catalog honesty closed 2026-08-21).
-- `.cursor/mcp.json` → `pnpm -F @tell/mcp start`.
-- `tell mcp install <platform>` (Cursor project json + deeplink; Grok `--project`; others print-config or native add).
-- `GET /api/install-info` + `tell_install_info` + `tell_resolve_intent`.
-- MCP training writes (when sibling `tell-design-data` exists) — **not** the same as curated SFT/DPO (see [training-data-mcp-sink.md](./training-data-mcp-sink.md)).
+- Eleven `designproof_*` tools; docs ≡ `@designproof/schema` `MCP_TOOL_NAMES` (catalog honesty closed 2026-08-21).
+- `.cursor/mcp.json` → `pnpm -F @designproof/mcp start`.
+- `designproof mcp install <platform>` (Cursor project json + deeplink; Grok `--project`; others print-config or native add).
+- `GET /api/install-info` + `designproof_install_info` + `designproof_resolve_intent`.
+- MCP training writes (when sibling `designproof-design-data` exists) — **not** the same as curated SFT/DPO (see [training-data-mcp-sink.md](./training-data-mcp-sink.md)).
 
 ## Remaining
 
@@ -23,22 +23,22 @@ Tell ships as skills + CLI + **stdio MCP** that Cursor and Grok Build (and other
 ## How to verify
 
 ```bash
-tell mcp platforms
-tell mcp install cursor --print
-pnpm -F @tell/mcp start   # stdio; Agent chat: tell_diagnose on http://localhost:3001
+designproof mcp platforms
+designproof mcp install cursor --print
+pnpm -F @designproof/mcp start   # stdio; Agent chat: designproof_diagnose on http://localhost:3001
 ```
 
-Catalog must stay at **eleven**. `tell_apply` never writes files.
+Catalog must stay at **eleven**. `designproof_apply` never writes files.
 
-> **DesignProof 2.0 update (Phases 0–5 landed locally 2026-12-27):** the `designproof` CLI, hooks and CI templates are the default enforcement seam (agents skip optional tools ~56% of the time); MCP remains the interactive agent surface. Only one MCP change landed: `tell_proof_verify` accepts optional `receipt: true` to attach a self-attested receipt. No `tell_contract` / `tell_verify` / `tell_memory` tools were added. **BIM-203 was decided in Phase 0:** one `tell_stage` dispatcher with per-stage receipts, implemented CLI-only (`designproof stage`) and **not registered in MCP** — the catalog stays 11. Any future catalog change lands schema + `registered-tools.ts` + drift tests + docs in one pass. See [`plans/README.md`](../plans/README.md).
+> **DesignProof 2.0 update (Phases 0–5 landed locally 2026-12-27):** the `designproof` CLI, hooks and CI templates are the default enforcement seam (agents skip optional tools ~56% of the time); MCP remains the interactive agent surface. Only one MCP change landed: `designproof_proof_verify` accepts optional `receipt: true` to attach a self-attested receipt. No `designproof_contract` / `designproof_verify` / `designproof_memory` tools were added. **BIM-203 was decided in Phase 0:** one `designproof_stage` dispatcher with per-stage receipts, implemented CLI-only (`designproof stage`) and **not registered in MCP** — the catalog stays 11. Any future catalog change lands schema + `registered-tools.ts` + drift tests + docs in one pass. See [`plans/README.md`](../plans/README.md).
 
-> **Planned, not built: staged design tools.** Today `tell_design_from_features` builds a whole site design in one call. The [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) proposes replacing it with one MCP (Model Context Protocol) tool for each of the eight reviewed design stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, and refinement), plus a review tool. Motion has its own review, after art direction and before refinement, through that same review tool. A stage can't run until the one before it is approved, and rejecting a stage reruns only that stage. **BIM-203 decided in Phase 0:** use one `tell_stage` dispatcher with per-stage receipts instead of a 19-tool split; the 8-stage order is unchanged. `tell_stage` is CLI-only today and not registered in MCP — the eleven tools listed here are the real catalog.
+> **Planned, not built: staged design tools.** Today `designproof_design_from_features` builds a whole site design in one call. The [DesignProof redesign plan](https://linear.app/bimlabz/document/designproof-redesign-plan-concept-first-step-by-step-design-7f1f65ec2bc3) proposes replacing it with one MCP (Model Context Protocol) tool for each of the eight reviewed design stages (brief, concepts, mood board, art direction, imagery, one key screen, section by section, and refinement), plus a review tool. Motion has its own review, after art direction and before refinement, through that same review tool. A stage can't run until the one before it is approved, and rejecting a stage reruns only that stage. **BIM-203 decided in Phase 0:** use one `designproof_stage` dispatcher with per-stage receipts instead of a 19-tool split; the 8-stage order is unchanged. `designproof_stage` is CLI-only today and not registered in MCP — the eleven tools listed here are the real catalog.
 
 ## Skills to load first
 
-`tell-mcp-tools` · (install copy) `tell-demo-script`
+`designproof-mcp-tools` · (install copy) `designproof-demo-script`
 
-MCP: the `tell` server only; the Cursor/Codex plugin packages wrap this same stdio server (see [`TOOLS-AND-SKILLS.md`](../TOOLS-AND-SKILLS.md#plugins)).
+MCP: the `designproof` server only; the Cursor/Codex plugin packages wrap this same stdio server (see [`TOOLS-AND-SKILLS.md`](../TOOLS-AND-SKILLS.md#plugins)).
 
 ## Related
 

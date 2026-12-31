@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { canonicalizeJcs, sealReceipt, verifyReceipt } from "@tell/receipt";
-import { loadBundledRuleRegistry } from "@tell/receipt";
-import type { HumanReviewRecord, ReceiptV1 } from "@tell/schema";
+import { canonicalizeJcs, sealReceipt, verifyReceipt } from "@designproof/receipt";
+import { loadBundledRuleRegistry } from "@designproof/receipt";
+import type { HumanReviewRecord, ReceiptV1 } from "@designproof/schema";
 import {
   DEFAULT_TRUST_POLICY,
   DSSE_PAYLOAD_TYPE,

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { DesignEpisode } from "@tell/schema";
+import type { DesignEpisode } from "@designproof/schema";
 import {
   GRAMMAR_PACKS,
   buildPlaybookBundle,
@@ -39,18 +39,18 @@ import {
   renderAllNativeLanes,
   renderNativeLane,
 } from "./native";
-import { compileDesignContract } from "@tell/contract";
+import { compileDesignContract } from "@designproof/contract";
 import {
   STAGED_STAGES,
   TasteControls,
   approveStage,
   createStagedRun,
   type ConceptSpec as StagedConceptSpec,
-} from "@tell/design-skills";
+} from "@designproof/design-skills";
 import { currentStage, dispatchStage, evaluateStageGates } from "./staged";
 import { certifyCatalogue, certifyComponent, DEFAULT_REQUIRED_STATES } from "./certification";
-import { createMemoryStore, recordDecision, swapLedger } from "@tell/memory";
-import { sha256Hex } from "@tell/memory";
+import { createMemoryStore, recordDecision, swapLedger } from "@designproof/memory";
+import { sha256Hex } from "@designproof/memory";
 
 const temps: string[] = [];
 afterEach(() => {
@@ -453,7 +453,7 @@ ruleIds: [raw-hex]
   });
 });
 
-describe("staged authoring via tell_stage dispatcher with per-stage receipts", () => {
+describe("staged authoring via designproof_stage dispatcher with per-stage receipts", () => {
   const concept: StagedConceptSpec = {
     oneLiner: "Field Notes builds a procurement ledger around durable removal.",
     metaphor: "a ledger of durable removal",
@@ -517,7 +517,7 @@ describe("staged authoring via tell_stage dispatcher with per-stage receipts", (
       receipts.push(result.receipt);
       expect(result.receipt.status).toBe("PASS");
       expect(result.receipt.stage).toBe(stage);
-      expect(result.receipt.dispatcher).toBe("tell_stage");
+      expect(result.receipt.dispatcher).toBe("designproof_stage");
       expect(result.receipt.attestation).toBe("self-attested-local");
       expect(result.receipt.receiptId).toMatch(/^sr_[a-f0-9]{16}$/);
       expect(result.receipt.payloadHash).toMatch(/^[a-f0-9]{64}$/);

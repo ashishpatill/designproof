@@ -1,11 +1,11 @@
 ---
 name: designproof-anti-slop
-description: Works the DesignProof anti-slop gate end to end — read detector ids and the dated tells registry, run tell_proof_verify, replace a tell by procedure, and keep failing fixtures honest. Use when a rendered page reads generic, when triaging proof findings or critique rounds, or when adding a fixture for a tell.
+description: Works the DesignProof anti-slop gate end to end — read detector ids and the dated tells registry, run designproof_proof_verify, replace a tell by procedure, and keep failing fixtures honest. Use when a rendered page reads generic, when triaging proof findings or critique rounds, or when adding a fixture for a tell.
 ---
 
 # DesignProof anti-slop gate
 
-> **Learned from public patterns only.** Nothing vendored, forked, submoduled or copied. No new MCP tool: the gate rides inside the existing `tell_proof_verify` and the catalog stays at eleven. Subject, direction and imagery live in `designproof-taste-loop`; detector code is `tell-detector-authoring`'s job.
+> **Learned from public patterns only.** Nothing vendored, forked, submoduled or copied. No new MCP tool: the gate rides inside the existing `designproof_proof_verify` and the catalog stays at eleven. Subject, direction and imagery live in `designproof-taste-loop`; detector code is `designproof-detector-authoring`'s job.
 
 The gate is a named catalog of small, single-purpose checks, not one vague "looks generic" score. Each check has an id, a severity, measured evidence, a plain-language reason, and a **procedure** for the replacement.
 
@@ -17,7 +17,7 @@ The gate is a named catalog of small, single-purpose checks, not one vague "look
 | Dated registry (source of truth) | `packages/core/src/detectors/tells-registry.ts` |
 | Human read of the registry | `docs/skills/designproof-tells-registry.md` |
 | Bounded critique | `packages/taste/src/critique-loop.ts` |
-| Gate + result shape | `packages/core/src/proof-verify.ts` → `tell_proof_verify` |
+| Gate + result shape | `packages/core/src/proof-verify.ts` → `designproof_proof_verify` |
 
 ## Read a finding
 
@@ -41,7 +41,7 @@ fixHint   the registry's procedure   act on this, not on vibes
 ## Workflow
 
 1. **Baseline.** Capture the page at desktop **and** phone widths before editing. Frame rows read `capture.fold` / `viewportMatrix[].fold`; a capture with no fold sample stays silent, so an old fixture is never retro-failed.
-2. **Patch, then verify.** `tell_proof_verify { url, patch, projectRoot }` applies in a disposable checkout, recaptures the same URL and returns `status`, `proof`, `critique`, `reverted`.
+2. **Patch, then verify.** `designproof_proof_verify { url, patch, projectRoot }` applies in a disposable checkout, recaptures the same URL and returns `status`, `proof`, `critique`, `reverted`.
 3. **Triage in this order:** `proof.newTells` → `proof.bannedTellsAfter` → `proof.bannedTellsBefore` → score delta. A lower genericness score with a ban still on the page is a **failure**, not a win (`scoreDelta` is `afterScore - beforeScore`; negative is better).
 4. **Fix frame before cosmetics.** `planCritiqueRounds` ranks `TitleOnFoldTell`, `FrameGutterTell`, `BlankStretchTell`, `MobileFirstScreenTell` ahead of everything else — they decide what the reader sees first.
 5. **One idea per round.** Each planned round carries at most 3 findings. Recapture and look again; do not rewrite five things and hope.
@@ -50,7 +50,7 @@ fixHint   the registry's procedure   act on this, not on vibes
 
 ## Bounded screenshot critique
 
-`tell_proof_verify` attaches a `critique` block:
+`designproof_proof_verify` attaches a `critique` block:
 
 | Field | Meaning |
 |---|---|
@@ -85,7 +85,7 @@ The registry deliberately publishes no fixed font, colour or spacing recipe — 
 
 ## Non-goals
 
-- New detector code in this skill — that is `tell-detector-authoring` plus `@tell/schema` first.
+- New detector code in this skill — that is `designproof-detector-authoring` plus `@designproof/schema` first.
 - A second generate pipeline, a replacement for `designFromFeatures`, or a new catalog tool.
 - Installing or vendoring any external anti-slop skill or its checks.
 - Fixed font/colour/spacing remedies, theme packs, or "modernise" patches that dodge the measured finding.
@@ -94,5 +94,5 @@ The registry deliberately publishes no fixed font, colour or spacing recipe — 
 ## Related
 
 - Stub and plan: `docs/skills/designproof-anti-slop.md`, `docs/skills/designproof-tells-registry.md`
-- Sibling runtime skills: `designproof-taste-loop`, `tell-proof-verify`, `tell-detector-authoring`
+- Sibling runtime skills: `designproof-taste-loop`, `designproof-proof-verify`, `designproof-detector-authoring`
 - Methodology: `docs/05_GENERICNESS_METHODOLOGY.md`, thresholds in `BUILD.md` §5.3–5.4

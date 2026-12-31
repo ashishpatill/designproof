@@ -32,14 +32,14 @@ def style(
     padding: str = "16px",
     align: str = "left",
     role: str = "other",
-    tell_id: str = "",
+    designproof_id: str = "",
     tag: str = "div",
     bg_image: str = "none",
     rect: dict | None = None,
 ) -> dict:
     return {
         "selector": selector,
-        "tellId": tell_id or selector.replace(".", "").replace("#", "")[:12],
+        "tellId": designproof_id or selector.replace(".", "").replace("#", "")[:12],
         "tag": tag,
         "role": role,
         "rect": rect or {"x": 0, "y": 0, "w": 400, "h": 48},

@@ -139,7 +139,7 @@ are `no-store`.
 
 Commands run in the card worktree:
 
-- `pnpm -F @tell/web typecheck` — pass
+- `pnpm -F @designproof/web typecheck` — pass
 - `pnpm exec vitest run apps/web/src/lib/auth-helpers.test.ts apps/web/src/lib/neon-auth.test.ts apps/web/src/lib/auth-proxy.test.ts apps/web/src/lib/account-service.test.ts` — 51 tests pass
 - Full `pnpm test` — 122 test files passed, 1 skipped (1108 tests passed, 3 skipped)
 - Headless Chromium flows against `next dev` with Playwright-routed

@@ -6,8 +6,8 @@ import {
   type DistinctivenessLevel,
   type GrammarPack,
   type RlmNodeKind,
-} from "@tell/schema";
-import { canonicalJson, sha256Hex } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, sha256Hex } from "@designproof/memory";
 import { distinctivenessBudgetFor } from "./grammars";
 
 /**

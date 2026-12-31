@@ -22,8 +22,8 @@ import {
   type SyncStatusEntry as SyncStatusEntryType,
   type Tombstone as TombstoneType,
   type WorkspaceConsentRecord as WorkspaceConsentRecordType,
-} from "@tell/schema";
-import { canonicalJson, canonicalSha256, sha256Hex } from "@tell/memory";
+} from "@designproof/schema";
+import { canonicalJson, canonicalSha256, sha256Hex } from "@designproof/memory";
 import { redactEpisode, verifyEpisodeRedaction } from "./redaction.js";
 import {
   DEFAULT_BUCKETS,

@@ -10,8 +10,8 @@ import {
   SkillTrialReport,
   SkillVersionRecord,
   type DesignEpisodeV1 as FoundryEpisode,
-} from "@tell/schema";
-import { seededRandom } from "@tell/memory";
+} from "@designproof/schema";
+import { seededRandom } from "@designproof/memory";
 import {
   buildRlvrRow,
   computeVerifiedReward,
@@ -25,7 +25,7 @@ import {
   verifyBuiltDataset,
   type BuiltDataset,
   type RewardPairExample,
-} from "@tell/foundry";
+} from "@designproof/foundry";
 
 /**
  * Phase 4 evaluation: Design Data Foundry, Skill Intelligence and the

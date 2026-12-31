@@ -7,7 +7,7 @@ import {
   getTemplate,
   listTemplates,
   listMotionPacks,
-} from "@tell/design-skills";
+} from "@designproof/design-skills";
 import { ZodError } from "zod";
 import { requireHostedGenerationAccess } from "@/lib/hosted-access";
 import { recordTrainingEvent } from "@/lib/training-data-sink";

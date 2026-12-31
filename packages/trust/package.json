@@ -1,5 +1,5 @@
 {
-  "name": "@tell/trust",
+  "name": "@designproof/trust",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -18,8 +18,8 @@
     "test": "cd ../.. && vitest run packages/trust/src"
   },
   "dependencies": {
-    "@tell/receipt": "workspace:*",
-    "@tell/schema": "workspace:*",
+    "@designproof/receipt": "workspace:*",
+    "@designproof/schema": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

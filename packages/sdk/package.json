@@ -1,5 +1,5 @@
 {
-  "name": "@tell/sdk",
+  "name": "@designproof/sdk",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -18,9 +18,9 @@
     "test": "cd ../.. && vitest run packages/sdk/src"
   },
   "dependencies": {
-    "@tell/receipt": "workspace:*",
-    "@tell/schema": "workspace:*",
-    "@tell/trust": "workspace:*",
+    "@designproof/receipt": "workspace:*",
+    "@designproof/schema": "workspace:*",
+    "@designproof/trust": "workspace:*",
     "zod": "^3.24.1"
   },
   "devDependencies": {

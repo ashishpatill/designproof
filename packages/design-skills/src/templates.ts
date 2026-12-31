@@ -1119,7 +1119,7 @@ export const DESIGN_TEMPLATES: DesignTemplate[] = [
       "Open coding-agent control-plane marketing — claim + terminal specimen fold, honest permits, scale 5→20→100 without UI collapse.",
     siteKind: "control-plane-oss",
     researchBasis:
-      "Measured demand gap: agent-harness (Tiller) is a local session helm (turn tape + permit plate + steer pin as the fold). Control-plane OSS marketing needs a product story first: claim + honest terminal specimen (session tape ≥5 real-work turns, one Allow/Deny, sticky done-when), then What / How / Demo / Principles / Get started. Not a helm-only clone, not a waitlist, not invented live product URLs, not a recolored SaaS pipeline. Cool void canvas, IBM Plex Sans + Mono, accent as a keel line — never Tell terracotta as brand.",
+      "Measured demand gap: agent-harness (Tiller) is a local session helm (turn tape + permit plate + steer pin as the fold). Control-plane OSS marketing needs a product story first: claim + honest terminal specimen (session tape ≥5 real-work turns, one Allow/Deny, sticky done-when), then What / How / Demo / Principles / Get started. Not a helm-only clone, not a waitlist, not invented live product URLs, not a recolored SaaS pipeline. Cool void canvas, IBM Plex Sans + Mono, accent as a keel line — never DesignProof terracotta as brand.",
     brief: DesignBrief.parse({
       productName: "Keel",
       tagline: "Keep every agent on course.",
@@ -1138,7 +1138,7 @@ export const DESIGN_TEMPLATES: DesignTemplate[] = [
         "Inter-only stack",
         "recolored SaaS pipeline",
         "helm-only fold clone",
-        "Tell terracotta as brand",
+        "DesignProof terracotta as brand",
       ],
       features: [
         {

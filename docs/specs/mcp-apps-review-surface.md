@@ -18,7 +18,7 @@ MCP Apps-capable client (issue/PR/chat side panel) without hiding provenance:
 ## Data contract
 
 The widget consumes exactly `VerifyPageData` (schema: `packages/schema/src/phase5.ts`,
-produced by `@tell/trust` `buildVerifyPageData`). Prototype payloads:
+produced by `@designproof/trust` `buildVerifyPageData`). Prototype payloads:
 
 - `fixtures/v2/verify/page.designproof-trusted.json` (`badge: "verified"`,
   `trusted: true`)

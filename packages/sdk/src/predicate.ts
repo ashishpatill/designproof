@@ -1,4 +1,4 @@
-import type { DeclarativePredicate, RulePackFactValue } from "@tell/schema";
+import type { DeclarativePredicate, RulePackFactValue } from "@designproof/schema";
 
 /**
  * Pure evaluator for the declarative rule-pack predicate DSL.
