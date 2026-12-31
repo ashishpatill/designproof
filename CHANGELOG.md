@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31 — Mobile fit pass (all 18 template previews)
+
+- **FAQ register:** below 820px the two-column FAQ grid collapses to one column so question headings, answers and the `+` toggle stay inside the viewport instead of pushing `scrollWidth` 9–43px wide.
+- **Auto-track blowouts:** `.ds-proof-head` (whose 22ch heading max-width sized the implicit grid track to ~299px) and the dashboard `.ds-app` shell now use `minmax(0,1fr)`, fixing 320px overflow on SaaS and the dashboard shell.
+- **Workflow stage & cutoff rail:** the proof workflow stage stacks with a shrinkable track; the fintech cutoff rail scrolls its chips horizontally within the rail instead of widening the document.
+- **Hidden-rail margins:** press-atelier sections reset `margin-left` and research-dossier sections reset `margin-right` once their signature/chapter rails are `display:none` at ≤820px.
+- **Verification:** Playwright sweep at 320/360/390/768px with reduced-motion emulation reports 0 overflowing elements across all 18 templates; new `mobile-fit.test.ts` guards the CSS contract (19 tests).
+
 ## 2026-12-31 — Preview accessibility pass (all 18 templates)
 
 - **Landmarks & heading order:** the page summary now sits inside `<main id="main">` and footer column headings are `h3` (previously `h4` skipped past section `h2`s), clearing axe `region` and `heading-order` on every template.
