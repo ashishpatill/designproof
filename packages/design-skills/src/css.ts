@@ -4626,6 +4626,25 @@ ${spec.routedSkills.includes("motion-stack-craft") ? productInstrumentCss() : ""
   .ds-matrix thead{display:none}
   .ds-matrix tbody th,.ds-matrix td{display:block;width:auto;padding-block:var(--s-3xs)}
   .ds-matrix tbody tr{display:block;padding-block:var(--s-xs);border-bottom:1px solid var(--surface-border)}
+  /* Mobile fit: every visible element stays inside a 360px viewport. These rules sit after the
+     sitekind signatures so hidden rails release their reserved offsets and no two-column register
+     squeezes a control past the edge. */
+  .ds-faq{grid-template-columns:minmax(0,1fr);row-gap:var(--s-sm)}
+  .ds-faq-item{min-width:0}
+  .ds-faq-item summary.ds-faq-q h3{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .ds-workflow-stage{grid-template-columns:minmax(0,1fr)!important}
+  .ds-proof-head,.ds-app{grid-template-columns:minmax(0,1fr);min-width:0}
+  .ds-cutoff-rail ol{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .ds-cutoff-rail li{flex:0 0 auto}
+  [data-sitekind="press-atelier"] .ds-section-head,
+  [data-sitekind="press-atelier"] .ds-index-row,
+  [data-sitekind="press-atelier"] .ds-gather-stack,
+  [data-sitekind="press-atelier"] .ds-gather-densito,
+  [data-sitekind="press-atelier"] .ds-chapter{margin-left:0}
+  [data-sitekind="research-dossier"] .ds-section-head,
+  [data-sitekind="research-dossier"] .ds-index-row,
+  [data-sitekind="research-dossier"] .ds-spread-page,
+  [data-sitekind="research-dossier"] .ds-chapter{margin-right:0}
 }
 `;
 }
