@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31 — Create workbench (composer entry)
+
+- **Two-column create screen:** `/create` now sits on one 78rem grid. The left column carries the mode tabs (Create a site, Live URL, GitHub, Offline fixture), a labelled brief field with visible input chrome, hero-style starter chips and a right-aligned 44px CTA; the right column is a sticky paper "sheet" explaining the three steps in plain words (brief → your checked page → proof in a clean checkout).
+- **Honest gate copy:** the sheet states **No auto-apply** and that proof runs in a disposable checkout with human merge approval, matching the shipped proof boundary instead of implying automatic shipping.
+- **Composer states:** the empty CTA is a legible ghost pill (`disabled`, text-muted on surface) and switches to the terracotta pill with a right arrow once a brief is typed; field focus lights the whole card. Placeholder copy is a complete sentence, not a truncated ellipsis.
+- **Responsive:** below 1100px the two-column grid collapses to one column and the sheet is hidden so the composer stays the focus; below 700px mode tabs go two-up with 44px targets, the brief textarea loses its resize grip, and the CTA spans the full card width above the fixed bottom bar.
+- **Verification:** `pnpm test` (129 files, 1227 passed, 3 skipped), `pnpm -F @tell/schema build`, `pnpm -F @tell/web typecheck`, `pnpm typecheck` all pass; `pnpm eye:shell` 14/14 samples ≥4.5:1; Playwright at 1440×900 and 390×844 shows 0 horizontal overflow, mode switching updates label/placeholder/CTA, and the filled CTA sits 36px above the mobile tab bar. `pnpm dogfood:web` exits 0 and still reports the pre-existing landing findings (6 total, 2 generic tells, measures 36), untouched by this change.
+
 ## 2026-12-31 — Mobile fit pass (all 18 template previews)
 
 - **FAQ register:** below 820px the two-column FAQ grid collapses to one column so question headings, answers and the `+` toggle stay inside the viewport instead of pushing `scrollWidth` 9–43px wide.
