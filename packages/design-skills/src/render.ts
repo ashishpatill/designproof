@@ -5,7 +5,7 @@
  * what keeps the emitted page consistent with the design system it declares, and it is what makes
  * the generated markup safe to hand to a developer as a starting point.
  */
-import { count, helmSessionTurns, loomLine, PRESS_SIGS, keelSessionTurns } from "./copy";
+import { count, ctaIntent, helmSessionTurns, loomLine, PRESS_SIGS, keelSessionTurns } from "./copy";
 import { renderCss } from "./css";
 import { pruneDocumentCss } from "./css-ship";
 import { careStageLabels, dossierPlate, horizonPlot, isReading, miniPageMatter, planFigures, stackDiagram, type FigurePlan } from "./figures";
@@ -148,6 +148,84 @@ function actions(section: SectionSpec, variant: "hero" | "band" = "hero"): strin
     ${section.secondaryLabel ? `<a class="ds-btn ds-btn-secondary" href="${secondary}">${esc(section.secondaryLabel)}</a>` : ""}
     ${section.ctaNote ? `<span class="ds-cta-note">${esc(section.ctaNote)}</span>` : ""}
   </div>`;
+}
+
+/**
+ * Which section holds the thing the closing band's label names.
+ *
+ * "Open the workspace" means the workspace; "Open the press sheet" means the plates. The band used
+ * to point that label at `#cta` — the band itself — so the last screen of every page ended on a
+ * primary button that scrolled nowhere and completed nothing. The artifact lives above: the app on
+ * a workflow page, the specimen plate where one exists, the capability catalogue otherwise.
+ */
+function closingTarget(spec?: DesignSpec): string {
+  const has = (id: string) => spec?.sections.some((s) => s.id === id && s.kind !== "cta") ?? false;
+  if (has("app")) return "#app";
+  if (has("specimen")) return "#specimen";
+  return "#features";
+}
+
+/**
+ * The closing band's action area, graded by what its call to action actually asks for.
+ *
+ * `actions()` gives the hero its one promise: a jump down to this band. In the band the same
+ * function repeated the same label pointing at `#cta` — itself. `ctaIntent()` names what the label
+ * wants, and each answer gets the only honest ending a static page can give:
+ * - `ask` — a request form, checked in the browser, ending in an explicit "nothing was sent";
+ * - `buy` — the detail link (a page cannot take a payment, so it offers the way to decide);
+ * - `view` — the artifact the label names, one section up, without a duplicate second link.
+ */
+function closingActions(section: SectionSpec, spec?: DesignSpec): string {
+  if (!section.ctaLabel) return "";
+  const intent = spec ? ctaIntent(spec.brief.businessGoal, section.ctaLabel) : "view";
+  if (intent === "ask") return leadRequestForm(section);
+  const label = intent === "buy" ? section.secondaryLabel : section.ctaLabel;
+  if (!label) return "";
+  return `<div class="ds-actions">
+    <a class="ds-btn ds-btn-primary" href="${closingTarget(spec)}">${esc(label)}</a>
+    ${section.ctaNote ? `<span class="ds-cta-note">${esc(section.ctaNote)}</span>` : ""}
+  </div>`;
+}
+
+/**
+ * The closing band's request form (see `closingActions`).
+ *
+ * Fields and labels are the same everywhere; only the button takes the page's own call to action
+ * ("Book a walkthrough", "Start a conversation"). Each error sits under its field and is bound to
+ * it with `aria-describedby`; the submitted state says exactly what happened — the two fields were
+ * checked in this browser and nothing was sent. A live build points the form at a real endpoint.
+ */
+function leadRequestForm(section: SectionSpec): string {
+  const label = esc(section.ctaLabel ?? "Request");
+  return `<form class="ds-lead" data-ds-lead novalidate aria-label="${label}">
+        <div class="ds-lead-row">
+          <div class="ds-lead-field">
+            <label class="ds-lead-label" for="ds-lead-name">Name</label>
+            <input class="ds-lead-input" id="ds-lead-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="ds-lead-name-error">
+            <p class="ds-lead-error" id="ds-lead-name-error" hidden></p>
+          </div>
+          <div class="ds-lead-field">
+            <label class="ds-lead-label" for="ds-lead-email">Email</label>
+            <input class="ds-lead-input" id="ds-lead-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required aria-describedby="ds-lead-email-error">
+            <p class="ds-lead-error" id="ds-lead-email-error" hidden></p>
+          </div>
+        </div>
+        <div class="ds-lead-field">
+          <label class="ds-lead-label" for="ds-lead-notes">Notes <span class="ds-lead-optional">optional</span></label>
+          <textarea class="ds-lead-input" id="ds-lead-notes" name="notes" rows="2" placeholder="What the conversation should cover"></textarea>
+        </div>
+        <div class="ds-actions">
+          <button class="ds-btn ds-btn-primary" type="submit">${label}</button>
+          ${section.secondaryLabel ? `<a class="ds-btn ds-btn-secondary" href="#features">${esc(section.secondaryLabel)}</a>` : ""}
+          ${section.ctaNote ? `<span class="ds-cta-note">${esc(section.ctaNote)}</span>` : ""}
+        </div>
+        <p class="ds-sr" role="status" aria-live="polite" data-ds-lead-status></p>
+      </form>
+      <div class="ds-lead-done" data-ds-lead-done tabindex="-1" hidden>
+        <p class="ds-lead-done-title">Checked in the browser — nothing was sent</p>
+        <p class="ds-lead-done-body">This page is a specimen: it has no endpoint behind the form. A live build posts these three fields to yours.</p>
+        <button class="ds-btn ds-btn-secondary" type="button" data-ds-lead-reset>Back to the form</button>
+      </div>`;
 }
 
 /**
@@ -2521,7 +2599,7 @@ function renderCtaBand(section: SectionSpec, figures: FigurePlan, spec?: DesignS
         ${calStrip}
         <h2 class="ds-title">${esc(section.title)}</h2>
         ${section.body ? `<p class="ds-lede">${esc(section.body)}</p>` : ""}
-        ${actions(section, "band")}
+        ${closingActions(section, spec)}
       </div>
       ${figures.closing ? `<div class="ds-closing-mark">${figures.closing}</div>` : ""}
     </div>
@@ -3209,6 +3287,78 @@ function scripts(spec: DesignSpec): string {
       sections.forEach(function(el){ if(el) io.observe(el); });
     }
     setActive(0);
+  })();
+  /* Closing-band request form (see closingActions). The two fields are checked in the browser,
+     each error is stated under its field, and the submitted state says the truth: nothing was
+     sent. A live build can rebind the submit handler to an endpoint. */
+  (function(){
+    var form=document.querySelector('form[data-ds-lead]');
+    if(!form) return;
+    var done=document.querySelector('[data-ds-lead-done]');
+    var status=form.querySelector('[data-ds-lead-status]');
+    var name=form.querySelector('#ds-lead-name');
+    var email=form.querySelector('#ds-lead-email');
+    var shape=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var tried=false;
+    function mark(input, slot, message){
+      if(!input||!slot) return !message;
+      slot.textContent=message||'';
+      slot.hidden=!message;
+      if(message) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid');
+      return !message;
+    }
+    function checkName(){
+      var v=name?name.value.trim():'';
+      return mark(name, document.getElementById('ds-lead-name-error'), v?'':'Enter your name so the reply has someone to address.');
+    }
+    function checkEmail(){
+      if(!email) return true;
+      var v=email.value.trim();
+      var msg=v?(shape.test(v)?'':'Enter an address like name@company.com.'):'Enter an email address.';
+      return mark(email, document.getElementById('ds-lead-email-error'), msg);
+    }
+    function check(){
+      var okName=checkName();
+      var okEmail=checkEmail();
+      return okName&&okEmail;
+    }
+    function settle(input, checker){
+      if(!input) return;
+      input.addEventListener('blur', function(){ if(tried) checker(); });
+      input.addEventListener('input', function(){ if(input.getAttribute('aria-invalid')==='true') checker(); });
+    }
+    settle(name, checkName);
+    settle(email, checkEmail);
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      tried=true;
+      if(!check()){
+        if(status) status.textContent='Check the fields marked below.';
+        var bad=form.querySelector('[aria-invalid="true"]');
+        if(bad) bad.focus();
+        return;
+      }
+      if(!done) return;
+      if(status) status.textContent='Fields checked in this browser. Nothing was sent.';
+      form.hidden=true;
+      done.hidden=false;
+      done.focus();
+    });
+    if(done){
+      var back=done.querySelector('[data-ds-lead-reset]');
+      if(back) back.addEventListener('click', function(){
+        done.hidden=true;
+        form.hidden=false;
+        tried=false;
+        check();
+        if(name) name.focus();
+      });
+    }
+    [].forEach.call(document.querySelectorAll('a[href="#cta"]'), function(a){
+      a.addEventListener('click', function(){
+        if(!form.hidden&&name) name.focus();
+      });
+    });
   })();
 })();
 </script>`;

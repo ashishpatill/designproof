@@ -4598,6 +4598,24 @@ ${spec.routedSkills.includes("motion-stack-craft") ? productInstrumentCss() : ""
   .ds-card-lead{grid-column:span 4}
   .ds-footer-grid{grid-template-columns:1fr 1fr 1fr}
 }
+/* Closing-band request form (see closingActions in render.ts). The error state never relies on a
+   hue: an invalid field darkens its border and quotes its message against the same ink, so the
+   form reads the same under every palette and to every colour-vision profile. */
+.ds-lead{display:grid;gap:var(--s-sm);max-width:44rem;margin-inline:auto;text-align:left}
+.ds-lead[hidden],.ds-lead-done[hidden]{display:none}
+.ds-lead-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-sm)}
+.ds-lead-field{display:grid;gap:var(--s-3xs);min-width:0;align-content:start}
+.ds-lead-label{font-size:var(--t-caption-size);line-height:var(--t-caption-leading);letter-spacing:var(--t-caption-tracking);color:var(--surface-muted,var(--surface-body))}
+.ds-lead-optional{color:var(--surface-quiet);font-size:var(--t-micro-size);letter-spacing:var(--t-micro-tracking)}
+.ds-lead-input{width:100%;min-width:0;min-height:var(--field-height);padding:var(--s-2xs) var(--s-xs);font:inherit;font-size:var(--t-body-size);line-height:var(--t-body-leading);color:var(--surface-ink);background:var(--surface-bg);border:1px solid var(--surface-border);border-radius:var(--r-sm)}
+textarea.ds-lead-input{min-height:4.5rem;resize:vertical}
+.ds-lead-input::placeholder{color:var(--surface-muted)}
+.ds-lead-input:hover{border-color:var(--surface-muted)}
+.ds-lead-input[aria-invalid="true"]{border-color:var(--surface-ink);background:var(--surface-quiet)}
+.ds-lead-error{margin:0;padding-left:var(--s-2xs);font-size:var(--t-caption-size);line-height:var(--t-caption-leading);color:var(--surface-ink);border-left:2px solid var(--surface-ink)}
+.ds-lead-done{display:grid;gap:var(--s-xs);justify-items:start;max-width:44rem;margin-inline:auto;text-align:left}
+.ds-lead-done-title{margin:0;font-size:var(--t-subheading-size);line-height:var(--t-subheading-leading);font-weight:600;color:var(--surface-ink)}
+.ds-lead-done-body{margin:0;font-size:var(--t-body-size);line-height:var(--t-body-leading);color:var(--surface-body)}
 @media (max-width:820px){
   .ds-split,.ds-alt-row,.ds-alt-pair,.ds-section-head-spread,.ds-proof-stage{grid-template-columns:1fr!important}
   .ds-chapter{grid-template-columns:2.75rem 1fr;row-gap:var(--s-2xs)}
@@ -4611,6 +4629,7 @@ ${spec.routedSkills.includes("motion-stack-craft") ? productInstrumentCss() : ""
      a large grey shape between the last CTA and the footer, so it goes. */
   .ds-closing-grid{grid-template-columns:1fr}
   .ds-closing-mark{display:none}
+  .ds-lead-row{grid-template-columns:minmax(0,1fr)}
   .ds-alt-row:nth-child(even) .ds-alt-figure{order:0}
   .ds-bento{grid-template-columns:1fr}
   .ds-card,.ds-card-lead,.ds-card-wide{grid-column:span 1}
