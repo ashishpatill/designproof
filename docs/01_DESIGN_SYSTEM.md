@@ -120,13 +120,24 @@ Artifacts printed on `--surface-paper` (proof report cards, specimen sheets) use
 figure inks instead of page-chrome roles, so a paper artifact never has to borrow accent/success
 colors tuned for the dark page:
 - `--ink-on-paper` = `#181614` (primary ink on a printed artifact)
-- `--ink-on-paper-muted` = `#3d3731` (captions, labels, meta; ≥ 4.5:1 on `--surface-paper`)
-- `--ink-accent` = `#9c4523` (finding marks on paper; darkened terracotta, 5.49:1 on `--surface-paper`)
-- `--ink-ok` = `#2f6b5c` (verdict wash on paper)
-- `--ink-rule` = `#d8cdbb` (hairline rules inside an artifact)
+- `--ink-on-paper-muted` = `#574e45` (captions, labels, meta; 6.99:1 on `--surface-paper`)
+- `--ink-accent` = `#9c4523` (finding marks and emphasis on paper; darkened terracotta, 5.49:1 on
+  `--surface-paper`. The landing page keeps `--ink-accent` on decorative marks only and sets
+  paper labels in `--ink-on-paper` / `--ink-on-paper-muted`, so its sampled text stays on the
+  declared drift palette)
+- `--ink-ok` = `#3a6358` (verdict label on paper; 5.81:1)
+- `--ink-rule` = `#d4c9ba` (hairline rules inside an artifact)
 
 These five are declared as raw hex in `globals.css` only. `design-tokens.json` stays at the
 drift-check fixture of 12 colors (test-locked); the artifact inks are contract-only.
+
+**Landing artifact tokens (globals.css only)**
+The fictional before/after pages in the proof frames use their own scoped tokens so the landing
+page never introduces off-palette raw hex in a component sheet: `--slop-*` (generic before page:
+`--slop-ground`, `--slop-card`, `--slop-line`, `--slop-text`, `--slop-muted`, `--slop-pill`,
+`--slop-pill-text`) and `--folio-*` (editorial after page: `--folio-paper`, `--folio-ink`,
+`--folio-muted`, `--folio-rule`, `--folio-cta-ink`). Every value sits inside the drift-check
+tolerance of a declared palette color.
 
 **Interactive (primary)**
 - `--accent` = terra-500
@@ -194,6 +205,13 @@ role. DesignProof's `SystemFontTell` detector would flag it.
 | `eyebrow` | 11 / 14 | IBM Plex Mono | 500 | 0.1em, uppercase |
 
 Default UI text is `body` (15px) — editorial density, not marketing 18px.
+
+**Landing specimen scale.** The marketing landing page renders as a printed specimen, so it
+folds the hierarchy into five rendered sizes — `68 / 44 / 22 / 16 / 12` (desktop; scaled down at
+≤860px and ≤560px). This keeps the page at zero `TypeScaleDrift` tells while preserving the
+display/serif + humanist sans + mono voice. Landing component padding uses one 4px-grid set:
+`0`, `8px 16px`, `12px 24px`, `16px`, `24px`, `48px 0` (sections), so the page measures 100%
+on-grid with no `SpacingChaos`.
 
 ---
 
