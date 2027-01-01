@@ -15,10 +15,24 @@
      Next/lightningcss can rewrite that to invalid rgba(var(--text-on-paper), 1) so cream
      --text leaks onto paper (chrome:rail-ghost-contrast). */
   --ink-on-paper: #181614;
-  --ink-on-paper-muted: #3d3731;
+  --ink-on-paper-muted: #574e45;
   --ink-accent: #9c4523;
-  --ink-ok: #2f6b5c;
-  --ink-rule: #d8cdbb;
+  --ink-ok: #3a6358;
+  --ink-rule: #d4c9ba;
+  /* Landing artifacts: the fictional "before" and "after" pages shown inside
+     the proof frames. Kept here so component sheets never carry raw hex. */
+  --slop-ground: #121117;
+  --slop-card: #1b1a22;
+  --slop-line: #2e2c38;
+  --slop-text: #f3ede4;
+  --slop-muted: #b8aa98;
+  --slop-pill: #6b46c1;
+  --slop-pill-text: #ffffff;
+  --folio-paper: #f8f3ea;
+  --folio-ink: #221d16;
+  --folio-muted: #5c5344;
+  --folio-rule: #ddd2bf;
+  --folio-cta-ink: #f7f2e9;
   --accent: 212 113 74;
   --accent-hover: 232 146 111;
   --accent-press: 184 90 50;

@@ -117,11 +117,13 @@ export default function HomePage() {
 
       <main>
         <section className="ld-hero">
-          <div className="ld-wrap ld-hero__grid">
+          <div className="ld-wrap">
+            <div className="ld-hero__grid">
             <div className="ld-hero__copy">
               <p className="ld-eyebrow">Design review for AI-built pages</p>
               <h1 className="ld-hero__title">
-                Every AI-built page has a <em>tell.</em> We find it and fix it.
+                Every AI-built page has a <em>tell.</em>{" "}
+                <span className="ld-hero__title-line">We find it and fix it.</span>
               </h1>
               <p className="ld-hero__sub">
                 DesignProof captures your page, names the generic patterns with
@@ -152,12 +154,12 @@ export default function HomePage() {
                 <li>
                   <span className="ld-proof__dot" aria-hidden />
                   <div>
-                    <p className="ld-proof__name">GradientCrutch</p>
+                    <p className="ld-proof__name">ShadowEverywhere</p>
                     <p className="ld-proof__why">
-                      Hero leans on a purple gradient instead of a design idea.
+                      Every card lifts with the same soft shadow, so nothing leads.
                     </p>
                     <p className="ld-proof__ev">
-                      hero.tsx:48 · linear-gradient(135deg, violet, magenta)
+                      page.css:64 · box-shadow: 0 8px 18px ×7
                     </p>
                   </div>
                 </li>
@@ -198,6 +200,7 @@ export default function HomePage() {
                 </div>
               </div>
             </aside>
+            </div>
           </div>
         </section>
 
@@ -270,7 +273,7 @@ export default function HomePage() {
                 </div>
                 <p className="ld-ba__caption">
                   <strong>What changed</strong>
-                  Purple gradient hero, three identical cards, centered everything.
+                  Centered hero, three identical cards, a soft shadow on every one.
                 </p>
               </div>
 
@@ -324,7 +327,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="ld-section" id="loop" style={{ paddingTop: 0 }}>
+        <section className="ld-section" id="loop">
           <div className="ld-wrap">
             <div className="ld-sechead">
               <div>
@@ -492,7 +495,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="ld-section" style={{ paddingTop: 0 }}>
+        <section className="ld-section">
           <div className="ld-wrap">
             <div className="ld-sechead">
               <div>
@@ -531,7 +534,7 @@ export default function HomePage() {
                   Stronger models, faster loops, a higher daily pool and deeper
                   agent access. For one person shipping real product every week.
                 </p>
-                <p className="ld-plan__note">Or $69 billed yearly</p>
+                <p className="ld-plan__note">Or $69 a year</p>
                 <Link className="ld-btn ld-btn--ghost ld-btn--small" href="/pricing">
                   Continue with Maker
                 </Link>
@@ -545,7 +548,7 @@ export default function HomePage() {
                   The best models we offer, priority runs, full agent access and
                   the highest caps. For people who run the engine all day.
                 </p>
-                <p className="ld-plan__note">Or $129 billed yearly</p>
+                <p className="ld-plan__note">Or $129 a year</p>
                 <Link className="ld-btn ld-btn--primary ld-btn--small" href="/pricing">
                   Continue with Studio
                 </Link>
@@ -554,7 +557,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="ld-section ld-section--faq" style={{ paddingTop: 0 }}>
+        <section className="ld-section ld-section--faq">
           <div className="ld-wrap">
             <div className="ld-sechead">
               <div>
