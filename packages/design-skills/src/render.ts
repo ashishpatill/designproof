@@ -211,7 +211,7 @@ function leadRequestForm(section: SectionSpec): string {
           </div>
         </div>
         <div class="ds-lead-field">
-          <label class="ds-lead-label" for="ds-lead-notes">Notes <span class="ds-lead-optional">optional</span></label>
+          <label class="ds-lead-label" for="ds-lead-notes">Notes <span class="ds-lead-optional">(optional)</span></label>
           <textarea class="ds-lead-input" id="ds-lead-notes" name="notes" rows="2" placeholder="What the conversation should cover"></textarea>
         </div>
         <div class="ds-actions">
@@ -223,7 +223,7 @@ function leadRequestForm(section: SectionSpec): string {
       </form>
       <div class="ds-lead-done" data-ds-lead-done tabindex="-1" hidden>
         <p class="ds-lead-done-title">Checked in the browser — nothing was sent</p>
-        <p class="ds-lead-done-body">This page is a specimen: it has no endpoint behind the form. A live build posts these three fields to yours.</p>
+        <p class="ds-lead-done-body">This specimen has no endpoint behind the form. In a live build, these fields post to yours.</p>
         <button class="ds-btn ds-btn-secondary" type="button" data-ds-lead-reset>Back to the form</button>
       </div>`;
 }
@@ -3309,7 +3309,7 @@ function scripts(spec: DesignSpec): string {
     }
     function checkName(){
       var v=name?name.value.trim():'';
-      return mark(name, document.getElementById('ds-lead-name-error'), v?'':'Enter your name so the reply has someone to address.');
+      return mark(name, document.getElementById('ds-lead-name-error'), v?'':'Enter your name so we can reply.');
     }
     function checkEmail(){
       if(!email) return true;
@@ -3356,7 +3356,9 @@ function scripts(spec: DesignSpec): string {
     }
     [].forEach.call(document.querySelectorAll('a[href="#cta"]'), function(a){
       a.addEventListener('click', function(){
-        if(!form.hidden&&name) name.focus();
+        if(form.hidden||!name) return;
+        /* After the jump settles, so the browser's fragment focus does not undo it. */
+        setTimeout(function(){ name.focus({preventScroll:true}); }, 0);
       });
     });
   })();
