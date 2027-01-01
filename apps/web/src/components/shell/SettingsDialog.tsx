@@ -19,6 +19,7 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
   const [captureHealth, setCaptureHealth] = useState<CaptureHealthPayload | null>(null);
   const [captureHealthState, setCaptureHealthState] = useState<"idle" | "loading" | "error">("idle");
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const [canScrollDown, setCanScrollDown] = useState(false);
 
   useEffect(() => {
@@ -77,10 +78,46 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab") return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (focusable.length === 0) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey) {
+        if (!active || active === first || !dialog.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !dialog.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    const first = dialog?.querySelector<HTMLElement>(
+      'button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    (first ?? dialog)?.focus();
+    return () => {
+      if (opener && typeof opener.focus === "function" && document.contains(opener)) {
+        opener.focus();
+      }
+    };
+  }, [open]);
 
   if (!open) return null;
 
@@ -125,6 +162,8 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
   return (
     <div className="designproof-dialog-backdrop" role="presentation" onClick={onClose}>
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         className="designproof-dialog"
         role="dialog"
         aria-modal="true"
@@ -137,7 +176,7 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
               Settings
             </h2>
             <p className="designproof-dialog__sub">
-              Your plan and profile, plus optional keys kept only in this browser.
+              Account, plan, and API keys in one place.
             </p>
           </div>
           <button
@@ -164,7 +203,10 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
             </div>
 
             <label className="designproof-dialog__label" htmlFor="designproof-byok-gemini">
-              <span>Gemini API key</span>
+              <span className="designproof-dialog__label-row">
+                Gemini API key
+                <span className="designproof-dialog__optional">Optional</span>
+              </span>
               <input
                 id="designproof-byok-gemini"
                 type="password"
@@ -172,12 +214,15 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                 spellCheck={false}
                 value={config.geminiApiKey ?? ""}
                 onChange={(e) => setConfig((c) => ({ ...c, geminiApiKey: e.target.value }))}
-                placeholder="AIza… (optional)"
+                placeholder="Paste your Gemini key"
               />
             </label>
 
             <label className="designproof-dialog__label" htmlFor="designproof-byok-cursor">
-              <span>Cursor API key</span>
+              <span className="designproof-dialog__label-row">
+                Cursor API key
+                <span className="designproof-dialog__optional">Optional</span>
+              </span>
               <input
                 id="designproof-byok-cursor"
                 type="password"
@@ -185,7 +230,7 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
                 spellCheck={false}
                 value={config.cursorApiKey ?? ""}
                 onChange={(e) => setConfig((c) => ({ ...c, cursorApiKey: e.target.value }))}
-                placeholder="cursor_… (optional)"
+                placeholder="Paste your Cursor key"
               />
             </label>
 
@@ -253,8 +298,13 @@ export function SettingsDialog({ open, onClose }: { open: boolean; onClose: () =
         </div>
         {canScrollDown ? (
           <div className="designproof-dialog__morebar">
-            <button type="button" className="designproof-dialog__more" onClick={scrollDown}>
-              More below
+            <button
+              type="button"
+              className="designproof-dialog__more"
+              onClick={scrollDown}
+              aria-label="Scroll down to API keys & integrations"
+            >
+              API keys &amp; integrations
               <ChevronDown className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

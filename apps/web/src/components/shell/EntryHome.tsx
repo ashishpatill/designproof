@@ -26,7 +26,7 @@ const MODES: { id: ComposerMode; label: string; icon: typeof PenLine }[] = [
 
 const MODE_COPY: Record<
   ComposerMode,
-  { field: string; submit: string; placeholder: string; hint: string }
+  { field: string; submit: string; placeholder: string; hint: string; need: string }
 > = {
   design: {
     field: "Design brief",
@@ -34,24 +34,28 @@ const MODE_COPY: Record<
     placeholder:
       "Describe the site — a B2B SaaS landing for ops teams, warmer editorial, less shadow.",
     hint: "⌘/Ctrl + Enter to run",
+    need: "Add a brief to enable the preview.",
   },
   url: {
     field: "Page URL",
     submit: "Capture page",
     placeholder: "https://your-app.com or localhost:3001",
     hint: "⌘/Ctrl + Enter to run",
+    need: "Paste a page URL to enable capture.",
   },
   github: {
     field: "Repository URL",
     submit: "Connect repo",
     placeholder: "github.com/owner/repo",
     hint: "⌘/Ctrl + Enter to run",
+    need: "Paste a repo URL to enable the connect action.",
   },
   offline: {
     field: "Offline fixture",
     submit: "Open demo",
     placeholder: "Loads the committed offline demo report — no live capture, no network",
     hint: "No URL needed — submit to open the fixture session",
+    need: "No URL needed — submit to open the fixture session",
   },
 };
 
@@ -119,9 +123,9 @@ export function EntryHome({
             <p className="designproof-home__eyebrow">DesignProof studio · New project</p>
             <h1 className="designproof-home__title">What do you want to design?</h1>
             <p className="designproof-home__sub">
-              Describe the product and the surface you want. DesignProof matches the
-              niche, routes research, and shows a preview before anything is applied.
-              Or paste a live URL to diagnose its tells.
+              Describe the product and surface. DesignProof matches the niche, routes
+              research, and previews before anything is applied — or paste a URL to
+              diagnose its tells.
             </p>
           </div>
 
@@ -175,11 +179,13 @@ export function EntryHome({
               />
             ) : null}
             <div className="designproof-composer__toolbar">
-              <p className="designproof-composer__hint">
+              <p className="designproof-composer__hint" aria-live="polite">
                 {mode === "offline" ? (
                   copy.hint
-                ) : (
+                ) : canSubmit ? (
                   <span className="designproof-composer__shortcut">{copy.hint}</span>
+                ) : (
+                  <span className="designproof-composer__need">{copy.need}</span>
                 )}
               </p>
               <button

@@ -13,7 +13,7 @@ been executed here. See the [live smoke checklist](#live-neon-auth-smoke-checkli
 | Layer | Files | Responsibility |
 |---|---|---|
 | Server config + session | `apps/web/src/lib/neon-auth.ts` | Validates `NEON_AUTH_BASE_URL` (http/https, no credentials, trailing slash stripped) and `NEON_AUTH_COOKIE_SECRET` (≥32 chars); pins `SameSite=Lax`; resolves sessions by forwarding cookies to `${baseUrl}/get-session` with a 5 s timeout and `cache: "no-store"`. |
-| Auth proxy | `apps/web/src/lib/auth-proxy.ts`, `apps/web/src/app/api/auth/[...all]/route.ts` | GET/POST proxy to `createNeonAuth(...).handler()`. 503 when unconfigured, 403 on cross-site POST `Origin`, `Cache-Control: no-store` on every response, `Set-Cookie` headers preserved, provider throws reduced to a generic 503. |
+| Auth proxy | `apps/web/src/lib/auth-proxy.ts`, `apps/web/src/app/api/auth/[...all]/route.ts` | GET/POST proxy to `createNeonAuth(...).handler()`. When unconfigured, `GET get-session` answers `200` with a `null` session (so local/unconfigured builds stay console-clean while the client still knows nobody is signed in); other paths and POSTs return 503. 403 on cross-site POST `Origin`, `Cache-Control: no-store` on every response, `Set-Cookie` headers preserved, provider throws reduced to a generic 503. |
 | Account API | `apps/web/src/lib/account-service.ts`, `apps/web/src/app/api/account/route.ts` | `GET` session + plan + own `user{name,email}`; `PATCH {name}`; `DELETE {confirm:"DELETE", password}`. |
 | Client auth | `apps/web/src/lib/auth-client.ts` | `createAuthClient()` from `@neondatabase/auth/next` (same-origin `/api/auth/*`). |
 | Auth helpers | `apps/web/src/lib/auth-{redirect,validation,errors,flow}.ts` | Safe `next` allowlist, field validation/OTP normalization, error normalization, mode copy/cooldown helpers. |
@@ -86,7 +86,9 @@ returns `{ ok: true, deleted: true }`. Upstream errors map honestly:
 
 Pass-through to Neon Auth via the SDK handler. Only GET/POST are exported (the
 client uses those). Unconfigured env returns 503
-`{ok:false,error:"auth_not_configured"}` with a generic message. Cross-site POSTs
+`{ok:false,error:"auth_not_configured"}` with a generic message for every request
+except `GET get-session`, which answers `200` with body `null` and `no-store` so a
+signed-out/unconfigured page does not log a guaranteed error. Cross-site POSTs
 with a mismatched `Origin` return 403 before reaching the provider. All responses
 are `no-store`.
 
@@ -140,8 +142,8 @@ are `no-store`.
 Commands run in the card worktree:
 
 - `pnpm -F @designproof/web typecheck` — pass
-- `pnpm exec vitest run apps/web/src/lib/auth-helpers.test.ts apps/web/src/lib/neon-auth.test.ts apps/web/src/lib/auth-proxy.test.ts apps/web/src/lib/account-service.test.ts` — 51 tests pass
-- Full `pnpm test` — 122 test files passed, 1 skipped (1108 tests passed, 3 skipped)
+- `pnpm exec vitest run apps/web/src/lib/auth-helpers.test.ts apps/web/src/lib/neon-auth.test.ts apps/web/src/lib/auth-proxy.test.ts apps/web/src/lib/account-service.test.ts` — 52 tests pass
+- Full `pnpm test` — 129 test files passed, 1 skipped (1229 tests passed, 3 skipped)
 - Headless Chromium flows against `next dev` with Playwright-routed
   `/api/auth/**` mocks: sign-up → verify → `/pricing`; unverified sign-in →
   verification resend; recover → reset → sign-in notice; Settings name update and

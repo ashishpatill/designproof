@@ -34,10 +34,8 @@
   gap: 0.35rem;
   padding: 1rem 0.75rem;
   border-right: 1px solid rgb(var(--border) / 0.45);
-  /* Opaque paper. Scope hex ink here so dark-theme cream --text cannot leak
-     onto this panel (rgb(var(--text-on-paper)) is not reliable after CSS minify). */
-  --ink-on-paper: #181614;
-  --ink-on-paper-muted: #3d3731;
+  /* Opaque paper. Ink comes from the globals.css hex tokens so dark-theme
+     cream --text cannot leak onto this panel. */
   background: var(--surface-paper);
   color: var(--ink-on-paper);
   min-height: 100vh;
@@ -531,6 +529,10 @@
   color: rgb(var(--text-muted));
 }
 
+.designproof-composer__need {
+  color: rgb(var(--text));
+}
+
 .designproof-composer__submit {
   display: inline-flex;
   align-items: center;
@@ -543,7 +545,7 @@
   border: 1px solid transparent;
   border-radius: 999px;
   background: rgb(var(--accent));
-  color: #181614;
+  color: var(--ink-on-paper);
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 600;
@@ -934,7 +936,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-  padding: 1.15rem 1.35rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
+  padding: 1.15rem 1.35rem calc(2.1rem + env(safe-area-inset-bottom, 0px));
   /* Local scroll shadows: readable on any height, zero JS. */
   background:
     linear-gradient(rgb(var(--surface)) 30%, rgb(var(--surface) / 0)) local top / 100% 26px no-repeat,
@@ -956,20 +958,19 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  min-height: 2.75rem;
-  padding: 0.35rem 0.85rem;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid rgb(var(--border) / 0.75);
+  border-radius: 999px;
+  background: rgb(var(--bg) / 0.45);
   color: rgb(var(--text-secondary));
   font: 500 0.8rem/1 var(--font-sans), system-ui, sans-serif;
   cursor: pointer;
 }
 
 .designproof-dialog__more:hover {
+  border-color: rgb(var(--accent));
   color: rgb(var(--text));
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .designproof-dialog__more:focus-visible {
@@ -992,12 +993,25 @@
   background: rgb(var(--text-muted) / 0.65);
 }
 
-.designproof-dialog__body .dp-account-panel > .designproof-dialog__section {
-  margin-top: 0.15rem;
+/* The keys section is a peer of the panel's own Account / Plan / Password
+   sections — same rule weight and rhythm, just inside the keys <section>. */
+.designproof-dialog__body .dp-account-panel {
+  /* The dialog body owns the outer padding; the panel is a bare stack here.
+     minmax(0, 1fr) + min-width:0 stops wide rows from pushing past the scroll
+     column on narrow viewports. */
+  padding: 0;
+  border-radius: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.designproof-dialog__body .dp-account-panel {
+.designproof-dialog__body .dp-account-panel > * {
+  min-width: 0;
+}
+
+.designproof-dialog__body .dp-account-panel > .designproof-dialog__section {
   margin-top: 0;
+  padding-top: 1.05rem;
+  border-top-color: rgb(var(--border) / 0.4);
 }
 
 .designproof-dialog__section {
@@ -1037,6 +1051,20 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   color: rgb(var(--text));
+}
+
+.designproof-dialog__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.designproof-dialog__optional {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgb(var(--text-muted));
 }
 
 .designproof-dialog__label input {
@@ -1086,11 +1114,11 @@
 }
 
 .designproof-dialog__status[data-ok="true"] {
-  color: #a9e3cd;
+  color: var(--ok-bright);
 }
 
 .designproof-dialog__status[data-ok="true"]::before {
-  background: #7fd4b3;
+  background: var(--ok-bright);
 }
 
 .designproof-dialog__status[data-loading="true"] {
@@ -1163,7 +1191,7 @@
 .designproof-dialog__btn--primary {
   border-color: rgb(var(--accent));
   background: rgb(var(--accent));
-  color: #181614;
+  color: var(--ink-on-paper);
 }
 
 .designproof-dialog__btn--primary:hover:not(:disabled) {
@@ -1172,7 +1200,7 @@
 }
 
 .designproof-dialog__btn:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 

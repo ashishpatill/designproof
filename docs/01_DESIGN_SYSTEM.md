@@ -152,6 +152,7 @@ support `--accent-fg`, choose the readable foreground instead of preserving the 
 **Positive / intentional**
 - `--ok` = ink-500
 - `--ok-wash` = ink-alpha-16
+- `--ok-bright` = `#a9e3cd` (globals.css only; legible success ink/dot on dark chrome surfaces where `--ok` lacks contrast. Kept out of the drift-check fixture, like the figure inks above.)
 
 **Focus**
 - `--focus-ring` = terra-400

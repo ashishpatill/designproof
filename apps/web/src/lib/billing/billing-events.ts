@@ -84,7 +84,12 @@ export async function fetchBillingSnapshot(
       cache: "no-store",
       signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      // Drain the error body so the connection is released instead of left
+      // pending (keeps the page network-quiet for QA tooling and browsers).
+      await res.text().catch(() => "");
+      return null;
+    }
     const body = (await res.json().catch(() => null)) as BillingSnapshot | null;
     if (!body?.ok || !body.plan) return null;
     return body;

@@ -13,6 +13,7 @@ import { CheckoutSuccessStrip } from "./CheckoutSuccessStrip";
 import { FreeCapBanner } from "./FreeCapBanner";
 import { FreeCapReachedModal } from "./FreeCapReachedModal";
 import { AccountDialog } from "@/components/account/AccountDialog";
+import { authClient } from "@/lib/auth-client";
 import "./billing.css";
 
 type ReturnState = "idle" | "confirming" | "unconfirmed";
@@ -54,6 +55,16 @@ export function BillingStatusIsland() {
   const [signInOpen, setSignInOpen] = useState(false);
   const [successPlan, setSuccessPlan] = useState<"maker" | "studio" | null>(null);
   const [returnState, setReturnState] = useState<ReturnState>("idle");
+  // Read the hosted-checkout return marker once, during the first client
+  // render. The mount effect strips `?checkout=success` from the URL, so
+  // reading it inside the effect loses the marker whenever React re-runs
+  // effects (Strict Mode in development, fast refresh), leaving the visitor
+  // without the confirming poll and the plan still showing as Free.
+  const [returnedCheckout] = useState<string | null>(() =>
+    typeof window === "undefined"
+      ? null
+      : new URLSearchParams(window.location.search).get("checkout"),
+  );
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [stripDismissed, setStripDismissed] = useState(false);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
@@ -63,6 +74,20 @@ export function BillingStatusIsland() {
     const controller = new AbortController();
     abortRef.current?.abort();
     abortRef.current = controller;
+    let signedIn = false;
+    try {
+      const { data } = await authClient.getSession();
+      signedIn = Boolean(data);
+    } catch {
+      signedIn = false;
+    }
+    if (controller.signal.aborted) return null;
+    if (!signedIn) {
+      setSnapshot(null);
+      setSignedOut(true);
+      setChecked(true);
+      return null;
+    }
     const next = await fetchBillingSnapshot(controller.signal);
     if (controller.signal.aborted) return next;
     if (!next) {
@@ -81,7 +106,7 @@ export function BillingStatusIsland() {
     const controller = new AbortController();
     let cancelled = false;
     const params = new URLSearchParams(window.location.search);
-    const returned = params.get("checkout");
+    const returned = returnedCheckout;
     if (returned) {
       // Strip the return flag so a refresh doesn't replay the poll.
       params.delete("checkout");
@@ -95,6 +120,19 @@ export function BillingStatusIsland() {
     }
 
     const run = async () => {
+      let signedIn = false;
+      try {
+        const { data } = await authClient.getSession();
+        signedIn = Boolean(data);
+      } catch {
+        signedIn = false;
+      }
+      if (cancelled) return;
+      if (!signedIn) {
+        setSignedOut(true);
+        setChecked(true);
+        return;
+      }
       if (!returned) {
         const next = await fetchBillingSnapshot(controller.signal);
         if (cancelled) return;
@@ -108,6 +146,9 @@ export function BillingStatusIsland() {
         return;
       }
       setReturnState("confirming");
+      // Reveal the island immediately so the confirming notice is visible for
+      // the whole poll window instead of flashing only after it finishes.
+      setChecked(true);
       let latest: BillingSnapshot | null = null;
       for (let attempt = 0; attempt < RETURN_POLL_ATTEMPTS; attempt++) {
         const next = await fetchBillingSnapshot(controller.signal);
@@ -139,7 +180,7 @@ export function BillingStatusIsland() {
       cancelled = true;
       controller.abort();
     };
-  }, []);
+  }, [returnedCheckout]);
 
   useEffect(() => {
     const onCap = (event: Event) => {

@@ -37,6 +37,20 @@ describe("handleAuthProxy", () => {
     expect(deps.createHandler).not.toHaveBeenCalled();
   });
 
+  it("returns 200/null session when Neon Auth is not configured", async () => {
+    const deps = makeDeps({ config: () => null });
+    const response = await handleAuthProxy(
+      new Request("https://designproof.site/api/auth/get-session"),
+      ["get-session"],
+      "GET",
+      deps,
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toBeNull();
+    expect(response.headers.get("cache-control")).toContain("no-store");
+    expect(deps.createHandler).not.toHaveBeenCalled();
+  });
+
   it("rejects cross-site POST origins before calling the provider", async () => {
     const deps = makeDeps();
     const request = new Request("https://designproof.site/api/auth/sign-in/email", {

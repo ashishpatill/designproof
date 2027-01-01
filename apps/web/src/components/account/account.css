@@ -70,6 +70,12 @@
   color: rgb(var(--accent-press));
 }
 
+/* The compact brand is shown only where the story rail is absent (dialog,
+   mobile auth). Desktop page auth keeps the brand in the rail. */
+.dp-auth-brand--mobile {
+  display: none;
+}
+
 .dp-auth-story__eyebrow {
   margin: 2rem 0 0;
   font: 500 0.7rem/1.2 var(--font-mono);
@@ -179,8 +185,8 @@
 
 .dp-auth-head .dp-auth-eyebrow {
   margin: 0;
-  font: 500 0.72rem/1.3 var(--font-mono);
-  letter-spacing: 0.1em;
+  font: 500 0.75rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-on-paper-muted);
 }
@@ -193,13 +199,15 @@
   line-height: 1.04;
   letter-spacing: -0.005em;
   color: var(--ink-on-paper);
+  text-wrap: balance;
 }
 
 .dp-auth-subtitle {
   margin: 0.6rem 0 0;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.55;
   color: var(--ink-on-paper-muted);
+  text-wrap: pretty;
 }
 
 /* ── Mode switch ─────────────────────────────────────────────────── */
@@ -210,9 +218,9 @@
   gap: 0.25rem;
   padding: 0.25rem;
   margin-bottom: 1rem;
-  border: 1px solid rgb(24 22 20 / 0.12);
+  border: 1px solid rgb(24 22 20 / 0.3);
   border-radius: 11px;
-  background: rgb(24 22 20 / 0.05);
+  background: rgb(24 22 20 / 0.06);
 }
 
 .dp-auth-tab {
@@ -233,15 +241,23 @@
 
 .dp-auth-tab:hover:not(:disabled) {
   color: var(--ink-on-paper);
+  background: rgb(24 22 20 / 0.05);
 }
 
+.dp-auth-tab:focus-visible {
+  outline: 2px solid rgb(var(--accent-press));
+  outline-offset: 2px;
+}
+
+/* Selected tab reads as a quiet raised chip — the solid ink pill is reserved
+   for the one primary submit action on the screen. */
 .dp-auth-tab[aria-pressed="true"] {
-  background: var(--ink-on-paper);
-  border-color: var(--ink-on-paper);
-  color: var(--surface-paper);
+  background: rgb(255 255 255 / 0.72);
+  border-color: rgb(24 22 20 / 0.24);
+  color: var(--ink-on-paper);
   box-shadow:
-    0 1px 3px rgb(24 22 20 / 0.22),
-    inset 0 0 0 1px rgb(24 22 20 / 0.08);
+    0 1px 2px rgb(24 22 20 / 0.12),
+    inset 0 0 0 1px rgb(255 255 255 / 0.5);
 }
 
 /* ── Notices, alerts ─────────────────────────────────────────────── */
@@ -321,8 +337,8 @@
 }
 
 .dp-auth-label {
-  font: 500 0.75rem/1.3 var(--font-mono);
-  letter-spacing: 0.07em;
+  font: 500 0.8rem/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-on-paper-muted);
 }
@@ -353,14 +369,13 @@
 
 .dp-auth-input:focus {
   outline: none;
-  border-color: rgb(var(--accent));
+  border-color: rgb(var(--accent-press));
   background: rgb(255 255 255 / 0.72);
-  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.18);
+  box-shadow: 0 0 0 1px rgb(var(--accent-press));
 }
 
 .dp-auth-input:focus-visible {
-  outline: 2px solid rgb(var(--accent-press));
-  outline-offset: 2px;
+  outline: none;
 }
 
 .dp-account-card :focus-visible,
@@ -545,7 +560,15 @@
   align-items: center;
   min-height: 2.75rem;
   margin-block: -0.75rem;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.dp-auth-reveal:focus-visible,
+.dp-auth-textlink:focus-visible {
+  outline: 2px solid rgb(var(--accent-press));
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .dp-auth-textlink--back {
@@ -716,6 +739,13 @@
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+.dp-account-head {
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgb(var(--border) / 0.55);
+}
+
 .dp-account-identity {
   display: flex;
   align-items: flex-start;
@@ -728,11 +758,6 @@
   display: grid;
   gap: 0.2rem;
   min-width: 0;
-}
-
-.dp-account-identity {
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid rgb(var(--border) / 0.55);
 }
 
 .dp-account-identity__name {
@@ -748,8 +773,10 @@
 
 .dp-account-identity__email {
   margin: 0;
-  font: 500 0.74rem/1.4 var(--font-mono);
-  color: rgb(var(--text-muted));
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgb(var(--text-secondary));
   overflow-wrap: anywhere;
 }
 
@@ -824,7 +851,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 0.9rem;
   border: 1px solid transparent;
   border-radius: 9px;
@@ -928,10 +955,13 @@
 
 .dp-account-section__title {
   margin: 0;
-  font: 600 0.7rem/1.3 var(--font-mono);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: rgb(var(--text-muted));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgb(var(--text));
 }
 
 .dp-account-section__copy {
@@ -974,9 +1004,8 @@
   border: 1px solid rgb(var(--ok) / 0.7);
   border-radius: 999px;
   background: rgb(var(--ok) / 0.2);
-  font: 500 0.66rem/1.2 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 600 0.72rem/1.2 var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0.02em;
   color: rgb(var(--text));
 }
 
@@ -1064,7 +1093,7 @@
 .dp-account-success svg {
   flex-shrink: 0;
   margin-top: 0.1rem;
-  color: rgb(var(--ok));
+  color: var(--ok-bright);
 }
 
 .dp-account-danger {
@@ -1161,35 +1190,38 @@
   .dp-auth-frame {
     width: 100%;
     min-height: 100dvh;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 1fr;
     border: 0;
     border-radius: 0;
     box-shadow: none;
   }
 
+  /* On phones the task panel leads: hide the editorial story rail so the
+     heading, fields and submit stay together above the keyboard, and show the
+     compact brand inside the panel instead. */
   .dp-auth-story {
-    padding: 1.25rem 1.25rem 1.05rem;
-  }
-
-  .dp-auth-story__eyebrow {
-    margin-top: 0.85rem;
-  }
-
-  .dp-auth-story__title {
-    margin-top: 0.45rem;
-    font-size: 1.9rem;
-  }
-
-  .dp-auth-story__lede {
     display: none;
   }
 
   .dp-auth-panel {
-    padding: 1.5rem 1.25rem max(2.25rem, env(safe-area-inset-bottom));
+    align-items: start;
+    padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.75rem, env(safe-area-inset-bottom));
+  }
+
+  .dp-auth-brand--mobile {
+    display: inline-flex;
+  }
+
+  .dp-auth-head .dp-auth-brand--mobile {
+    margin-bottom: 0.85rem;
+  }
+
+  .dp-auth-head {
+    margin-bottom: 1rem;
   }
 
   .dp-auth-title {
-    font-size: 2rem;
+    font-size: 1.95rem;
   }
 
   .dp-account-card[data-mode="sign-in"] .dp-auth-footer,

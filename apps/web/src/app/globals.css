@@ -37,6 +37,8 @@
   --accent-hover: 232 146 111;
   --accent-press: 184 90 50;
   --ok: 58 99 88;
+  /* Legible success ink on dark chrome surfaces. */
+  --ok-bright: #a9e3cd;
   --drift: 196 160 53;
   --border: 87 78 69;
   /* next/font variables from layout.tsx — no render-blocking Google CSS @import */
@@ -77,42 +79,6 @@ textarea:disabled {
 :focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
-}
-
-.demo-before {
-  background: #0f0f0f;
-  color: white;
-}
-
-.demo-before-pill {
-  background: #8b5cf6;
-  color: white;
-}
-
-.demo-before-copy {
-  color: #f4f4f5;
-}
-
-.demo-before-card {
-  background: #111827;
-  box-shadow: 0 10px 25px rgba(0,0,0,.35);
-}
-
-.demo-before-card-copy {
-  color: #f3f4f6;
-}
-
-.demo-after {
-  background: rgb(243 237 228);
-  color: rgb(24 22 20);
-}
-
-.demo-after-muted {
-  color: rgb(115 102 90);
-}
-
-.demo-after-copy {
-  color: rgb(87 78 69);
 }
 
 /* ── Reveal seam ─────────────────────────────────────────────── */

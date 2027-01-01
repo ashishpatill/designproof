@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   BILLING_CAP_EVENT,
   checkoutFailureMessage,
+  fetchBillingSnapshot,
   reportBillingError,
 } from "./billing-events";
 
@@ -55,5 +56,21 @@ describe("billing-events", () => {
     );
     expect(checkoutFailureMessage(400, { error: "invalid_plan: detail" })).toBe("invalid_plan: detail");
     expect(checkoutFailureMessage(418, {})).toBe("Checkout could not start (HTTP 418).");
+  });
+
+  it("drains non-ok snapshot responses and returns null instead of leaking the body", async () => {
+    const text = vi.fn().mockResolvedValue('{"error":"auth_required"}');
+    const fetchMock = vi.fn().mockResolvedValue({ ok: false, status: 401, text });
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      await expect(fetchBillingSnapshot()).resolves.toBeNull();
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/billing/checkout",
+        expect.objectContaining({ method: "GET", cache: "no-store" }),
+      );
+      expect(text).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

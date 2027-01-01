@@ -457,7 +457,15 @@ export function AccountForm({
           <Link className="dp-auth-brand dp-auth-brand--compact" href="/">
             DesignProof<span className="dp-auth-brand__dot" aria-hidden="true">.</span>
           </Link>
-        ) : null}
+        ) : (
+          <Link
+            className="dp-auth-brand dp-auth-brand--compact dp-auth-brand--mobile"
+            href="/"
+            aria-label="DesignProof home"
+          >
+            DesignProof<span className="dp-auth-brand__dot" aria-hidden="true">.</span>
+          </Link>
+        )}
         <p className="dp-auth-eyebrow">{copy.eyebrow}</p>
         <h1 id={headingId} className="dp-auth-title">
           {copy.title}
@@ -513,7 +521,7 @@ export function AccountForm({
         noValidate
         aria-busy={busy === "submit"}
       >
-        {isCodeMode ? (
+        {isCodeMode && !notice ? (
           <div className="dp-auth-recipient">
             <span className="dp-auth-recipient__label">Code sent to</span>
             <strong className="dp-auth-recipient__email">{email || "your email"}</strong>

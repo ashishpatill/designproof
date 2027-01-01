@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CopyButton from "@/components/verify/CopyButton";
+import {
+  FREE_CAPS,
+  PLAN_CTA_LABELS,
+  PLAN_LADDER,
+  type Cadence,
+  type PlanId,
+} from "@/lib/billing/plans";
 import "./landing.css";
+
+/** Landing prices are read from the locked ladder so this page cannot drift from /pricing. */
+function priceLabel(id: PlanId, cadence: Cadence): string {
+  const amount = PLAN_LADDER.find((entry) => entry.id === id)?.prices[cadence];
+  return typeof amount === "number" ? `$${amount}` : "See pricing";
+}
 
 export const metadata: Metadata = {
   title: "DesignProof — Every AI-built page has a tell",
@@ -514,43 +527,45 @@ export default function HomePage() {
               <article className="ld-plan">
                 <p className="ld-plan__name">Free</p>
                 <p className="ld-plan__price">
-                  $0 <span>always</span>
+                  {priceLabel("free", "monthly")} <span>always</span>
                 </p>
                 <p className="ld-plan__blurb">
-                  Ten flash generations a day, one at a time, on the design engine
-                  and its skills. Enough to proof your most important pages daily.
+                  {FREE_CAPS.generationsPerUserPerDay} flash generations a day,{" "}
+                  {FREE_CAPS.concurrency === 1 ? "one at a time" : `${FREE_CAPS.concurrency} at a time`}, on the
+                  design engine and its skills. Enough to proof your most important
+                  pages daily.
                 </p>
                 <p className="ld-plan__note">Free forever · no card</p>
                 <Link className="ld-btn ld-btn--ghost ld-btn--small" href="/studio">
-                  Start free
+                  {PLAN_CTA_LABELS.free}
                 </Link>
               </article>
               <article className="ld-plan">
                 <p className="ld-plan__name">Maker</p>
                 <p className="ld-plan__price">
-                  $7 <span>per month</span>
+                  {priceLabel("maker", "monthly")} <span>per month</span>
                 </p>
                 <p className="ld-plan__blurb">
                   Stronger models, faster loops, a higher daily pool and deeper
                   agent access. For one person shipping real product every week.
                 </p>
-                <p className="ld-plan__note">Or $69 a year</p>
+                <p className="ld-plan__note">Or {priceLabel("maker", "yearly")} a year</p>
                 <Link className="ld-btn ld-btn--ghost ld-btn--small" href="/pricing">
-                  Continue with Maker
+                  {PLAN_CTA_LABELS.maker}
                 </Link>
               </article>
               <article className="ld-plan ld-plan--featured">
                 <p className="ld-plan__name">Studio</p>
                 <p className="ld-plan__price">
-                  $15 <span>per month</span>
+                  {priceLabel("studio", "monthly")} <span>per month</span>
                 </p>
                 <p className="ld-plan__blurb">
                   The best models we offer, priority runs, full agent access and
                   the highest caps. For people who run the engine all day.
                 </p>
-                <p className="ld-plan__note">Or $129 a year</p>
+                <p className="ld-plan__note">Or {priceLabel("studio", "yearly")} a year</p>
                 <Link className="ld-btn ld-btn--primary ld-btn--small" href="/pricing">
-                  Continue with Studio
+                  {PLAN_CTA_LABELS.studio}
                 </Link>
               </article>
             </div>

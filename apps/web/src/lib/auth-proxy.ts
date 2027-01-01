@@ -66,6 +66,19 @@ export async function handleAuthProxy(
 ): Promise<Response> {
   const config = deps.config();
   if (!config) {
+    // Session reads are safe to answer honestly on deployments without Neon
+    // Auth: there is no signed-in user. Returning 200/null keeps public pages
+    // console-clean and lets billing/gating islands skip signed-in requests.
+    if (method === "GET" && path.length === 1 && path[0] === "get-session") {
+      return new Response("null", {
+        status: 200,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          pragma: "no-cache",
+        },
+      });
+    }
     return jsonError(
       503,
       "auth_not_configured",

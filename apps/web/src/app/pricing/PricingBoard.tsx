@@ -7,7 +7,6 @@ import {
   HONESTY_LINE,
   PLAN_CTA_LABELS,
   PLAN_LADDER,
-  TIP_AMOUNT_USD,
   TIP_CTA_LABEL,
   TIP_FOOTNOTE_LABEL,
   TIP_PRODUCT_ID,
@@ -22,9 +21,10 @@ import {
   type BillingSnapshot,
 } from "@/lib/billing/billing-events";
 import { openBillingPortal, startCheckout } from "@/lib/billing/start-checkout";
+import { authClient } from "@/lib/auth-client";
 
 const PRICE_NOTE =
-  "USD. Dodo Payments is the merchant of record — taxes are calculated at checkout; no hidden fees.";
+  "Prices in USD. Dodo Payments is the merchant of record — taxes are calculated at checkout; no hidden fees.";
 
 /**
  * Pricing ladder UI.
@@ -32,7 +32,9 @@ const PRICE_NOTE =
  * Free never checks out — its CTA opens the studio.
  *
  * Plan-aware:
- * - signed out → paid CTA starts checkout; a 401 opens the sign-in dialog.
+ * - signed out → the sign-in dialog opens before any checkout request (no
+ *   guaranteed 401 in the console); a session that expires between page load
+ *   and click still falls back to the dialog on 401.
  * - signed in on Free → paid CTA starts checkout.
  * - signed in on Maker/Studio → the current plan is marked "Current plan";
  *   every paid card routes to the provider's customer portal ("Manage
@@ -46,6 +48,7 @@ export function PricingBoard() {
   const [, startTransition] = useTransition();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [pendingCheckout, setPendingCheckout] = useState(false);
+  const [knownSignedOut, setKnownSignedOut] = useState(false);
   const [snapshot, setSnapshot] = useState<BillingSnapshot | null>(null);
   const cadenceTouched = useRef(false);
 
@@ -53,6 +56,24 @@ export function PricingBoard() {
     const controller = new AbortController();
     let cancelled = false;
     const load = async () => {
+      // Only signed-in visitors have an entitlement to read. Asking first
+      // avoids a guaranteed 401 (and console noise) for every signed-out
+      // visitor on this public page.
+      let signedIn = false;
+      let confirmedSignedOut = false;
+      try {
+        const { data, error } = await authClient.getSession();
+        signedIn = Boolean(data);
+        confirmedSignedOut = !data && !error;
+      } catch {
+        signedIn = false;
+      }
+      if (cancelled) return;
+      setKnownSignedOut(confirmedSignedOut);
+      if (!signedIn) {
+        setSnapshot(null);
+        return;
+      }
       const next = await fetchBillingSnapshot(controller.signal);
       if (cancelled) return;
       if (!next) {
@@ -81,6 +102,10 @@ export function PricingBoard() {
       setStatus("That plan isn’t available for purchase right now. See the details below.");
       return;
     }
+    if (knownSignedOut) {
+      setPendingCheckout(true);
+      return;
+    }
     setStatus(null);
     setBusyId(id);
     startTransition(async () => {
@@ -94,6 +119,10 @@ export function PricingBoard() {
   }
 
   function manageBilling(id: string) {
+    if (knownSignedOut) {
+      setPendingCheckout(true);
+      return;
+    }
     setStatus(null);
     setBusyId(id);
     startTransition(async () => {
@@ -261,8 +290,8 @@ export function PricingBoard() {
       <p className="pr-cadence-note">{PRICE_NOTE}</p>
 
       <p className="pr-trust" data-testid="pricing-trust">
-        Secure checkout by Dodo Payments · Cancel or change plan anytime in billing · Access
-        continues through the period you paid for
+        Secure checkout by Dodo Payments · Cancel or change your plan anytime in the billing
+        portal · Access continues through the period you paid for
       </p>
 
       <section className="pr-tip" aria-labelledby="pr-tip-title" data-testid="pricing-tip">
@@ -272,7 +301,7 @@ export function PricingBoard() {
             <span className="pr-tip__blurb-inline">(one-time; no plan benefits)</span>
           </h2>
           <p className="pr-tip__blurb">
-            A ${TIP_AMOUNT_USD} thank-you. No tier, no entitlement, no extra generations.
+            A one-time thank-you. No tier, no entitlement, no extra generations.
           </p>
         </div>
         <button

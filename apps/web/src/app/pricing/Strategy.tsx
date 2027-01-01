@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PLAN_LADDER, yearlySavingsUsd, type PlanId } from "@/lib/billing/plans";
+import { FREE_CAPS, PLAN_LADDER, yearlySavingsUsd, type PlanId } from "@/lib/billing/plans";
 
 /**
  * The monetization story in plain words, rendered below the plan ladder.
@@ -33,7 +33,9 @@ const ROWS: { label: string; free: string; maker: string; studio: string }[] = [
   },
   {
     label: "Hosted generations",
-    free: "10 flash generations a day, one at a time",
+    free: `${FREE_CAPS.generationsPerUserPerDay} flash generations a day, ${
+      FREE_CAPS.concurrency === 1 ? "one at a time" : `${FREE_CAPS.concurrency} at a time`
+    }`,
     maker: "A higher daily pool than Free",
     studio: "The highest daily caps we offer",
   },
@@ -111,9 +113,10 @@ export function Strategy() {
             <h3 className="pr-h3">What the cap means</h3>
             <p className="pr-p">
               A cap is simply the number of generations your plan can run in
-              a day. Free runs ten, one at a time. It is a plain limit, not a
-              credit balance that quietly drains, and it resets at midnight
-              UTC.
+              a day. Free runs {FREE_CAPS.generationsPerUserPerDay} a day,{" "}
+              {FREE_CAPS.concurrency === 1 ? "one at a time" : `${FREE_CAPS.concurrency} at a time`}. It is a plain
+              limit, not a credit balance that quietly drains, and it resets at
+              midnight UTC.
             </p>
           </div>
           <div>

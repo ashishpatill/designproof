@@ -175,7 +175,7 @@ export function SettingsPlanSection({
 
   const metered = plan === "free" || (snapshot ? snapshot.dailyCap < 100_000 : false);
   const usageLine = snapshot
-    ? `${snapshot.usedToday.toLocaleString("en-US")} of ${snapshot.dailyCap.toLocaleString("en-US")} generations today`
+    ? `${snapshot.usedToday.toLocaleString("en-US")} of ${snapshot.dailyCap.toLocaleString("en-US")} daily generations used`
     : loading
       ? "Checking your plan with the entitlement service…"
       : null;

@@ -45,6 +45,7 @@
 .pr-cadence__btn {
   border: 0;
   border-radius: 999px;
+  min-height: 2.5rem;
   padding: 0.4rem 1.1rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -226,6 +227,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 2.75rem;
   border-radius: 0.55rem;
   padding: 0.65rem 1rem;
   font-size: 0.9rem;

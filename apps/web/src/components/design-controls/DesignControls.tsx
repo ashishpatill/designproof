@@ -192,6 +192,8 @@ export function DesignControls({
         <button
           type="button"
           className="designproof-dc__chip designproof-dc__chip--more"
+          aria-label="More design options"
+          aria-haspopup="dialog"
           aria-expanded={open === "more"}
           aria-controls={`${rootId}-more-panel`}
           data-active={moreActive || open === "more" ? "true" : "false"}
@@ -201,11 +203,14 @@ export function DesignControls({
             {layout === "compact" ? (
               <>
                 <span className="designproof-dc__more-full">More</span>
-                <span className="designproof-dc__more-short">+ More</span>
+                <span className="designproof-dc__more-short">More</span>
               </>
             ) : (
               "More"
             )}
+          </span>
+          <span className="designproof-dc__chip-caret" aria-hidden="true">
+            ▾
           </span>
         </button>
         {open === "more" ? (

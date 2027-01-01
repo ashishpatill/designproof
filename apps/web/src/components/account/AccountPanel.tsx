@@ -46,6 +46,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
   const [nameNotice, setNameNotice] = useState("");
   const [savingName, setSavingName] = useState(false);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const editNameRef = useRef<HTMLButtonElement>(null);
 
   // Password change
   const [passwordOpen, setPasswordOpen] = useState(false);
@@ -55,6 +56,10 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
   const [passwordError, setPasswordError] = useState("");
   const [passwordNotice, setPasswordNotice] = useState("");
   const [savingPassword, setSavingPassword] = useState(false);
+  const passwordToggleRef = useRef<HTMLButtonElement>(null);
+  const currentPasswordRef = useRef<HTMLInputElement>(null);
+  const deleteSubmitRef = useRef<HTMLButtonElement>(null);
+  const deleteToggleRef = useRef<HTMLButtonElement>(null);
 
   // Deletion
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -62,6 +67,30 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
   const [deleteConfirm, setDeleteConfirm] = useState("");
   const [deleteError, setDeleteError] = useState("");
   const [deleting, setDeleting] = useState(false);
+
+  // After an inline form closes (or a submit button re-enables), return focus
+  // to the control that opened it so keyboard users are not dropped on <body>.
+  const restoreFocusRef = useRef<"editName" | "password" | "delete" | "deleteToggle" | null>(null);
+  useEffect(() => {
+    const target = restoreFocusRef.current;
+    if (target === "editName" && !editingName) {
+      editNameRef.current?.focus();
+      restoreFocusRef.current = null;
+    } else if (target === "password" && !passwordOpen) {
+      passwordToggleRef.current?.focus();
+      restoreFocusRef.current = null;
+    } else if (target === "deleteToggle" && !deleteOpen) {
+      deleteToggleRef.current?.focus();
+      restoreFocusRef.current = null;
+    } else if (target === "delete" && !deleting) {
+      deleteSubmitRef.current?.focus();
+      restoreFocusRef.current = null;
+    }
+  }, [editingName, passwordOpen, deleteOpen, deleting]);
+
+  useEffect(() => {
+    if (passwordOpen) currentPasswordRef.current?.focus();
+  }, [passwordOpen]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -157,6 +186,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
           : previous,
       );
       setNameDraft(savedName);
+      restoreFocusRef.current = "editName";
       setEditingName(false);
       setNameNotice("Display name updated.");
     } catch {
@@ -210,6 +240,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
+      restoreFocusRef.current = "password";
       setPasswordOpen(false);
       setPasswordNotice("Password updated. Other sessions have been signed out.");
     } catch (cause) {
@@ -259,6 +290,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
       setDeleteError("Type DELETE exactly to confirm account deletion.");
       return;
     }
+    restoreFocusRef.current = "delete";
     setDeleting(true);
     try {
       const response = await fetch("/api/account", {
@@ -299,8 +331,10 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
 
   if (state === "unavailable") {
     return (
-      <div className="dp-account-panel" role="alert">
-        <p className="dp-account-panel__copy">Account information is unavailable right now. Try again.</p>
+      <div className="dp-account-panel">
+        <div role="alert">
+          <p className="dp-account-panel__copy">Account information is unavailable right now. Try again.</p>
+        </div>
         <div className="dp-account-actions">
           <button
             type="button"
@@ -333,20 +367,26 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
 
   return (
     <div className="dp-account-panel" aria-labelledby={titleId}>
+      <div className="dp-account-head">
+      <h3 id={titleId} className="dp-account-section__title">
+        Account
+      </h3>
       <div className="dp-account-identity">
         <div className="dp-account-identity__text">
-          <h3 id={titleId} className="dp-account-identity__name">
+          <p className="dp-account-identity__name">
             {displayName || email || "Signed in"}
-          </h3>
+          </p>
           {email ? <p className="dp-account-identity__email">{email}</p> : null}
         </div>
         <div className="dp-account-identity__actions">
           {!editingName ? (
             <button
+              ref={editNameRef}
               type="button"
               className="dp-account-btn dp-account-btn--ghost"
               disabled={deleting}
               onClick={() => {
+                restoreFocusRef.current = null;
                 setEditingName(true);
                 setNameDraft(displayName);
                 setNameError("");
@@ -367,6 +407,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
             {signingOut ? "Signing out…" : "Sign out"}
           </button>
         </div>
+      </div>
       </div>
 
       {editingName ? (
@@ -399,6 +440,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
               className="dp-account-btn dp-account-btn--ghost"
               disabled={savingName}
               onClick={() => {
+                restoreFocusRef.current = "editName";
                 setEditingName(false);
                 setNameDraft(displayName);
                 setNameError("");
@@ -452,19 +494,21 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
       <section className="dp-account-section" aria-labelledby="dp-account-password-title">
         <div className="dp-account-section__head">
           <div>
-            <h4 id="dp-account-password-title" className="dp-account-section__title">
+            <h3 id="dp-account-password-title" className="dp-account-section__title">
               Password
-            </h4>
+            </h3>
             <p className="dp-account-section__copy">
               Changing your password signs out every other browser session.
             </p>
           </div>
           {!passwordOpen ? (
             <button
+              ref={passwordToggleRef}
               type="button"
               className="dp-account-btn dp-account-btn--ghost"
               disabled={deleting}
               onClick={() => {
+                restoreFocusRef.current = null;
                 setPasswordOpen(true);
                 setPasswordNotice("");
                 setPasswordError("");
@@ -481,6 +525,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
               Current password
             </label>
             <input
+              ref={currentPasswordRef}
               id="dp-account-current-password"
               type="password"
               autoComplete="current-password"
@@ -540,6 +585,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
                 className="dp-account-btn dp-account-btn--ghost"
                 disabled={savingPassword}
                 onClick={() => {
+                  restoreFocusRef.current = "password";
                   setPasswordOpen(false);
                   setCurrentPassword("");
                   setNewPassword("");
@@ -566,19 +612,21 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
       <section className="dp-account-danger" aria-labelledby="dp-account-danger-title">
         <div className="dp-account-danger__head">
           <div>
-            <h4 id="dp-account-danger-title" className="dp-account-danger__title">
+            <h3 id="dp-account-danger-title" className="dp-account-danger__title">
               Delete account
-            </h4>
+            </h3>
             <p className="dp-account-danger__copy">
               Permanently removes your account and sign-in. This cannot be undone.
             </p>
           </div>
           <button
+            ref={deleteToggleRef}
             type="button"
             className="dp-account-btn dp-account-btn--danger-ghost"
             aria-expanded={deleteOpen}
             disabled={deleting}
             onClick={() => {
+              restoreFocusRef.current = null;
               setDeleteOpen((open) => !open);
               setDeletePassword("");
               setDeleteConfirm("");
@@ -637,7 +685,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
               </p>
             ) : null}
             <div className="dp-account-inline-form">
-              <button type="submit" className="dp-account-btn dp-account-btn--danger" disabled={deleting}>
+              <button ref={deleteSubmitRef} type="submit" className="dp-account-btn dp-account-btn--danger" disabled={deleting}>
                 {deleting ? "Deleting…" : "Delete my account"}
               </button>
               <button
@@ -645,6 +693,7 @@ export function AccountPanel({ children }: { children?: ReactNode } = {}) {
                 className="dp-account-btn dp-account-btn--ghost"
                 disabled={deleting}
                 onClick={() => {
+                  restoreFocusRef.current = "deleteToggle";
                   setDeleteOpen(false);
                   setDeletePassword("");
                   setDeleteConfirm("");

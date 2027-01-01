@@ -35,7 +35,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.55rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.5rem 0.95rem;
   font-size: 0.85rem;
   font-weight: 600;
@@ -57,17 +57,17 @@
 
 .billing-btn--secondary {
   border: 1px solid rgb(var(--border));
-  background: transparent;
+  background: rgb(var(--surface-raised));
   color: rgb(var(--text));
 }
 
 .billing-btn--secondary:hover {
   border-color: rgb(var(--text-muted));
-  background: rgb(var(--text) / 0.05);
+  background: rgb(var(--border) / 0.55);
 }
 
 .billing-btn--ghost {
-  border: 1px solid rgb(var(--border));
+  border: 1px solid transparent;
   background: transparent;
   color: rgb(var(--text-secondary));
 }
@@ -104,7 +104,8 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgb(0 0 0 / 0.6);
+  background: rgb(10 9 8 / 0.72);
+  backdrop-filter: blur(4px);
 }
 
 .billing-modal {
@@ -139,8 +140,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid rgb(var(--border));
   border-radius: 0.45rem;
   background: transparent;
@@ -241,8 +242,9 @@
 
 .billing-plan__tier {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: rgb(var(--text-muted));
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgb(var(--text-secondary));
   white-space: nowrap;
 }
 
@@ -285,7 +287,7 @@
   gap: 0.1rem;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   line-height: 1.55;
   color: rgb(var(--text-secondary));
 }
@@ -401,6 +403,18 @@
 }
 
 @media (max-width: 640px) {
+  /* Fact lines (renewal, usage, reset) wrap instead of forcing the scroll
+     column wider than the sheet on phones. */
+  .billing-plan__meta > span {
+    white-space: normal;
+  }
+
+  /* Keep "Resets 00:00 UTC" as one unit so the clock time never strands
+     alone on a second line. */
+  .billing-plan__meta-reset {
+    white-space: nowrap;
+  }
+
   .billing-plan__actions {
     flex-direction: column;
     align-items: stretch;
