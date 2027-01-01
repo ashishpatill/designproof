@@ -292,6 +292,38 @@ export function ctaFor(
   return override ? { ...base, primary: override } : { ...base };
 }
 
+/**
+ * What a call to action can actually do on a page that is only a page.
+ *
+ * The closing band used to repeat the primary label as a button pointing at `#cta` — the band it
+ * was standing in. The visitor followed the hero's one promise twice and arrived nowhere. The fix
+ * starts by naming what the label asks for, because the three answers need three different endings:
+ *
+ * - `ask`: a conversation. Launched by a brief with a conversation goal (`leads`, `demos`), or by
+ *   copy that asks for one ("Start a conversation", "Request a quote"). Only a form can carry it,
+ *   so the band renders one — with an explicit statement that a specimen sends nothing.
+ * - `buy`: a purchase. Launched by the `sales` goal or by copy that names a transaction ("Order
+ *   yours"). No page takes a payment without a checkout, so the band offers the one honest link
+ *   it has: the detail on the thing being sold.
+ * - `view`: the label names an artifact the page itself carries ("Open the press sheet", "See the
+ *   session", "Open the workspace"). The band links to the section that carries it.
+ */
+export type CtaIntent = "ask" | "buy" | "view";
+
+const BUY_WORDS = /\b(order|buy|checkout|purchase|subscribe|pricing|plans?|trial|sign\s?up|get started)\b/i;
+const ASK_WORDS = /\b(book|call|talk|conversation|quote|contact|request|walkthrough|consult|audit|enquir|inquir|meeting)\b/i;
+
+export function ctaIntent(goal: DesignBrief["businessGoal"], label: string): CtaIntent {
+  // The brief's stated goal outranks the wording: a demos brief whose copy was overridden still
+  // means to start a conversation, and a sales brief still means to sell.
+  if (goal === "leads" || goal === "demos") return "ask";
+  if (goal === "sales") return "buy";
+  const words = label.trim();
+  if (BUY_WORDS.test(words)) return "buy";
+  if (ASK_WORDS.test(words)) return "ask";
+  return "view";
+}
+
 /** Section eyebrows read like an index of an argument, not like decoration. */
 export function eyebrows(brief: DesignBrief): Record<string, string> {
   const proof =
