@@ -2334,6 +2334,22 @@ ${surfaceRules()}
 .ds-nav-links{display:flex;gap:var(--s-md);margin-left:auto;font-size:var(--t-bodySmall-size);color:var(--c-ink-secondary)}
 .ds-nav-links a:hover{color:var(--c-ink)}
 .ds-nav .ds-btn{margin-left:var(--s-md)}
+/* Mobile navigation disclosure: below 820px the inline section links hide, so the header keeps
+   the same links in a native <details> menu. It needs no script to open, keeps a 44px toggle
+   and 44px rows, and sits right-aligned before the header CTA. */
+.ds-nav-menu{display:none;position:relative;margin-left:auto}
+.ds-nav-menu>summary{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-xs);min-height:2.75rem;padding:0 var(--s-sm);border:1px solid var(--c-border);border-radius:var(--r-md);font-size:var(--t-bodySmall-size);font-weight:600;letter-spacing:0;color:var(--c-ink);cursor:pointer;list-style:none;user-select:none}
+.ds-nav-menu>summary::-webkit-details-marker{display:none}
+.ds-nav-menu>summary::marker{content:""}
+.ds-nav-menu>summary::after{content:"";width:.4rem;height:.4rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-.12rem) rotate(45deg);transition:transform .18s ease}
+.ds-nav-menu[open]>summary{border-color:var(--c-border-strong)}
+.ds-nav-menu[open]>summary::after{transform:translateY(.1rem) rotate(-135deg)}
+.ds-nav-menu-panel{position:absolute;top:calc(100% + var(--s-2xs));right:0;z-index:var(--z-overlay);display:grid;min-width:min(15rem,calc(100vw - (var(--gutter) * 2)));max-width:calc(100vw - (var(--gutter) * 2));max-height:calc(100dvh - 6rem);overflow-y:auto;padding:var(--s-3xs);background:var(--c-paper-raised);border:1px solid var(--c-border);border-radius:var(--r-md);box-shadow:0 1rem 2rem -1.25rem color-mix(in oklab,var(--c-ink) 45%,transparent)}
+.ds-nav-menu-panel a{display:flex;align-items:center;min-height:2.75rem;padding:0 var(--s-sm);border-radius:var(--r-sm);font-size:var(--t-bodySmall-size);color:var(--c-ink);text-decoration:none}
+.ds-nav-menu-panel a:hover{background:var(--c-paper)}
+.ds-nav-menu-panel .ds-nav-menu-cta{justify-content:center;margin-top:var(--s-3xs);background:var(--c-accent);color:var(--c-accent-ink);font-weight:600;border-radius:var(--r-md)}
+.ds-nav-menu-panel .ds-nav-menu-cta:hover{background:var(--c-accent-hover);color:var(--c-accent-ink)}
+@media (prefers-reduced-motion:reduce){.ds-nav-menu>summary::after{transition:none}}
 
 /* Buttons */
 .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2xs);min-height:2.75rem;padding:0 var(--s-md);border-radius:var(--r-md);border:1px solid transparent;font-family:var(--f-body);font-size:var(--t-bodySmall-size);font-weight:600;letter-spacing:0;cursor:pointer}
@@ -4393,6 +4409,8 @@ body[data-atmosphere] .ds-nav,
 body[data-atmosphere] #main,
 body[data-atmosphere] .ds-footer,
 body[data-atmosphere] footer.ds-section{position:relative;z-index:1}
+/* The header carries the mobile menu panel, so it must paint above any content layer it overlaps. */
+body[data-atmosphere] .ds-nav{z-index:2}
 /* Glass shell — at most one frosted language; solid fallback if backdrop unsupported. */
 .ds-glass-panel{
   background:linear-gradient(180deg,color-mix(in srgb,#fff 8%,transparent),color-mix(in srgb,#fff 2%,transparent));
@@ -4638,6 +4656,8 @@ textarea.ds-lead-input{min-height:6rem;resize:vertical}
   .ds-index-row p{grid-column:2}
   .ds-index-mark{display:none}
   .ds-nav-links{display:none}
+  .ds-nav-menu{display:block}
+  .ds-nav-inner-has-menu>.ds-btn{display:none}
   .ds-app-grid{grid-template-columns:1fr!important}
   .ds-app-side{border-right:0;border-bottom:1px solid var(--c-border)}
   .ds-app-nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}
