@@ -142,6 +142,21 @@ describe("SaaS template says each thing once", () => {
     expect(fold.split(`>${lead}<`).length - 1).toBeLessThanOrEqual(2);
     expect(fold).toContain('class="ds-draw"');
   });
+
+  it("highlights the lead capability in the rail and prints a scale that matches its bars", () => {
+    const { previewHtml } = designFromFeatures(SHOWCASE_BRIEFS.saas!);
+    const fold = previewHtml.match(/<svg[^>]*data-figure="queue-console"[\s\S]*?<\/svg>/)?.[0] ?? "";
+    const lead = SHOWCASE_BRIEFS.saas!.features[0]!.name;
+    // The live rail row and the bold panel heading are the same capability.
+    expect(fold.match(/font-weight="600">([^<]+)</)?.[1]).toBe(lead);
+    expect(fold).toContain(">SCORE<");
+    const scores = [...fold.matchAll(/x="667\.2"[^>]*>(\d+)</g)].map((m) => Number(m[1]));
+    const bars = [...fold.matchAll(/<rect x="259\.2"[^>]*width="([\d.]+)" height="10"/g)].map((m) => Number(m[1]));
+    expect(scores.length).toBe(8);
+    expect(bars.length).toBe(8);
+    for (let i = 1; i < scores.length; i += 1) expect(scores[i]!).toBeLessThan(scores[i - 1]!);
+    for (let i = 0; i < scores.length; i += 1) expect(bars[i]! / scores[i]!).toBeCloseTo(3.44, 1);
+  });
 });
 
 describe("SaaS template on the Studio and plugin path", () => {

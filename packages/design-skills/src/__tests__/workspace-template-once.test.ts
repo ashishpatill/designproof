@@ -135,6 +135,18 @@ describe("Workspace template says each thing once", () => {
     }
   });
 
+  it("keeps the live rail row on the panel heading and scores the bars in rank order", () => {
+    for (const brief of briefs) {
+      const { previewHtml } = designFromFeatures(brief);
+      const fold = previewHtml.match(/<svg[^>]*data-figure="queue-console"[\s\S]*?<\/svg>/)?.[0] ?? "";
+      expect(fold.match(/font-weight="600">([^<]+)</)?.[1], brief.productName).toBe(brief.features[0]!.name);
+      expect(fold).toContain(">SCORE<");
+      const scores = [...fold.matchAll(/x="667\.2"[^>]*>(\d+)</g)].map((m) => Number(m[1]));
+      expect(scores.length, brief.productName).toBe(8);
+      for (let i = 1; i < scores.length; i += 1) expect(scores[i]!, brief.productName).toBeLessThan(scores[i - 1]!);
+    }
+  });
+
   it("fills the working surface with counts of its own rows, not names, ages, or stock filters", () => {
     for (const brief of briefs) {
       const { spec, previewHtml } = designFromFeatures(brief);
