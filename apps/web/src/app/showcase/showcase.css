@@ -356,37 +356,110 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.1rem;
   margin: 0;
-  padding: 0.45rem 0.75rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
   background: rgb(24 22 20);
   border-left: 1px solid rgb(var(--border) / 0.55);
   border-right: 1px solid rgb(var(--border) / 0.55);
 }
 
+/* Buttons carry the hit area; the dot itself is drawn on ::before. */
 .sx-anthology-dots button {
-  width: 0.45rem;
-  height: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgb(243 237 228 / 0.28);
+  background: transparent;
   cursor: pointer;
 }
 
-.sx-anthology-dots button.is-active {
+.sx-anthology-dots button::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgb(243 237 228 / 0.45);
+  transition: background 140ms ease, width 140ms ease;
+}
+
+.sx-anthology-dots button:hover::before,
+.sx-anthology-dots button:focus-visible::before {
+  background: rgb(243 237 228 / 0.75);
+}
+
+.sx-anthology-dots button.is-active::before {
   background: rgb(var(--accent));
   width: 0.85rem;
 }
 
 .sx-anthology-dots em {
   margin-left: auto;
+  padding-left: 0.5rem;
   font-family: var(--font-mono), monospace;
   font-size: 0.65rem;
   font-style: normal;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgb(243 237 228 / 0.55);
+}
+
+.sx-anthology-pager {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  background: rgb(24 22 20);
+  border-left: 1px solid rgb(var(--border) / 0.55);
+  border-right: 1px solid rgb(var(--border) / 0.55);
+}
+
+.sx-pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid rgb(var(--border) / 0.7);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: rgb(243 237 228 / 0.92);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.sx-pager-btn:hover,
+.sx-pager-btn:focus-visible {
+  border-color: rgb(var(--accent));
+  background: rgb(var(--surface) / 0.45);
+}
+
+.sx-pager-count {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgb(243 237 228 / 0.6);
+}
+
+/* Touch screens swap the dense dot row for a two-button pager. */
+@media (max-width: 720px), (pointer: coarse) {
+  .sx-anthology-dots {
+    display: none;
+  }
+  .sx-anthology-pager {
+    display: flex;
+  }
 }
 
 .sx-stage-reel .sx-plate {

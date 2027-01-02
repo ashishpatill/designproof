@@ -68,6 +68,29 @@ export function ShowcaseAnthologyReel({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [inView, setInView] = useState(true);
   const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const holdRef = useRef<number | null>(null);
+
+  // Manual navigation holds the tour so a picked specimen is not auto-advanced away.
+  const pick = (next: number) => {
+    const len = sequence.length;
+    if (!len) return;
+    setIdx(((next % len) + len) % len);
+    setHeld(true);
+    if (holdRef.current) window.clearTimeout(holdRef.current);
+    holdRef.current = window.setTimeout(() => {
+      holdRef.current = null;
+      setHeld(false);
+    }, Math.max(dwellMs * 2, 9000));
+  };
+
+  useEffect(
+    () => () => {
+      if (holdRef.current) window.clearTimeout(holdRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -87,12 +110,12 @@ export function ShowcaseAnthologyReel({
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || sequence.length < 2 || !inView || hovering) return;
+    if (reducedMotion || sequence.length < 2 || !inView || hovering || focused || held) return;
     const timer = window.setInterval(() => {
       setIdx((i) => (i + 1) % sequence.length);
     }, dwellMs);
     return () => window.clearInterval(timer);
-  }, [reducedMotion, sequence.length, dwellMs, inView, hovering]);
+  }, [reducedMotion, sequence.length, dwellMs, inView, hovering, focused, held]);
 
   // Warm the next slide’s HTML into HTTP cache while the current one dwells.
   useEffect(() => {
@@ -118,9 +141,13 @@ export function ShowcaseAnthologyReel({
       className="sx-anthology"
       data-testid="showcase-anthology"
       data-slide={slide.key}
-      data-playing={!reducedMotion && inView && !hovering ? "true" : "false"}
+      data-playing={!reducedMotion && inView && !hovering && !focused && !held ? "true" : "false"}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
     >
       <div className="sx-featured-label">
         <span>Across specimens</span>
@@ -149,7 +176,7 @@ export function ShowcaseAnthologyReel({
           </Link>
         </div>
       </div>
-      <div className="sx-anthology-dots" aria-label="Specimen tour">
+      <div className="sx-anthology-dots" role="group" aria-label="Specimen tour">
         {sequence.map((s, i) => (
           <button
             key={s.key}
@@ -158,12 +185,33 @@ export function ShowcaseAnthologyReel({
             title={s.label}
             aria-label={`Show ${s.label}`}
             aria-current={i === idx ? "true" : undefined}
-            onClick={() => setIdx(i)}
+            onClick={() => pick(i)}
           />
         ))}
         <em aria-hidden="true">
           {slide.index} · of {String(totalCount).padStart(2, "0")}
         </em>
+      </div>
+      <div className="sx-anthology-pager" role="group" aria-label="Specimen pager">
+        <button
+          type="button"
+          className="sx-pager-btn"
+          aria-label="Previous specimen"
+          onClick={() => pick(idx - 1)}
+        >
+          <span aria-hidden="true">←</span> Prev
+        </button>
+        <span className="sx-pager-count">
+          {String(idx + 1).padStart(2, "0")} / {String(sequence.length).padStart(2, "0")}
+        </span>
+        <button
+          type="button"
+          className="sx-pager-btn"
+          aria-label="Next specimen"
+          onClick={() => pick(idx + 1)}
+        >
+          Next <span aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   );
