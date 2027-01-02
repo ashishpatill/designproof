@@ -2590,22 +2590,34 @@ export function queueConsole(
   features: Block[],
   seed: string,
   role: FigureRole = "band",
-  /** `numbers: false` drops the rank deltas and row ages, which no brief supplies. */
+  /** `numbers: false` drops the rail rank deltas and non-`once` row ages, which no brief supplies. */
   opts: { once?: boolean; heading?: string; numbers?: boolean } = {},
 ): string {
   const items = features.slice(0, 6);
   const numbers = opts.numbers !== false;
+  const once = opts.once === true;
   const W = role === "band" ? 1440 : role === "column" ? 720 : 920;
   const H = role === "band" ? 760 : role === "column" ? 640 : 540;
   const r = rng(`${seed}:queue`);
   const pad = W * 0.04;
   const parts: string[] = [];
   const railW = W * 0.22;
+  const rowCount = Array.from({ length: 8 }, (_, i) => i).filter((i) => pad + 88 + i * 52 <= H - pad - 40).length;
+  // One number per row, already in rank order, so each bar's length matches the score beside it.
+  const scores: number[] = [];
+  if (once) {
+    let score = 78 + Math.floor(r() * 17);
+    for (let i = 0; i < rowCount; i += 1) {
+      scores.push(score);
+      score -= 3 + Math.floor(r() * 8);
+    }
+  }
   parts.push(box(pad, pad, railW, H - pad * 2, { r: 0, fill: "var(--c-paper-raised)", stroke: LINE }));
   parts.push(text("PRIORITY", pad + 16, pad + 28, { size: FIG_MONO_PX, fill: QUIET, mono: true, track: 1 }));
   items.forEach((b, i) => {
     const y = pad + 56 + i * 44;
-    const lead = i === 1;
+    // The first row is live to match the lead chip above and the panel heading.
+    const lead = i === 0;
     if (lead) parts.push(box(pad + 8, y - 18, railW - 16, 36, { r: 4, fill: ACCENT_FIELD, stroke: "var(--c-accent-border)" }));
     parts.push(
       text(String(i + 1).padStart(2, "0"), pad + 16, y, {
@@ -2616,7 +2628,7 @@ export function queueConsole(
     );
     parts.push(text(b.title, pad + 48, y, { size: 13, fill: INK, weight: lead ? 600 : 500 }));
     if (numbers) {
-      const delta = lead ? "+3" : r() > 0.5 ? "−1" : "0";
+      const delta = lead ? "+3" : r() > 0.5 ? "−1" : "–";
       parts.push(
         text(delta, pad + railW - 20, y, {
           size: FIG_MONO_PX,
@@ -2632,6 +2644,18 @@ export function queueConsole(
   parts.push(box(mainX, pad, mainW, H - pad * 2, { r: 0, fill: PAPER, stroke: LINE }));
   parts.push(text(clip(productName, 24), mainX + 20, pad + 28, { size: FIG_MONO_PX, fill: QUIET, mono: true, track: 0.8 }));
   parts.push(text(clip(opts.heading ?? "Operator console", 40), mainX + 20, pad + 56, { size: 18, fill: INK, weight: 600 }));
+  if (once) {
+    // The score column reads as a scale, not an unexplained suffix beside each bar.
+    parts.push(
+      text("SCORE", mainX + mainW - 24, pad + 28, {
+        size: FIG_MONO_PX,
+        fill: QUIET,
+        mono: true,
+        anchor: "end",
+        track: 0.8,
+      }),
+    );
+  }
   if (opts.once) {
     // The ranked rows draw in under the heading: one line of motion, the order being set.
     parts.push(
@@ -2642,34 +2666,41 @@ export function queueConsole(
    * `once`: capability names appear in the rail only. Cycling the list to fill eight rows drew
    * the first three names twice in the same panel.
    */
-  for (let i = 0; i < 8; i += 1) {
+  for (let i = 0; i < rowCount; i += 1) {
     const y = pad + 88 + i * 52;
-    if (y > H - pad - 40) break;
     const feat = items[i % Math.max(1, items.length)]!;
     parts.push(rule(mainX + 16, y - 12, mainX + mainW - 16, y - 12));
-    if (opts.once) {
+    if (once) {
       // The rail already names every capability. The panel is the lead one's queue, drawn as
-      // ranked rows rather than the same names printed a second time.
+      // ranked score rows rather than the same names printed a second time.
+      const score = scores[i] ?? 40;
       parts.push(text(String(i + 1).padStart(2, "0"), mainX + 20, y + 8, { size: FIG_MONO_PX, fill: i === 0 ? ACCENT : QUIET, mono: true }));
-      const barW = (mainW - 140) * (0.3 + r() * 0.55);
+      const barW = (mainW - 140) * (score / 100);
       parts.push(box(mainX + 52, y - 1, barW, 10, { r: 3, fill: i === 0 ? ACCENT_FIELD : "var(--c-paper-raised)", stroke: LINE }));
-      parts.push(box(mainX + 52, y + 18, barW * 0.6, 6, { r: 3, fill: "var(--c-paper-raised)" }));
+      parts.push(
+        text(String(score), mainX + mainW - 24, y + 8, {
+          size: FIG_MONO_PX,
+          fill: i === 0 ? ACCENT : QUIET,
+          mono: true,
+          anchor: "end",
+        }),
+      );
     } else {
       parts.push(text(clip(feat.title, 28), mainX + 20, y + 8, { size: 13, fill: INK, weight: 600 }));
       const sub = wrap(feat.body || feat.title, Math.max(20, Math.round(mainW / 10)), 2);
       sub.forEach((ln, j) => {
         parts.push(text(ln, mainX + 20, y + 28 + j * 16, { size: FIG_MONO_PX, fill: BODY }));
       });
-    }
-    if (numbers) {
-      parts.push(
-        text(`${40 + Math.floor(r() * 55)}m`, mainX + mainW - 24, y + 8, {
-          size: FIG_MONO_PX,
-          fill: QUIET,
-          mono: true,
-          anchor: "end",
-        }),
-      );
+      if (numbers) {
+        parts.push(
+          text(`${40 + Math.floor(r() * 55)}m`, mainX + mainW - 24, y + 8, {
+            size: FIG_MONO_PX,
+            fill: QUIET,
+            mono: true,
+            anchor: "end",
+          }),
+        );
+      }
     }
   }
   return frame(parts.join(""), {
@@ -3561,7 +3592,7 @@ export function planFigures(input: {
           ? queueConsole(input.productName, input.features, seed, role, {
               once: true,
               heading: input.features[0]?.title,
-              // Workspace: no made-up rank changes or minutes beside the rows.
+              // The queue's own 0–100 score column stays; rank deltas and minutes are dropped.
               numbers: input.siteKind !== "dashboard-webapp",
             })
           : queueConsole(input.productName, input.features, seed, role);
