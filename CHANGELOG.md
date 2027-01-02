@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — Iteration 3: mobile navigation disclosure for all 18 templates
+
+- **Templates:** every generated page now collapses its header links below 820px into a native `<details>` "Menu" disclosure: a 44px toggle and 44px rows, the primary CTA folded into the panel, and the header-level CTA hidden whenever the menu exists so 320–390px viewports no longer overflow. The panel closes on link choice, outside click and Escape (returning focus to the toggle), and suppresses the marker transition under `prefers-reduced-motion`.
+- **Stacking:** under `body[data-atmosphere]` the header now paints at `z-index:2` (above `#main`'s 1), so the open menu stays hit-testable over atmospheric content layers.
+- **Verification:** Playwright probe 18/18 templates at 390×844 (menu visible, inline links and header CTA hidden, panel fits, rows ≥44px, Escape/outside/link close, focus restored) and desktop restored; `pnpm test` 131 files / 1309 passed / 3 skipped; `pnpm -F @designproof/schema build`; `pnpm -F @designproof/web typecheck`; `pnpm typecheck`; `pnpm docs:check` (79 entries, 569 links, 117 anchors); `pnpm eval:gate` and phases 2–5 pass; `pnpm dogfood:web` 0 findings; `pnpm eye:shell` 14/14 samples ≥4.5:1.
+
 ## 2027-01-01 — Iteration 2: auth/account, billing/paywall & whole-app UX polish
 
 - **Auth & account:** unconfigured auth builds answer `GET get-session` with `200 null` (other paths and POSTs stay `503`), so signed-out and local pages no longer log a guaranteed auth error; account inline editors now restore keyboard focus to their trigger after save/cancel (and focus the current-password field when the password form opens), account-panel headings were normalized to one section level, the unavailable alert no longer wraps action buttons, and the auth card shows a mobile brand link and omits the duplicate recipient block once a notice is shown.
