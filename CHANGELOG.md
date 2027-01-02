@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — Iteration 4: queue console rail, heading and score bars agree
+
+- **Queue console (SaaS and dashboard previews):** the live rail row is now the first capability — the same one the panel heading names — instead of highlighting the second capability. In `once` mode the panel drops the unlabeled skeleton bar pairs and the repeated capability names, and draws one bar per row from a descending 0–100 score printed under a `SCORE` column header, so each bar's length matches the number beside it. A zero rank delta in the rail renders as an en dash rather than a stray `0`.
+- **Tests:** new checks in `saas-template-once.test.ts` and `workspace-template-once.test.ts` pin the rail highlight to the panel heading, require the `SCORE` column with eight strictly descending values, and verify bar widths track the printed scores.
+- **Verification:** `pnpm test` 131 files passed, 1 skipped (1311 passed, 3 skipped); `pnpm -F @designproof/schema build`; `pnpm -F @designproof/web typecheck`; `pnpm typecheck`; `pnpm docs:check` (79 entries, 569 links, 117 anchors); `pnpm eval:gate` and phases 2–5 pass; `pnpm dogfood:web` 0 findings; `pnpm eye:shell` 14/14 samples ≥4.5:1; Playwright screenshots of the SaaS and dashboard previews at 1440×900 visually confirmed the rail highlight, `SCORE` column and descending bars.
+
 ## 2027-01-02 — Iteration 3: mobile navigation disclosure for all 18 templates
 
 - **Templates:** every generated page now collapses its header links below 820px into a native `<details>` "Menu" disclosure: a 44px toggle and 44px rows, the primary CTA folded into the panel, and the header-level CTA hidden whenever the menu exists so 320–390px viewports no longer overflow. The panel closes on link choice, outside click and Escape (returning focus to the toggle), and suppresses the marker transition under `prefers-reduced-motion`.
