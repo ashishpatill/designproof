@@ -29,7 +29,9 @@ describe("FAQ disclosures", () => {
 
       const details = html.match(/<details class="ds-faq-item" open>/g) ?? [];
       expect(details.length).toBe(faqBlocks.length);
-      expect((html.match(/<\/details>/g) ?? []).length).toBe(faqBlocks.length);
+      // The header carries its own native `<details>` disclosure for mobile navigation.
+      const navDisclosures = (html.match(/<details class="ds-nav-menu">/g) ?? []).length;
+      expect((html.match(/<\/details>/g) ?? []).length).toBe(faqBlocks.length + navDisclosures);
 
       const summaries = html.match(
         /<summary class="ds-faq-q">\s*<h3>([^<]*)<\/h3>\s*<span class="ds-faq-toggle" aria-hidden="true">\+<\/span>\s*<\/summary>/g,
