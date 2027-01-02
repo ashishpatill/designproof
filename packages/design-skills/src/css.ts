@@ -4662,6 +4662,12 @@ textarea.ds-lead-input{min-height:6rem;resize:vertical}
   .ds-app-side{border-right:0;border-bottom:1px solid var(--c-border)}
   .ds-app-nav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}
   .ds-footer-grid{grid-template-columns:1fr}
+  /* Touch floor: a phone link is a 44px row, not a 22px line of text. The footer columns and the
+     header wordmark get the same height as the nav disclosure, and the link gap collapses because
+     the rows carry their own height now. */
+  .ds-footer-col:not(.ds-footer-brand){gap:0}
+  .ds-footer-col a,.ds-footer-base a{display:flex;align-items:center;min-height:2.75rem}
+  .ds-wordmark{display:inline-flex;align-items:center;min-height:2.75rem;min-width:2.75rem}
   .ds-matrix thead{display:none}
   .ds-matrix tbody th,.ds-matrix td{display:block;width:auto;padding-block:var(--s-3xs)}
   .ds-matrix tbody tr{display:block;padding-block:var(--s-xs);border-bottom:1px solid var(--surface-border)}
@@ -4670,6 +4676,7 @@ textarea.ds-lead-input{min-height:6rem;resize:vertical}
      squeezes a control past the edge. */
   .ds-faq{grid-template-columns:minmax(0,1fr);row-gap:var(--s-sm)}
   .ds-faq-item{min-width:0}
+  .ds-faq-item summary.ds-faq-q{min-height:2.75rem;align-items:center}
   .ds-faq-item summary.ds-faq-q h3{min-width:0;max-width:100%;overflow-wrap:anywhere}
   .ds-workflow-stage{grid-template-columns:minmax(0,1fr)!important}
   .ds-proof-head,.ds-app{grid-template-columns:minmax(0,1fr);min-width:0}
