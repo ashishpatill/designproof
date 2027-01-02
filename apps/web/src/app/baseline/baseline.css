@@ -228,6 +228,9 @@ main,
   z-index: 30;
   border-bottom: 1px solid var(--bl-line);
   background: rgba(231, 239, 233, 0.98);
+  /* Clip the horizontal kit strip: its scroll width otherwise leaks into the
+     document on mobile and adds a 31px page gutter. */
+  overflow: hidden;
 }
 
 .bl-live-rail-inner {
