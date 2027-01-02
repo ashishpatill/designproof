@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — Iteration 6: mobile touch floor for footer, wordmark and FAQ rows
+
+- **Touch targets (all 18 templates):** below 820px every footer column link and the header wordmark are 44px rows instead of 21–34px lines of text, footer column link gaps collapse because the rows now carry their own height, and each FAQ `<summary>` clears 44px (previously 27–39px) with centered alignment. The rules live inside the existing `@media (max-width:820px)` block so desktop layout is untouched.
+- **Tests:** new `mobile-touch-targets.test.ts` (19 tests) requires the three mobile rules in every template's pruned CSS and asserts they sit inside the 820px query.
+- **Verification:** Playwright sweep at 390×844 with reduced motion confirms all 18 templates keep 0 horizontal overflow, footer link rows ≥44px, wordmark 44px, FAQ summaries ≥44px, header height 65–66px; footer screenshot on mobile reads clean. `pnpm test` 134 files passed, 1 skipped (1338 passed, 3 skipped); `pnpm -F @designproof/schema build`; `pnpm -F @designproof/web typecheck`; `pnpm typecheck`; `pnpm docs:check`; `pnpm eval:gate` and `pnpm eval:gate:phase3` pass.
+
 ## 2027-01-02 — Iteration 5: pinned specimen surfaces speak in product voice
 
 - **Specimen voice (`/crease`, `/baseline`):** internal design-spec annotations on the two pinned specimen surfaces were rewritten into matchday editorial copy. `Format lens` is now `Match format` with complete best-of-three/best-of-five hints; `Glance spine` / `Inverted pyramid…` becomes `The match, as it happens`; the `Nested stack first…` hero lede reads `Sets, games, and every point in play — with break chances and hold streaks one tap away.`; section deks, the rankings surface line, the notebook dek, footer line and baseline metadata now describe the sport rather than the layout. In Crease, `Overs 11–40 · fielding restrictions` replaces `bowling Powerplay done`, and the hero line names the death overs. The `NestedScore` component and screen-reader score caption drop the spec term.
