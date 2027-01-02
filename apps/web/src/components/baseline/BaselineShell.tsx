@@ -119,7 +119,7 @@ export function BaselineShell({ children }: { children: ReactNode }) {
       <footer className="bl-footer">
         <div className="bl-footer-brand">
           <span className="bl-brand-mark">BASELINE</span>
-          <span>Sets, games, points — stacked</span>
+          <span>Every point, on the record</span>
         </div>
         <nav aria-label="Footer" className="bl-footer-dirs">
           <div className="bl-footer-col">

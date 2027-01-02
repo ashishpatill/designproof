@@ -161,7 +161,7 @@ export const LIVE_MATCHES: LiveMatch[] = [
     nonStriker: "Rahul 28* (31)",
     bowler: "Hazlewood 8-0-41-1",
     latency: "live",
-    powerplay: "Middle overs · bowling Powerplay done",
+    powerplay: "Overs 11–40 · fielding restrictions",
   },
   {
     id: "eng-sa-t20",

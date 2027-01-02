@@ -182,7 +182,7 @@ function HomeMain() {
           </h1>
           <p className="cr-lede">
             {FEATURED.teamA.name} {FEATURED.teamA.score} ({FEATURED.teamA.overs}) need 73 from 70
-            against {FEATURED.teamB.name}. The middle overs decide who owns the afternoon.
+            against {FEATURED.teamB.name}. The death overs decide who owns the afternoon.
           </p>
           <div className="cr-hero-actions">
             <Link className="cr-btn cr-btn-primary" href="/crease/live">
@@ -206,7 +206,7 @@ function HomeMain() {
             Today’s board
           </h2>
           <p className="cr-section-dek">
-            Status first, score second, situation third — then open Live for the full spine.
+            Live score, the equation in front of the batters, and the over in progress — open any match for the full board.
           </p>
         </div>
         <MatchList matches={LIVE_MATCHES.filter((m) => m.status === "live")} />
@@ -264,11 +264,11 @@ function LiveMain() {
       <div className="cr-section-head" data-reveal>
         <p className="cr-eyebrow">Live match</p>
         <h1 id="live-title" className="cr-h2">
-          Glance spine
+          The match, as it happens
         </h1>
         <p className="cr-section-dek">
-          Inverted pyramid for second-screen glances — layout-stable scores, situation, this-over
-          trail. Format lens changes secondary facts; Test keeps session language.
+          Score first, then the equation in front of the batters, then the ball just bowled. Test
+          matches keep their session-by-session rhythm.
         </p>
       </div>
       <LiveMatchBoard />
@@ -278,8 +278,7 @@ function LiveMain() {
           <p className="cr-eyebrow">Ball-by-ball</p>
           <h2 className="cr-h3">Commentary strip</h2>
           <p className="cr-section-dek">
-            Sit-with depth under the glance fold — over.ball markers, not a wall of undifferentiated
-            text.
+            Every delivery, one line each, tagged with the over it came in.
           </p>
         </div>
         <ol className="cr-commentary-list">
@@ -304,8 +303,8 @@ function ScorecardMain() {
           Full board — India innings
         </h1>
         <p className="cr-section-dek">
-          After-play depth one tap from Live. Tabular numerals; partnership and bowling spells
-          without layout jitter.
+          The full India innings — batting, bowling, partnerships and the fall of wickets, a tap
+          away from Live.
         </p>
         <p className="cr-lede cr-mono">
           {FEATURED.teamA.name} {FEATURED.teamA.score} ({FEATURED.teamA.overs}) · need 73 from 70
@@ -396,7 +395,7 @@ function SeriesMain() {
         <h1 id="series-title" className="cr-h2">
           What’s on the calendar
         </h1>
-        <p className="cr-section-dek">Competition arc first — fixtures as chapters, not a dump.</p>
+        <p className="cr-section-dek">The competitions in view, when each one runs, and what is at stake.</p>
       </div>
       <ul className="cr-series-list">
         {SERIES.map((s) => (
@@ -411,7 +410,7 @@ function SeriesMain() {
       <div className="cr-section-head" data-reveal style={{ marginTop: "2.5rem" }}>
         <p className="cr-eyebrow">Points table</p>
         <h2 className="cr-h3">Asia Cup warm-up · group lean</h2>
-        <p className="cr-section-dek">Stakes next to the live view — NRR when points tie.</p>
+        <p className="cr-section-dek">Where the group stands — net run rate breaks a tie on points.</p>
       </div>
       <table className="cr-rank-table" data-reveal>
         <caption className="sr-only">Points table</caption>
@@ -456,7 +455,7 @@ function RankingsMain() {
           Who sits where
         </h1>
         <p className="cr-section-dek">
-          Dual axis — team vs player, then format lens. Test, ODI, and T20 are different tables.
+          Teams and players, across Test, ODI and T20 — each format keeps its own table.
         </p>
       </div>
       <RankingsDesk
@@ -483,8 +482,7 @@ function NotebookMain() {
           Written for people who watch the whole over
         </h1>
         <p className="cr-section-dek">
-          Sit-with reading — separated from glance-live chrome. Technique, tempo, grounds, before
-          play.
+          Longer reads on technique, tempo, grounds and the hour before play.
         </p>
       </div>
       <article className="cr-feature-story" data-reveal>
@@ -528,7 +526,7 @@ function FixturesMain() {
           When the next ball is due
         </h1>
         <p className="cr-section-dek">
-          Before-play mode — schedule as chapters with format and venue, not a flat dump.
+          Who plays whom, when, where and in which format — the next ball, on the calendar.
         </p>
       </div>
       <ul className="cr-fixture-list">
@@ -567,7 +565,7 @@ function TeamsMain() {
           Boards on tour
         </h1>
         <p className="cr-section-dek">
-          Category sites treat teams as hubs — next fixture, form, and a path into Live.
+          Every team on tour — next fixture, current form, and a way into the live match.
         </p>
       </div>
       <div className="cr-card-grid">
@@ -597,7 +595,7 @@ function PlayersMain() {
           Who owns this contest
         </h1>
         <p className="cr-section-dek">
-          Strike pair and bowler identity from the spine, expanded into people you can follow.
+          The batters at the crease, the bowler in hand, and the players shaping every contest.
         </p>
       </div>
       <div className="cr-card-grid">
@@ -626,7 +624,7 @@ function StatsMain() {
           Numbers that survived the over
         </h1>
         <p className="cr-section-dek">
-          After-play archive — records index without burying the live spine elsewhere.
+          The marks that stood the test of time — and who is chasing them.
         </p>
       </div>
       <ul className="cr-record-list">

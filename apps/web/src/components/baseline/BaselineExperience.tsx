@@ -12,7 +12,7 @@ function SeriesMain() {
         <h1 id="series-title" className="bl-h2">
           What’s on the calendar
         </h1>
-        <p className="bl-section-dek">Competition arc first — draws as chapters, not a dump.</p>
+        <p className="bl-section-dek">The tournaments in view, when each one runs, and what is at stake.</p>
       </div>
       <ul className="bl-series-list">
         {TOURNAMENTS.map((s) => (
@@ -36,7 +36,7 @@ function NotebookMain() {
           Written for people who watch the whole game
         </h1>
         <p className="bl-section-dek">
-          Sit-with reading — separated from glance-live chrome. Technique, tempo, surfaces.
+          Longer reads on technique, tempo and the surfaces the tour turns on.
         </p>
       </div>
       <article className="bl-feature-story" data-reveal>

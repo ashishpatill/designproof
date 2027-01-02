@@ -20,7 +20,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   title: "BASELINE — Tennis, set by set",
   description:
-    "Sets, games, and points stacked with server and pressure flags. A tennis destination built for glance-live court boards.",
+    "Live tennis, set by set — sets, games and points, with serve and pressure flags on every court board.",
 };
 
 export default function BaselineLayout({ children }: { children: React.ReactNode }) {

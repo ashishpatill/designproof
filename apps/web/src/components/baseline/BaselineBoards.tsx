@@ -47,7 +47,7 @@ function NestedScore({ match }: { match: LiveMatch }) {
   return (
     <table className="bl-score" data-spine data-tb={liveTb ? "1" : undefined}>
       <caption className="sr-only">
-        Nested score — sets, games, and points
+        Score — sets, games, and points
         {liveTb ? ", tie-break in progress" : ""}
         {match.playerA.serving
           ? `, ${match.playerA.name} on serve`
@@ -244,9 +244,9 @@ function CourtTheater({
       {onLens ? (
         <div className="bl-theater__format" role="group" aria-labelledby={formatGroupId}>
           <span className="bl-theater__format-label" id={formatGroupId}>
-            Format lens
+            Match format
           </span>
-          <div className="bl-tabs bl-tabs--inline" role="radiogroup" aria-label="Match format lens">
+          <div className="bl-tabs bl-tabs--inline" role="radiogroup" aria-label="Match format">
             {(
               [
                 ["BO3", "Best of 3"],
@@ -267,8 +267,8 @@ function CourtTheater({
           </div>
           <p className="bl-theater__format-hint">
             {lens === "BO3"
-              ? "Secondary rail: break chances and return games under pressure."
-              : "Secondary rail: set momentum and legs left — same score, different story."}
+              ? "Best of three: one break can swing the match. Keep an eye on break-point chances and pressure on return games."
+              : "Best of five: momentum and fresh legs matter. Keep an eye on hold streaks and who still has legs in the fifth."}
           </p>
         </div>
       ) : null}
@@ -427,8 +427,8 @@ function HomeMain() {
             One break point owns the third
           </h1>
           <p className="bl-lede">
-            Nested stack first — sets, games, the point you are in. Format lens changes what the
-            secondary rail argues about.
+            Sets, games, and every point in play — with break chances and hold streaks one tap
+            away.
           </p>
           <div className="bl-hero-actions">
             <Link className="bl-btn bl-btn-primary" href="/baseline/live">
@@ -451,7 +451,7 @@ function HomeMain() {
             Today’s board
           </h2>
           <p className="bl-section-dek">
-            Status, nested spine, set beads, point trail — then Live for the full theater.
+            What’s on today, the set-by-set score and the point trail — then Live for the full court.
           </p>
         </div>
         <MatchList lens={lens} />
@@ -492,8 +492,8 @@ function LiveMain() {
           Court theater
         </h1>
         <p className="bl-section-dek">
-          Serve ownership, pressure band, set beads, point trail. Flip the format lens — secondary
-          facts change; the nested score stays.
+          Serve ownership, break pressure, the set-by-set beads and the point trail. Switch
+          best-of-three to best-of-five — the scoreline stays put.
         </p>
       </div>
       <article
@@ -554,8 +554,7 @@ function ScorecardMain() {
           Set history — semi-final
         </h1>
         <p className="bl-section-dek">
-          After-play depth one tap from Live. Theater objects stay; set line expands without layout
-          jitter.
+          The set-by-set story and the point trail from the featured match — one tap from Live.
         </p>
         <div className="bl-hero-scorecard" aria-label="Live court theater">
           <CourtTheater match={FEATURED} lens={lens} onLens={setLens} compact />
@@ -610,7 +609,7 @@ function RankingsMain() {
         <h1 id="rankings-title" className="bl-h2">
           Who sits where
         </h1>
-        <p className="bl-section-dek">Surface lens required — hard, clay, and grass tell different stories.</p>
+        <p className="bl-section-dek">Hard, clay or grass — each surface tells a different story.</p>
       </div>
       <div className="bl-tabs" role="tablist" aria-label="Ranking surface">
         {(
