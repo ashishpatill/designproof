@@ -352,13 +352,26 @@ function cardMarkup(b: Block, i: number, opts: { lead?: boolean; wide?: boolean;
 
 function renderNav(section: SectionSpec): string {
   const ctaHref = section.navItems.some((n) => n.href === "#demo") ? "#demo" : "#cta";
+  const links = section.navItems.map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join("");
+  const cta = section.ctaLabel ? `<a class="ds-btn ds-btn-primary" href="${ctaHref}">${esc(section.ctaLabel)}</a>` : "";
+  const menuCta = section.ctaLabel ? `<a class="ds-btn ds-btn-primary ds-nav-menu-cta" href="${ctaHref}">${esc(section.ctaLabel)}</a>` : "";
+  const menu = section.navItems.length
+    ? `<details class="ds-nav-menu">
+        <summary>Menu</summary>
+        <nav class="ds-nav-menu-panel" aria-label="Mobile navigation">
+          ${links}
+          ${menuCta}
+        </nav>
+      </details>`
+    : "";
   return `<header class="ds-nav" data-surface="paper" data-section="${esc(section.id)}">
-    <div class="ds-wrap-wide ds-nav-inner">
+    <div class="ds-wrap-wide ds-nav-inner${menu ? " ds-nav-inner-has-menu" : ""}">
       <a class="ds-wordmark" href="#top">${esc(section.brandLabel ?? section.title)}</a>
       <nav class="ds-nav-links" aria-label="Primary">
-        ${section.navItems.map((n) => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join("")}
+        ${links}
       </nav>
-      ${section.ctaLabel ? `<a class="ds-btn ds-btn-primary" href="${ctaHref}">${esc(section.ctaLabel)}</a>` : ""}
+      ${menu}
+      ${cta}
     </div>
   </header>`;
 }
@@ -3360,6 +3373,27 @@ function scripts(spec: DesignSpec): string {
         /* After the jump settles, so the browser's fragment focus does not undo it. */
         setTimeout(function(){ name.focus({preventScroll:true}); }, 0);
       });
+    });
+  })();
+
+  /* Mobile nav disclosure: close after choosing a destination, on Escape, and on an outside click. */
+  (function(){
+    var menu=document.querySelector('.ds-nav-menu');
+    if(!menu) return;
+    var toggle=menu.querySelector('summary');
+    function close(refocus){
+      if(!menu.open) return;
+      menu.open=false;
+      if(refocus && toggle) toggle.focus();
+    }
+    [].forEach.call(menu.querySelectorAll('a'), function(a){
+      a.addEventListener('click', function(){ close(false); });
+    });
+    document.addEventListener('keydown', function(ev){
+      if(ev.key==='Escape') close(true);
+    });
+    document.addEventListener('click', function(ev){
+      if(menu.open && !menu.contains(ev.target)) close(false);
     });
   })();
 })();
