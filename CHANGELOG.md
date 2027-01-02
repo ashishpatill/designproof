@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-02 — Iteration 5: pinned specimen surfaces speak in product voice
+
+- **Specimen voice (`/crease`, `/baseline`):** internal design-spec annotations on the two pinned specimen surfaces were rewritten into matchday editorial copy. `Format lens` is now `Match format` with complete best-of-three/best-of-five hints; `Glance spine` / `Inverted pyramid…` becomes `The match, as it happens`; the `Nested stack first…` hero lede reads `Sets, games, and every point in play — with break chances and hold streaks one tap away.`; section deks, the rankings surface line, the notebook dek, footer line and baseline metadata now describe the sport rather than the layout. In Crease, `Overs 11–40 · fielding restrictions` replaces `bowling Powerplay done`, and the hero line names the death overs. The `NestedScore` component and screen-reader score caption drop the spec term.
+- **Baseline mobile gutter:** `.bl-live-rail` now clips its own overflow so the horizontally scrolling kit strip no longer leaks ~31px into the document on `/baseline` routes. The inner strip still scrolls; all 16 `/baseline` and `/crease` routes are 0-overflow at 1440×900 and 390×844.
+- **Tests:** new `specimen-voice.test.ts` scans the six specimen source files for 17 banned spec-voice phrases; new `baseline-rail.test.ts` pins the rail clip and inner scroll rules.
+- **Verification:** `pnpm test` 133 files passed, 1 skipped (1319 passed, 3 skipped); `pnpm -F @designproof/schema build`; `pnpm -F @designproof/web typecheck`; `pnpm typecheck`; `pnpm docs:check` (79 entries, 569 links, 117 anchors); `pnpm eval:gate` and phases 2–5 pass; `pnpm dogfood:web` 0 findings; `pnpm eye:shell` 14/14 samples ≥4.5:1; Playwright screenshots of `/baseline` and `/crease` at 1440×900 visually confirmed the new copy wraps cleanly.
+
 ## 2027-01-02 — Iteration 4: queue console rail, heading and score bars agree
 
 - **Queue console (SaaS and dashboard previews):** the live rail row is now the first capability — the same one the panel heading names — instead of highlighting the second capability. In `once` mode the panel drops the unlabeled skeleton bar pairs and the repeated capability names, and draws one bar per row from a descending 0–100 score printed under a `SCORE` column header, so each bar's length matches the number beside it. A zero rank delta in the rail renders as an en dash rather than a stray `0`.
